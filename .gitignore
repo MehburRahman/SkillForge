@@ -31,3 +31,5 @@ skillforge/data/**/*.sqlite3*
 skillforge/data/**/task_spec_cache/
 skillforge/data/workspaces/
 skillforge/data/reasoning-comparisons/
+skillforge/data/conversions/
+skillforge/examples/*_latex*/

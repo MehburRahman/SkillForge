@@ -82,6 +82,10 @@ class LLMClient:
         self.request_timeout = request_timeout
         self._backend = None
         self._unload_after_call = None
+        # Large models are unloaded after each call to leave memory for compilers and
+        # sandboxes. Work that needs only light tools (e.g. LaTeX conversion) can keep
+        # the model resident between calls instead of reloading it every time.
+        self.keep_loaded = False
 
     def for_tests(self):
         """Use the same model with separate, bounded test-generation settings."""
@@ -91,8 +95,22 @@ class LLMClient:
 
     UNLOAD_PARAMETER_BILLIONS = 10.0
 
+    def release(self):
+        """Unload this model from Ollama's memory (used before switching to another model)."""
+        if ollama is None:
+            return
+        try:
+            if self._backend is None:
+                self._backend = ollama.Client(timeout=httpx.Timeout(self.request_timeout,
+                                                                   connect=min(10, self.request_timeout)))
+            self._backend.generate(model=self.model, prompt="", keep_alive=0)
+        except Exception:
+            pass            # not loaded, or the server is gone: nothing to free
+
     def _should_unload(self):
         """True for models of at least UNLOAD_PARAMETER_BILLIONS parameters (checked once)."""
+        if self.keep_loaded:
+            return False
         if self._unload_after_call is None:
             self._unload_after_call = False
             try:
@@ -278,7 +296,12 @@ def build_clients(model=None, judge_model=None, llm_judge=False, *, context_wind
     which case its opinions are correlated. The judge client is None when the judge
     is off, and naming a judge model is enough to turn it on.
     """
-    generator = LLMClient(model or DEFAULT_MODEL, context_window=context_window)
+    if model == "auto":
+        from src.agents.model_router import LARGE_MODEL, SMALL_MODEL, ModelRouter, RoutedClient
+        generator = RoutedClient(ModelRouter(LLMClient(SMALL_MODEL, context_window=context_window),
+                                             LLMClient(LARGE_MODEL, context_window=context_window)))
+    else:
+        generator = LLMClient(model or DEFAULT_MODEL, context_window=context_window)
     if not (llm_judge or judge_model):
         return generator, None
     judge = LLMClient(judge_model or DEFAULT_JUDGE_MODEL, context_window=context_window)

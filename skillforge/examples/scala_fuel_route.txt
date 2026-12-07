@@ -1,0 +1,38 @@
+Cheapest Fuel Route
+
+A delivery van drives on a network of n towns (numbered 1..n) connected by m two-way
+roads. Driving road i between towns u and v uses exactly w liters of fuel. The van's
+tank holds at most C liters, and the tank can never go below 0 liters.
+
+Some towns have a fuel station. In town i fuel costs p_i coins per liter; p_i = -1 means
+town i has no station. At a station the van may buy any whole number of liters, as long
+as the tank never holds more than C liters. Buying is the only way to get fuel.
+
+Answer q independent queries. Each query gives a start town s and a target town t. The
+van starts at s with an EMPTY tank. Print the minimum number of coins needed to reach t,
+or -1 if t cannot be reached. If s = t the answer is 0.
+
+Input (standard input):
+- Line 1: n m C   (1 <= n <= 100, 0 <= m <= 1000, 1 <= C <= 100)
+- Line 2: p_1 p_2 ... p_n   (each p_i is -1 or 1 <= p_i <= 1000)
+- Next m lines: u v w   (1 <= u, v <= n, u != v, 1 <= w <= 100); several roads may join
+  the same two towns
+- Next line: q   (1 <= q <= 100)
+- Next q lines: s t   (1 <= s, t <= n)
+
+Output (standard output): q lines; line k is the answer to query k.
+
+Example
+Input:
+4 4 10
+5 -1 2 -1
+1 2 4
+2 3 3
+3 4 8
+1 4 20
+2
+1 4
+2 4
+Output:
+51
+-1

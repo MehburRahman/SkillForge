@@ -117,3 +117,26 @@ footer { padding: 20px 40px; border-top: 1px solid #e5ebe0; color: #64735f; disp
 @media (max-width: 960px) { .solve-grid { grid-template-columns: 1fr; }.history-grid { grid-template-columns: 1fr; }.attempt-picker > div:last-child { display: flex; overflow-x: auto; }.attempt-choice { min-width: 180px; }.page-heading { align-items: start; }.run-metadata { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .app-shell { display: block; }.sidebar { position: static; width: 100%; padding: 17px 20px 0; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 17px; }.brand { font-size: 21px; }.brand-symbol { height: 34px; width: 34px; }.brand small, .nav-label, .sidebar-bottom { display: none; }.navigation { display: flex; gap: 6px; margin-left: auto; }.navigation button { padding: 12px; gap: 7px; border-radius: 5px 5px 0 0; font-size: 12px; }.navigation button span { display: none; }.navigation button[data-state=active] { box-shadow: inset 0 -3px #99c7a4; }.workspace { width: 100%; margin: 0; }.topbar { height: 50px; padding: 0 20px; }main { padding: 26px 16px; }.page-heading { margin-bottom: 22px; }.page-heading p:not(.eyebrow) { font-size: 12px; }.page-heading .button { padding: 8px 10px; font-size: 10px; }.panel-heading { padding: 17px 20px; }.input-panel form { padding: 20px; }.table-toolbar { padding: 17px; }.pagination { padding: 15px; }.run-metadata { gap: 18px 12px; }.run-overview { padding: 20px; }footer { padding: 18px 20px; }.empty-progress { padding: 35px 20px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Convert tab */
+.download-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.download-row .button { text-decoration: none; }
+.activity-log { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 4px; font: 12px var(--font-mono); color: #4d6159; max-height: 220px; overflow: auto; }
+.pdf-preview { display: block; width: 100%; height: 640px; margin: 18px 0; border: 1px solid #dbe3df; border-radius: 8px; background: #fff; }
+.result-panel h4 { margin: 18px 0 8px; font-size: 13px; }
+.attempt-progress details { flex-basis: 100%; margin-top: 6px; font-size: 12px; }
+.attempt-progress details ul { margin: 6px 0 0; padding-left: 18px; color: #4d6159; overflow-wrap: anywhere; }
+.attempt-progress li { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  /* Four tabs: give the tab row its own line and let it scroll instead of widening the page. */
+  .navigation { margin-left: 0; width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .navigation button { flex: 1 1 0; min-width: 0; justify-content: center; padding: 11px 4px; font-size: 12px; }
+  .navigation button svg { display: none; }
+  .pdf-preview { height: 420px; }
+}
+.progress-panel .activity { margin: 0 24px 20px; }
+.result-panel .attempt-progress { margin: 0 0 8px; }
+.attempt-progress details li { display: list-item; border: 0; padding: 3px 0; }
+.route-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; }
+.route-list li { padding: 10px 12px; border: 1px solid #dbe3df; border-radius: 6px; background: #f8faf9; display: grid; gap: 3px; font-size: 12px; }
+.route-list small { color: #5f6f68; }

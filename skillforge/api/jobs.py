@@ -126,7 +126,8 @@ class JobStore:
         # queued context, catalog hashes, or executable test fixtures.
         public_fields = {"problem", "task_id", "catalog", "language", "execution_mode", "entry_point",
                          "model", "judge_model", "llm_judge", "prompt_id", "config", "seed", "max_attempts",
-                         "reasoning_mode", "test_model", "test_generation_method"}
+                         "reasoning_mode", "test_model", "test_generation_method",
+                         "filename", "format", "authors", "mode"}
         value["request"] = {key: item for key, item in payload.get("request", {}).items() if key in public_fields}
         value["result"] = json.loads(value.pop("result_json") or "null")
         value["draft_code"] = draft[0] if draft is not None else None

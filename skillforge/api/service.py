@@ -1,13 +1,16 @@
 from src.evolution.scope import validate_evolution_scope
 from dataclasses import asdict
+import base64
+import binascii
 import hashlib
 import json
+import shutil
 import threading
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi.encoders import jsonable_encoder
 
-from api.models import EvolutionRequest, SolveRequest
+from api.models import MAX_DOCX_BYTES, ConvertOptions, EvolutionRequest, SolveRequest
 from src.agents.llm_client import LLMClient, build_clients, validate_judge_pair
 from src.agents.task_spec_cache import TaskSpecCache
 from src.agents.test_generator import build_test_suite, validate_generation_tests, reference_cases
@@ -119,7 +122,85 @@ class Service:
             raise ValueError(str(exc)) from exc
         return resolved
 
+    def conversion_folder(self, conversion_id):
+        """Folder of one conversion; the id is a UUID, so it cannot escape the root."""
+        try:
+            canonical = str(UUID(conversion_id))
+        except (TypeError, ValueError):
+            raise KeyError("unknown conversion") from None
+        if canonical != conversion_id:
+            raise KeyError("unknown conversion")
+        return self.settings.conversions_dir / canonical
+
+    def prepare_conversion(self, request):
+        """Validate and store the uploaded document before queueing; no model calls."""
+        from src.latex import read_docx
+        from src.latex.compiler import find_engine
+
+        try:
+            data = base64.b64decode(request.document_base64, validate=True)
+        except (binascii.Error, ValueError):
+            raise ValueError("document_base64 is not valid base64") from None
+        if len(data) > MAX_DOCX_BYTES:
+            raise ValueError(f"the document is larger than {MAX_DOCX_BYTES // (1024 * 1024)} MB")
+        if not data.startswith(b"PK"):
+            raise ValueError("the file is not a Word .docx document")
+        conversion_id = str(uuid4())
+        folder = self.conversion_folder(conversion_id)
+        folder.mkdir(parents=True)
+        source = folder / "source.docx"
+        source.write_bytes(data)
+        try:
+            read_docx(source)
+            if find_engine()[1] is None:
+                raise ValueError("No LaTeX engine found on the server. Install Tectonic: brew install tectonic")
+        except ValueError:
+            shutil.rmtree(folder, ignore_errors=True)
+            raise
+        except Exception as exc:
+            shutil.rmtree(folder, ignore_errors=True)
+            raise ValueError(f"could not read this Word document ({type(exc).__name__})") from exc
+        options = ConvertOptions.model_validate(request.model_dump(exclude={"document_base64"}))
+        return {"request": options.model_dump(), "context": self.context, "catalog_hash": None,
+                "conversion_id": conversion_id}
+
+    def run_conversion(self, payload, emit):
+        from src.latex import convert_document, read_docx, write_outputs
+
+        request = ConvertOptions.model_validate(payload["request"])
+        folder = self.conversion_folder(payload["conversion_id"])
+        source = folder / "source.docx"
+        if not source.exists():
+            raise ValueError("the uploaded document is no longer available; submit it again")
+        emit("stage", {"stage": "reading", "conversion_id": payload["conversion_id"]})
+        document = read_docx(source, authors=request.authors or None)
+        client, _ = self.client_factory(model=request.model, judge_model=None, llm_judge=False)
+        client.generation_options = {**getattr(client, "generation_options", {}), "num_ctx": request.context_window}
+        emit("stage", {"stage": "converting"})
+        result = convert_document(
+            document, client, request.format, max_attempts=request.max_attempts, seed=request.seed, mode=request.mode,
+            progress=lambda message: emit("progress", {"message": message}),
+        )
+        write_outputs(result, document, folder / "output", fmt=request.format,
+                      source=request.filename, model_name=request.model)
+        grade = result.grade
+        return jsonable_encoder({
+            "conversion_id": payload["conversion_id"], "filename": request.filename, "format": request.format,
+            "verdict": result.verdict, "stop_reason": result.stop_reason, "best_attempt": result.best_attempt,
+            "compiled": grade.compiled, "content_coverage": round(grade.coverage, 4),
+            "extra_word_ratio": round(grade.extra_ratio, 4), "parts": result.chunk_count, "fallback_parts": result.fallback_parts,
+            "rule_parts": result.rule_parts, "mode": result.mode,
+            "model_route": result.model_route, "budget_plan": result.budget_plan,
+            "model_calls": result.model_calls, "wall_clock_seconds": result.seconds,
+            "issues": [{"category": i.category.value, "message": i.message,
+                        "part": None if i.chunk is None else i.chunk + 1, "blocking": i.hard} for i in grade.issues],
+            "attempts": [asdict(a) for a in result.attempts],
+            "has_pdf": result.pdf is not None, "tex": result.tex, "reader_warnings": document.warnings,
+        })
+
     def prepare(self, kind, request):
+        if kind == "convert":
+            return self.prepare_conversion(request)
         self.clients(request)  # Validate model families without making model calls.
         registry = PromptRegistry(self.settings.registry)
         catalog_hash = None
@@ -148,8 +229,10 @@ class Service:
     def execute(self, kind, payload, emit):
         if payload["context"] != self.context:
             raise ValueError("server data paths changed since this job was queued; submit a new job")
-        if kind not in {"solve", "evolution"}:
+        if kind not in {"solve", "evolution", "convert"}:
             raise ValueError("unknown job kind")
+        if kind == "convert":
+            return self.run_conversion(payload, emit)
         request = (SolveRequest if kind == "solve" else EvolutionRequest).model_validate(payload["request"])
         if payload["catalog_hash"] is not None:
             digest, _ = self.catalog(request.catalog)
@@ -216,4 +299,5 @@ class Service:
                 "validation_error": result.validation_error,
                 "test_validation": result.test_suite.validation,
                 "stage_metrics": result.stage_metrics,
+                "model_route": getattr(result, "model_route", []),
             })

@@ -295,6 +295,12 @@ def test_large_models_are_unloaded_after_each_call():
         client.generate('hi')
         assert ('keep_alive' in client._backend.requests[0]) is unloads
 
+    resident = LLMClient('m')
+    resident.keep_loaded = True
+    resident._backend = Backend('14.8B')
+    resident.generate('hi')
+    assert 'keep_alive' not in resident._backend.requests[0]
+
 
 def test_context_window_grows_when_prompt_and_output_do_not_fit():
     from src.agents.llm_client import LLMClient, fitted_context_window
