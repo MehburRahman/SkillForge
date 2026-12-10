@@ -78,6 +78,10 @@ class TaskSpecCache:
             identity["toolchain"] = [SCALA_VERSION, SCALA_CLI_VERSION, JDK_VERSION]
             identity["execution_contract"] = hashlib.sha256(
                 execution_contract(language, mode, entry_point).encode()).hexdigest()
+        elif language in ("cpp", "java"):
+            from src.agents.code_prompts import execution_contract
+            identity["execution_contract"] = hashlib.sha256(
+                execution_contract(language, mode, entry_point).encode()).hexdigest()
         return identity
 
     def entry(self, client, problem_statement, language="python", execution_mode="stdio", entry_point=None):

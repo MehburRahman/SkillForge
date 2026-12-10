@@ -5,14 +5,15 @@ from uuid import uuid4
 from typing import Callable, List, Optional
 
 from src.agents.code_generator import CodeCandidate, generate_code
-from src.agents.model_router import RoutedClient
+from src.agents.model_router import router_of
 from src.agents.algorithm_planner import plan_algorithm, revise_algorithm
 from src.agents.llm_client import (
     CallCountingClient, RecordingClient, validate_judge_pair, DEFAULT_TEST_MODEL_OUTPUT_TOKENS, LLMClient,
 )
 from src.agents.refinement_agent import refine_code, _scala_parsing_diagnosis, _http_protocol_diagnosis
 from src.agents.task_spec import TaskSpec, parse_task, execution_problem_statement
-from src.agents.test_generator import TestSuite, generate_tests, validate_generation_tests, reference_cases
+from src.agents.test_generator import (TestSuite, generate_quick_tests, generate_tests,
+                                       validate_generation_tests, reference_cases)
 from src.evaluation.models import EvaluationReport, EvaluationStatus, EvaluationReason
 from src.evaluation.pipeline import evaluate_candidate
 from src.experiments import preflight_execution, DEFAULT_EXPERIMENT_ATTEMPTS, validate_experiment, validate_generation_execution, validate_reasoning_mode
@@ -124,6 +125,10 @@ def _compile_error_count(output):
     headers = re.findall(r'^-- (?:\[E\d+\] )?[A-Za-z ]*Error', output or '', re.MULTILINE)
     if headers:
         return len(headers)
+    # clang/gcc ("file:line:col: error:") and javac ("File.java:line: error:").
+    native = re.findall(r'^\S+:\d+(?::\d+)?: (?:fatal )?error:', output or '', re.MULTILINE)
+    if native:
+        return len(native)
     total = re.search(r'(\d+) errors? found', output or '')
     return int(total.group(1)) if total else 1
 
@@ -192,6 +197,11 @@ def _resolve_attempt_budget(
     )
 
 
+# 'auto' lets a task rated easy finish on one quick test call when the draft passes
+# it (otherwise the full checks run); 'full' always runs the full test pipeline.
+CHECK_DEPTHS = ('auto', 'full')
+
+
 def run_candidate_refinement_loop(
     client,
     problem_statement: str,
@@ -223,6 +233,7 @@ def run_candidate_refinement_loop(
     test_generation_method='json',
     reference_test_suite=None,
     differential_cases=0,
+    check_depth='full',
 ) -> CandidateRefinementResult:
     """Generate, evaluate, and repair candidates for one programming task.
 
@@ -250,6 +261,8 @@ def run_candidate_refinement_loop(
         reference_test_suite = reference_cases(None, reference_test_suite)
     if test_generation_method not in ('json', 'program'):
         raise ValueError('test_generation_method must be json or program')
+    if check_depth not in CHECK_DEPTHS:
+        raise ValueError('check_depth must be auto or full')
     preflight_execution(language, execution_mode)
     validate_judge_pair(client, judge_client)
     if not problem_statement.strip():
@@ -271,10 +284,19 @@ def run_candidate_refinement_loop(
         if on_stage is not None:
             on_stage(name, data)
 
-    router = client.router if isinstance(client, RoutedClient) else None
+    router = router_of(client)
 
-    def maybe_escalate(attempt_number, budget):
+    if router is not None:
+        router.start_task()             # analysis of this task also starts on the faster model
+
+    def maybe_escalate(attempt_number, budget, report):
+        """Switch to the larger model after an observed failure. An attempt that passes
+        every hard gate and executed test, with only advisory review left (e.g. the
+        judge objects), is repaired on the same model: it is not evidence the faster
+        model cannot solve the task (auto-04 escalated 47/49 tasks this way)."""
         if router is None:
+            return
+        if report.hard_gate_passed and report.functional_grade.passed_all:
             return
         event = router.record_failure(attempt_number, budget)
         if event is not None:
@@ -481,6 +503,44 @@ def run_candidate_refinement_loop(
         stage('unverified', reason=draft.validation_error, request_log_id=request_log_id)
         return draft
 
+    def fast_check_reason():
+        """Why this task may take the fast path, or None for the full checks."""
+        if check_depth != 'auto' or execution_mode != 'stdio':
+            return None
+        if (getattr(task_spec, 'difficulty', '') or '').lower() != 'easy':
+            return None
+        if router is not None and router.on_large:
+            return None                     # chosen for a high-risk feature (language, length)
+        return 'the task analysis rated it easy'
+
+    def fast_check(tests_client, anchors):
+        """Quick tests (inputs + one executed reference); kept only if the draft
+        agrees with the reference on every case.
+
+        A disagreement may be the reference's mistake rather than the draft's:
+        either way the full pipeline (planned reference, review, random checks,
+        judge) decides instead."""
+        stage('fast_check', reason=fast_check_reason(), test_model=getattr(tests_client, 'model', None))
+        try:
+            suite = generate_quick_tests(tests_client, task_spec, anchors=anchors,
+                                         on_progress=lambda name, data: stage(name, **data))
+        except (ValueError, TypeError, RuntimeError, OSError) as exc:
+            stage('fast_check_escalated', reason=f'Quick tests could not be built ({str(exc)[:200]}); running the full checks.')
+            return None
+        if anchors is not None:             # the problem's own examples always count
+            known = {case.input for case in suite.cases}
+            suite.cases = list(anchors.cases) + [c for c in suite.cases if c.input not in known]
+        evidence = verify(candidate.raw_code, suite, language=language, execution_mode=execution_mode,
+                          entry_point=entry_point)
+        if evidence.passed != evidence.total:
+            stage('fast_check_escalated', reason=f'The draft passed {evidence.passed} of {evidence.total} quick '
+                                                 'tests; running the full checks.')
+            return None
+        suite.validation.update(status='fast_check', reason=fast_check_reason(),
+                                skipped=['reference plan', 'answer review', 'random checks', 'model judge'])
+        stage('fast_check_passed', test_count=len(suite.cases))
+        return suite
+
     if trusted_test_suite is None:
         # A draft never receives a reward or enters training history. It survives
         # test failures in the API result/events and the persisted model audit.
@@ -492,26 +552,33 @@ def run_candidate_refinement_loop(
                             phase='samples' if anchors is not None else 'source_check')
         tests_client = test_client if test_client is not None else client
         test_model = getattr(tests_client, 'model', None)
-        stage("test_generation", test_model=test_model)
-        tests_client.set_stage("tests")
         calls_before_tests = tests_client.call_count
-        try:
-            test_suite = generate_tests(tests_client, task_spec, method=test_generation_method,
-                                        **(dict(execution_mode='http') if execution_mode == 'http' else {}),
-                                        reference_test_suite=reference_test_suite,
-                                        **(dict(differential_cases=differential_cases, seed=seed) if differential_cases else {}),
-                                        on_progress=lambda name, data: stage(name, **data))
-        except (ValueError, RuntimeError, OSError) as exc:
-            test_model_calls = tests_client.call_count - calls_before_tests
-            rejected_suite = getattr(exc, 'suite', None)
-            if anchors is not None:
-                test_suite = anchors
-                test_suite.validation = dict(status='trusted_samples_only', generated_tests_error=str(exc))
-                stage('trusted_test_fallback', test_count=len(anchors.cases), reason=str(exc))
-            else:
-                if rejected_suite is not None and rejected_suite.cases:
-                    diagnostic_recovery(rejected_suite, phase='unverified_tests')
-                return unverified_result(exc, rejected_suite)
+        fast_suite = None
+        if fast_check_reason() is not None:
+            fast_suite = fast_check(tests_client, anchors)
+        if fast_suite is not None:
+            test_suite = fast_suite
+            judge_client = None             # advisory only; skipped on the fast path (no model swap)
+        else:
+            stage("test_generation", test_model=test_model)
+            tests_client.set_stage("tests")
+            try:
+                test_suite = generate_tests(tests_client, task_spec, method=test_generation_method,
+                                            **(dict(execution_mode='http') if execution_mode == 'http' else {}),
+                                            reference_test_suite=reference_test_suite,
+                                            **(dict(differential_cases=differential_cases, seed=seed) if differential_cases else {}),
+                                            on_progress=lambda name, data: stage(name, **data))
+            except (ValueError, RuntimeError, OSError) as exc:
+                test_model_calls = tests_client.call_count - calls_before_tests
+                rejected_suite = getattr(exc, 'suite', None)
+                if anchors is not None:
+                    test_suite = anchors
+                    test_suite.validation = dict(status='trusted_samples_only', generated_tests_error=str(exc))
+                    stage('trusted_test_fallback', test_count=len(anchors.cases), reason=str(exc))
+                else:
+                    if rejected_suite is not None and rejected_suite.cases:
+                        diagnostic_recovery(rejected_suite, phase='unverified_tests')
+                    return unverified_result(exc, rejected_suite)
         test_model_calls = tests_client.call_count - calls_before_tests
         if test_suite.validation.get('status') == 'needs_review':
             if anchors is not None:
@@ -630,7 +697,7 @@ def run_candidate_refinement_loop(
                 max_failures=max_feedback_failures,
                 language=language, execution_mode=execution_mode, entry_point=entry_point,
                 **({"on_progress": lambda name, data: stage(name, attempt_number=attempt_number, **data)}
-                   if language == "scala" and on_stage is not None else {}),
+                   if language in ("scala", "cpp", "java") and on_stage is not None else {}),
             )
         compiler_failed = any(result.status == Status.COMPILE_ERROR
                               for result in verification.execution_results)
@@ -645,7 +712,7 @@ def run_candidate_refinement_loop(
                     candidate.raw_code, test_suite, max_failures=max_feedback_failures,
                     language=language, execution_mode=execution_mode, entry_point=entry_point,
                     **({"on_progress": lambda name, data: stage(name, attempt_number=attempt_number, **data)}
-                       if language == "scala" and on_stage is not None else {}),
+                       if language in ("scala", "cpp", "java") and on_stage is not None else {}),
                 )
                 compiler_failed = any(result.status == Status.COMPILE_ERROR
                                       for result in verification.execution_results)
@@ -762,7 +829,7 @@ def run_candidate_refinement_loop(
             result.stop_reason = "sample_budget"
             if attempt_number < remaining_attempts:
                 if evaluation_report.status != EvaluationStatus.PASS:
-                    maybe_escalate(attempt_number, remaining_attempts)
+                    maybe_escalate(attempt_number, remaining_attempts, evaluation_report)
                 stage("generation", attempt_number=attempt_number + 1, attempt_budget=attempt_budget)
                 client.set_stage(f"candidate:{attempt_number + 1}")
                 candidate = generate_code(
@@ -790,7 +857,7 @@ def run_candidate_refinement_loop(
             break
 
         if attempt_number < remaining_attempts:
-            maybe_escalate(attempt_number, remaining_attempts)
+            maybe_escalate(attempt_number, remaining_attempts, evaluation_report)
             stage("refinement", attempt_number=attempt_number + 1, attempt_budget=attempt_budget)
             parsing_failure = _scala_parsing_diagnosis(
                 verification.failures, language, execution_mode, candidate.raw_code,

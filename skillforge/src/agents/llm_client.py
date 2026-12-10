@@ -34,6 +34,22 @@ OUTPUT_RESERVE_TOKENS = 4096
 MAX_CONTEXT_WINDOW = 32768
 
 
+# Ollama (llama.cpp) cannot build a decoding grammar for long length limits: a schema
+# with "maxLength": 2000 or more is rejected ("failed to parse grammar"), and the
+# request silently loses its structure. Longer limits are left to host validation.
+GRAMMAR_MAX_LENGTH = 1000
+
+
+def grammar_safe_schema(schema):
+    """A copy of a JSON schema without length limits too long for Ollama's grammar."""
+    if isinstance(schema, dict):
+        return {key: grammar_safe_schema(value) for key, value in schema.items()
+                if not (key in ("maxLength",) and isinstance(value, int) and value > GRAMMAR_MAX_LENGTH)}
+    if isinstance(schema, list):
+        return [grammar_safe_schema(item) for item in schema]
+    return schema
+
+
 def fitted_context_window(options, messages):
     """Return a larger num_ctx when prompt + expected output would not fit, else None.
 
@@ -177,7 +193,7 @@ class LLMClient:
                 # output budget on hidden thinking and return empty content.
                 request['think'] = False
             if response_format is not None:
-                request["format"] = response_format
+                request["format"] = grammar_safe_schema(response_format)
             if max_output_tokens is not None:
                 request['options']['num_predict'] = max_output_tokens
             if seed is not None:

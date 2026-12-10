@@ -1,0 +1,104 @@
+{
+ "schema_version": 1,
+ "tasks": [
+  {
+   "task_id": "java_store_train",
+   "title": "In-memory text store",
+   "problem_statement": "Implement an in-memory HTTP text store, initially empty. Keys match [a-z]+. PUT /items/{key} stores the UTF-8 body verbatim, returning 204 with an empty body. GET /items/{key} returns 200 with its stored body, or 404 with body missing. DELETE /items/{key} returns 204 and removes a present key, otherwise 404 with body missing. Unsupported methods on these routes return 405 with body method; all other paths return 404 with body missing. Requests within a scenario share state. No persistence or external dependencies are needed.",
+   "category": "other",
+   "difficulty": "hard",
+   "split": "train",
+   "language": "java",
+   "execution_mode": "http",
+   "visible_tests": [
+    {
+     "requests": [
+      {
+       "method": "PUT",
+       "path": "/items/apple",
+       "body": " \u03b1\n",
+       "expected_status": 204,
+       "expected_body": ""
+      },
+      {
+       "method": "GET",
+       "path": "/items/apple",
+       "body": "",
+       "expected_status": 200,
+       "expected_body": " \u03b1\n"
+      },
+      {
+       "method": "DELETE",
+       "path": "/items/apple",
+       "body": "",
+       "expected_status": 204,
+       "expected_body": ""
+      },
+      {
+       "method": "GET",
+       "path": "/items/apple",
+       "body": "",
+       "expected_status": 404,
+       "expected_body": "missing"
+      }
+     ],
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "requests": [
+      {
+       "method": "GET",
+       "path": "/items/pear",
+       "body": "",
+       "expected_status": 404,
+       "expected_body": "missing"
+      },
+      {
+       "method": "PUT",
+       "path": "/items/pear",
+       "body": "first",
+       "expected_status": 204,
+       "expected_body": ""
+      },
+      {
+       "method": "PUT",
+       "path": "/items/pear",
+       "body": "last",
+       "expected_status": 204,
+       "expected_body": ""
+      },
+      {
+       "method": "GET",
+       "path": "/items/pear",
+       "body": "",
+       "expected_status": 200,
+       "expected_body": "last"
+      },
+      {
+       "method": "POST",
+       "path": "/items/pear",
+       "body": "",
+       "expected_status": 405,
+       "expected_body": "method"
+      }
+     ],
+     "category": "normal"
+    },
+    {
+     "requests": [
+      {
+       "method": "GET",
+       "path": "/unknown",
+       "body": "",
+       "expected_status": 404,
+       "expected_body": "missing"
+      }
+     ],
+     "category": "normal"
+    }
+   ]
+  }
+ ]
+}

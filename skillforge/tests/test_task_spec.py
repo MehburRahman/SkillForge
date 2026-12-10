@@ -493,6 +493,13 @@ def test_rejects_invalid_task_spec_attempt_limit():
     ],
 )
 def test_rejects_malformed_task_spec_fields(response, message):
+    if message.startswith('example '):
+        # Examples are optional: repair is requested, then the item is dropped.
+        with pytest.raises(ValueError, match=message):
+            _parse_task_response(TaskAnalysisClient(response).generate(''), "Any programming problem")
+        task = parse_task(TaskAnalysisClient(response), "Any programming problem")
+        assert task.examples == [] and message in task.discarded_inferred_examples[0]['reason']
+        return
     with pytest.raises(ValueError, match=message):
         parse_task(TaskAnalysisClient(response), "Any programming problem")
 
@@ -529,3 +536,31 @@ def test_format_quote_recovers_exact_source_after_whitespace_only_changes():
         'input', original)
     assert value == quote == original
     assert origin == 'stated'
+
+
+def test_a_misquoted_stated_format_is_downgraded_to_selected_only_on_the_final_attempt():
+    bad = dict(input_format='A heap of numbers and n', input_format_origin='stated',
+               input_format_source_excerpt='a paraphrase that is not in the statement',
+               output_format='The n largest numbers', output_format_origin='selected',
+               output_format_source_excerpt='', problem_type='other', examples=[])
+    client = SequentialTaskAnalysisClient([bad, bad, bad])
+    task = parse_task(client, 'Find the n largest integers from a list.', max_generation_attempts=3)
+    assert len(client.requests) == 3
+    assert 'source excerpt must quote' in client.requests[1]['prompt']
+    assert task.input_format_origin == 'selected'
+    assert task.input_format == 'A heap of numbers and n'
+    assert task.input_format_source_excerpt == ''
+    assert any(item['field'] == 'input_format_origin' for item in task.discarded_inferred_operations)
+
+
+@pytest.mark.parametrize('origin, excerpt', [('selected', 'Find the n largest'), ('selected', 'not in statement'),
+                                            ('quoted', '')])
+def test_any_inconsistent_format_provenance_falls_back_to_selected_on_the_final_attempt(origin, excerpt):
+    bad = dict(input_format='A list and n', input_format_origin='selected', input_format_source_excerpt='',
+               output_format='The n largest numbers', output_format_origin=origin,
+               output_format_source_excerpt=excerpt, problem_type='other', examples=[])
+    client = SequentialTaskAnalysisClient([bad, bad, bad])
+    task = parse_task(client, 'Find the n largest integers from a list.', max_generation_attempts=3)
+    assert len(client.requests) == 3
+    assert task.output_format_origin == 'selected' and task.output_format_source_excerpt == ''
+    assert task.output_format == 'The n largest numbers'

@@ -1,4 +1,4 @@
-"""Convert a Word (.docx) document to LaTeX (article or IEEE) with verified repair."""
+"""Convert a Word (.docx) or PDF document to LaTeX (article or IEEE) with verified repair."""
 
 import argparse
 import sys
@@ -6,13 +6,13 @@ from pathlib import Path
 
 from src.agents.llm_client import build_clients
 from src.experiments import validate_seed
-from src.latex import convert_document, read_docx, write_outputs
+from src.latex import SUPPORTED_SUFFIXES, convert_document, read_document, write_outputs
 from src.latex.render import FORMATS
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", help="Path to a .docx file")
+    parser.add_argument("input", help="Path to a .docx or born-digital .pdf file")
     parser.add_argument("--format", choices=FORMATS, default="article",
                         help="article (default) or ieee (IEEEtran conference template)")
     parser.add_argument("--mode", choices=("hybrid", "model"), default="hybrid",
@@ -33,8 +33,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     source = Path(args.input)
-    if source.suffix.lower() != ".docx":
-        parser.error("only .docx files are supported for now (PDF input is planned)")
+    if source.suffix.lower() not in SUPPORTED_SUFFIXES:
+        parser.error("only .docx and .pdf files are supported")
     if not source.is_file():
         parser.error(f"file not found: {source}")
     if args.max_attempts is not None and args.max_attempts < 1:
@@ -44,10 +44,16 @@ def main(argv=None):
     except ValueError as exc:
         parser.error(str(exc))
 
-    document = read_docx(source, authors=args.author or None)
+    try:
+        document = read_document(source, authors=args.author or None)
+    except ValueError as exc:            # scanned or password-protected PDF
+        parser.error(str(exc))
+    client, _ = build_clients(model=args.model, context_window=args.context_window)
+    if source.suffix.lower() == ".pdf":
+        from src.latex.pdf_verify import verify_equations
+        verify_equations(document, client, seed=args.seed, progress=lambda m: print(f"  {m}", flush=True))
     for warning in document.warnings:
         print(f"warning: {warning}")
-    client, _ = build_clients(model=args.model, context_window=args.context_window)
     result = convert_document(
         document, client, args.format, max_attempts=args.max_attempts,
         temperature=args.temperature, seed=args.seed, progress=lambda m: print(f"  {m}", flush=True),

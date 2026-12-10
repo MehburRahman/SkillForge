@@ -121,6 +121,7 @@ footer { padding: 20px 40px; border-top: 1px solid #e5ebe0; color: #64735f; disp
 /* Convert tab */
 .download-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 .download-row .button { text-decoration: none; }
+.next-task { margin-top: 18px; width: 100%; }
 .activity-log { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 4px; font: 12px var(--font-mono); color: #4d6159; max-height: 220px; overflow: auto; }
 .pdf-preview { display: block; width: 100%; height: 640px; margin: 18px 0; border: 1px solid #dbe3df; border-radius: 8px; background: #fff; }
 .result-panel h4 { margin: 18px 0 8px; font-size: 13px; }
@@ -140,3 +141,6 @@ footer { padding: 20px 40px; border-top: 1px solid #e5ebe0; color: #64735f; disp
 .route-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; }
 .route-list li { padding: 10px 12px; border: 1px solid #dbe3df; border-radius: 6px; background: #f8faf9; display: grid; gap: 3px; font-size: 12px; }
 .route-list small { color: #5f6f68; }
+.voice-input { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 18px; }
+.voice-input small, .voice-note { color: #5f7169; font-size: 11px; }
+.voice-input .recording { border-color: #c0392b; color: #c0392b; }

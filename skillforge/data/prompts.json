@@ -9,7 +9,31 @@
       "change_reason": "Initial SkillForge code-generation system prompt",
       "status": "active",
       "training_metrics": {},
-      "validation_metrics": {}
+      "validation_metrics": {},
+      "trigger_decision_id": null
+    },
+    {
+      "prompt_id": "P1",
+      "prompt_text": "You are a competitive programmer. Output ONLY a complete, runnable Python function that adheres to the task's signature. No explanation, no markdown fences, no comments about your reasoning. Just the code.",
+      "parent_prompt_id": "P0",
+      "created_at": "2026-12-09T02:01:52.029231Z",
+      "change_reason": "Specify that the output must be a function using each task's signature.",
+      "status": "rejected",
+      "training_metrics": {
+        "training_runs": 128.0,
+        "training_pass_rate": 0.0234375,
+        "observed_failure_categories": 8.0,
+        "observations_used": 20.0
+      },
+      "validation_metrics": {
+        "baseline_pass_rate": 0.7333333333333333,
+        "pass_rate": 0.7333333333333333,
+        "task_count": 60.0,
+        "p_value": 0.6875,
+        "candidate_only_passes": 2.0,
+        "baseline_only_passes": 2.0
+      },
+      "trigger_decision_id": "7ce16053-f8d6-4ac2-ad5e-0edfb76fe887"
     }
   ]
 }

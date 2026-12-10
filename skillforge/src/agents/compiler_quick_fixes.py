@@ -470,10 +470,128 @@ def scala_private_access_fix(source, compiler_output):
     return (source, names) if names else None
 
 
+_CPP_MISSING_DECLARATION = re.compile(
+    r"(?:no (?:member|template) named '\w+' in namespace 'std'|use of undeclared identifier '\w+'|"
+    r"implicit instantiation of undefined template|incomplete type|was not declared in this scope|"
+    r"is not a member of 'std'|unknown type name)")
+_JAVA_MISSING_CLASS = re.compile(r'error: cannot find symbol\s*\n.*\n.*\n\s*symbol:\s+(?:class|variable) (\w+)')
+_JAVA_STANDARD_IMPORTS = ('java.util.*', 'java.util.stream.*', 'java.util.function.*', 'java.math.*', 'java.io.*')
+_JAVA_STANDARD_NAMES = frozenset("""
+ArrayList List LinkedList HashMap Map TreeMap LinkedHashMap HashSet Set TreeSet LinkedHashSet Arrays
+Collections Deque ArrayDeque Queue PriorityQueue Stack Optional Scanner Iterator Comparator Objects
+StringJoiner Collectors Stream IntStream LongStream Function BiFunction Predicate Supplier Consumer
+BigInteger BigDecimal BufferedReader InputStreamReader PrintWriter IOException StringTokenizer
+""".split())
+
+
+_CPP_UNDECLARED = re.compile(r"use of undeclared identifier '(\w+)'|'(\w+)' was not declared in this scope")
+# POSIX socket/IO calls an HTTP server needs; <bits/stdc++.h> does not declare them.
+_POSIX_NAMES = frozenset("""
+read write close send recv socket bind listen accept connect setsockopt getsockname shutdown
+htons htonl ntohs ntohl inet_pton inet_ntop sockaddr_in INADDR_ANY AF_INET SOCK_STREAM SOL_SOCKET
+SO_REUSEADDR usleep sleep getpid fork
+""".split())
+_POSIX_HEADERS = ('<unistd.h>', '<sys/socket.h>', '<netinet/in.h>', '<arpa/inet.h>')
+
+
+def cpp_include_fix(source, compiler_output):
+    """Add the catch-all standard header (and POSIX socket headers) for missing declarations."""
+    output = compiler_output or ''
+    if not _CPP_MISSING_DECLARATION.search(output):
+        return None
+    names = {a or b for a, b in _CPP_UNDECLARED.findall(output)}
+    headers = []
+    if '#include <bits/stdc++.h>' not in source and '#include<bits/stdc++.h>' not in source:
+        headers.append('<bits/stdc++.h>')
+    if names & _POSIX_NAMES:
+        headers += [h for h in _POSIX_HEADERS if f'#include {h}' not in source]
+        source = _qualify_socket_bind(source)
+    if not headers:
+        return None
+    return ''.join(f'#include {h}\n' for h in headers) + source
+
+
+_BARE_BIND = re.compile(r'(?<![\w:.>])bind\s*\(')
+
+
+def _qualify_socket_bind(source):
+    """With `using namespace std`, a bare bind(fd, ...) resolves to std::bind."""
+    if 'using namespace std' not in source:
+        return source
+    return _BARE_BIND.sub('::bind(', source)
+
+
+def cpp_socket_bind_fix(source, compiler_output):
+    if "'__bind<" not in (compiler_output or '') and 'std::bind' not in (compiler_output or ''):
+        return None
+    fixed = _qualify_socket_bind(source)
+    return None if fixed == source else fixed
+
+
+def java_import_fix(source, compiler_output):
+    """Import java.util & co. when javac cannot find a standard-library class."""
+    missing = set(_JAVA_MISSING_CLASS.findall(compiler_output or '')) & _JAVA_STANDARD_NAMES
+    absent = [name for name in _JAVA_STANDARD_IMPORTS if f'import {name};' not in source]
+    if not missing or not absent:
+        return None
+    return ''.join(f'import {name};\n' for name in absent) + source, sorted(missing)
+
+
+_SCALA_JDK_IMPORTS = {
+    "Files": "java.nio.file.Files", "Paths": "java.nio.file.Paths", "Path": "java.nio.file.Path",
+    "StandardCharsets": "java.nio.charset.StandardCharsets", "InetSocketAddress": "java.net.InetSocketAddress",
+    "HttpServer": "com.sun.net.httpserver.HttpServer", "HttpExchange": "com.sun.net.httpserver.HttpExchange",
+    "HttpHandler": "com.sun.net.httpserver.HttpHandler", "Headers": "com.sun.net.httpserver.Headers",
+    "ConcurrentHashMap": "java.util.concurrent.ConcurrentHashMap", "Executors": "java.util.concurrent.Executors",
+    "URLDecoder": "java.net.URLDecoder", "URI": "java.net.URI", "IOException": "java.io.IOException",
+}
+_SCALA_NOT_FOUND = re.compile(r"Not found: (?:type )?(\w+)")
+
+
+def scala_jdk_import_fix(source, compiler_output):
+    """Import JDK classes (Files, HttpServer, ...) that Scala reports as not found."""
+    reported = {name for name in _SCALA_NOT_FOUND.findall(compiler_output or '') if name in _SCALA_JDK_IMPORTS}
+    if not reported:
+        return None
+    # The compiler stops at the first unknown name on a line: import every listed JDK
+    # class the code uses, not only the one reported.
+    used = {name for name in _SCALA_JDK_IMPORTS if re.search(rf"(?<![\w.]){name}\b", source)}
+    missing = sorted(reported | used)
+    added = [name for name in missing
+             if not re.search(rf"^\s*import\s+{re.escape(_SCALA_JDK_IMPORTS[name])}\b", source, re.M)]
+    if not added:
+        return None
+    lines = [f"import {_SCALA_JDK_IMPORTS[name]}" for name in added]
+    # After any `//> using` directives, which must stay at the top of the file.
+    head = re.match(r"(?:\s*//>.*\n)*", source).end()
+    return source[:head] + "\n".join(lines) + "\n" + source[head:], added
+
+
 def compiler_quick_fix(source, compiler_output, *, language):
     """Return (fixed_source, description) for a known compiler defect, else None."""
+    if language == 'cpp':
+        fixed = cpp_include_fix(source, compiler_output)
+        if fixed is None:
+            fixed = cpp_socket_bind_fix(source, compiler_output)
+            return None if fixed is None else (
+                fixed, 'Called the socket bind as ::bind; with using namespace std a bare bind is std::bind.')
+        added = [h for h in ('<bits/stdc++.h>', *_POSIX_HEADERS)
+                 if f'#include {h}' in fixed and f'#include {h}' not in source]
+        note = ' Called the socket bind as ::bind (a bare bind is std::bind).' if '::bind(' in fixed and '::bind(' not in source else ''
+        return fixed, (f'Added #include {", ".join(added)}; the compiler reported '
+                       'standard-library or POSIX names without their headers.' + note)
+    if language == 'java':
+        result = java_import_fix(source, compiler_output)
+        if result is None:
+            return None
+        fixed, names = result
+        return fixed, f'Imported the standard java.util/java.io packages for {", ".join(names)}.'
     if language != 'scala':
         return None
+    result = scala_jdk_import_fix(source, compiler_output)
+    if result is not None:
+        fixed, names = result
+        return fixed, f'Imported the JDK classes {", ".join(names)}; the compiler reported a JDK class as not found.'
     result = scala_uppercase_pattern_fix(source, compiler_output)
     if result is not None:
         fixed, renames = result

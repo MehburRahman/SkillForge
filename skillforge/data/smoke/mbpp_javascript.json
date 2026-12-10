@@ -1,0 +1,1354 @@
+{
+ "schema_version": 1,
+ "tasks": [
+  {
+   "task_id": "Mbpp/3",
+   "title": "is not prime",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "javascript",
+   "execution_mode": "function",
+   "entry_point": "is_not_prime",
+   "problem_statement": "Write a JavaScript function to identify non-prime numbers.\nExample: require(\"node:assert\").deepEqual(is_not_prime(2),false);\n\nImplement this JavaScript function, keeping the given signature, imports and includes.\n//Write a JavaScript function to identify non-prime numbers.\nfunction is_not_prime(n){\n",
+   "visible_tests": [
+    {
+     "assertion": "require(\"node:assert\").deepEqual(is_not_prime(2),false);",
+     "category": "normal"
+    },
+    {
+     "assertion": "require(\"node:assert\").deepEqual(is_not_prime(10),true);",
+     "category": "normal"
+    },
+    {
+     "assertion": "require(\"node:assert\").deepEqual(is_not_prime(35),true);",
+     "category": "normal"
+    },
+    {
+     "assertion": "require(\"node:assert\").deepEqual(is_not_prime(37),false);",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "const _sf_actual = is_not_prime(10);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(35);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(37);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7919);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10007);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524287);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7920);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10006);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524288);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7921);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10008);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10005);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7918);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524289);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10004);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524286);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524290);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7922);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7923);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10009);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7917);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524285);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7916);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10003);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524284);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7924);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10010);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7915);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524283);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7925);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10011);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10002);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7914);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7926);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524291);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10012);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10001);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524292);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10000);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7927);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7928);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(9999);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524293);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7913);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10013);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10014);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524282);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7912);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(63);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(9998);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(62);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524281);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(23);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(64);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(58);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(60);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(16);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(59);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(9997);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(57);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10015);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(61);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(20);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(56);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(21);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7930);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(55);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7911);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(54);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(19);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(53);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(9996);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524280);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(22);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(9995);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(96);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(9994);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(7931);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(10016);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524279);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(97);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(9993);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(15);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(94);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(65);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(93);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(29);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(66);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(30);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(92);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(41);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(95);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(91);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(14);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(6);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524294);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(4);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524278);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524277);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(90);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(524275);\nconst _sf_expected = true;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(5);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = is_not_prime(3);\nconst _sf_expected = false;\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_3_is_not_prime",
+    "mbpp_plus_hidden_tests": 103
+   }
+  },
+  {
+   "task_id": "Mbpp/4",
+   "title": "heap queue largest",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "javascript",
+   "execution_mode": "function",
+   "entry_point": "heap_queue_largest",
+   "problem_statement": "Write a function to find the n largest integers from a given array of numbers, returned in descending order.\nExample: require(\"node:assert\").deepEqual(heap_queue_largest([25, 35, 22, 85, 14, 65, 75, 22, 58], 3),[85, 75, 65]);\n\nImplement this JavaScript function, keeping the given signature, imports and includes.\n//Write a function to find the n largest integers from a given array of numbers, returned in descending order.\nfunction heap_queue_largest(nums, n){\n",
+   "visible_tests": [
+    {
+     "assertion": "require(\"node:assert\").deepEqual(heap_queue_largest([25, 35, 22, 85, 14, 65, 75, 22, 58], 3),[85, 75, 65]);",
+     "category": "normal"
+    },
+    {
+     "assertion": "require(\"node:assert\").deepEqual(heap_queue_largest([25, 35, 22, 85, 14, 65, 75, 22, 58], 2),[85, 75]);",
+     "category": "normal"
+    },
+    {
+     "assertion": "require(\"node:assert\").deepEqual(heap_queue_largest([25, 35, 22, 85, 14, 65, 75, 22, 58], 5),[85, 75, 65, 58, 35]);",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([25, 35, 22, 85, 14, 65, 75, 22, 58], 2);\nconst _sf_expected = [85, 75];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([25, 35, 22, 85, 14, 65, 75, 22, 58], 5);\nconst _sf_expected = [85, 75, 65, 58, 35];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([9, 8, 7, 6, 5, 4, 3, 2, 1], 3);\nconst _sf_expected = [9, 8, 7];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], 5);\nconst _sf_expected = [1000, 900, 800, 700, 600];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], 7);\nconst _sf_expected = [25, 23, 21, 19, 17, 15, 13];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([10, 20, 30, 40, 50, 60, 70, 80, 90, 100], 3);\nconst _sf_expected = [100, 90, 80];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 200, 100], 4);\nconst _sf_expected = [1000, 900, 800, 700];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([-10, 50, 0, -20, 30, -40, 60, -70, 80, -90, 100], 6);\nconst _sf_expected = [100, 80, 60, 50, 30, 0];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([-10, 50, 0, -20, 30, -40, 60, -70, 80, -90, 100, -70], 3);\nconst _sf_expected = [100, 80, 60];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([9, 8, 7, 6, 5, 4, 3, 2, 1], 2);\nconst _sf_expected = [9, 8];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 25], 7);\nconst _sf_expected = [25, 25, 23, 21, 19, 17, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 199, 100], 4);\nconst _sf_expected = [1000, 900, 800, 700];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 200, 100], 9);\nconst _sf_expected = [1000, 900, 800, 700, 600, 500, 400, 300, 200];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 199, 100], 5);\nconst _sf_expected = [1000, 900, 800, 700, 600];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25], 7);\nconst _sf_expected = [40, 25, 25, 23, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25], 7);\nconst _sf_expected = [25, 25, 23, 21, 19, 18, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([10, 20, 30, 40, 50, 70, 80, 100], 3);\nconst _sf_expected = [100, 80, 70];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([9, 8, 7, 6, 5, 4, 3, 2, 1, 6], 9);\nconst _sf_expected = [9, 8, 7, 6, 6, 5, 4, 3, 2];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], 4);\nconst _sf_expected = [1000, 900, 800, 700];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11], 7);\nconst _sf_expected = [25, 25, 23, 21, 19, 18, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 11], 7);\nconst _sf_expected = [25, 25, 23, 21, 19, 18, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([9, 8, 7, 6, 5, 4, 3, 2, 1, 7], 4);\nconst _sf_expected = [9, 8, 7, 7];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 200, 100, 800], 9);\nconst _sf_expected = [1000, 900, 800, 800, 700, 600, 500, 400, 300];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25], 8);\nconst _sf_expected = [40, 25, 25, 23, 21, 19, 17, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25], 6);\nconst _sf_expected = [25, 25, 23, 21, 19, 18];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 11], 8);\nconst _sf_expected = [25, 25, 23, 21, 19, 18, 15, 13];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 700, 600, 500, 400, 300, 200, 100, 800], 9);\nconst _sf_expected = [1000, 900, 800, 700, 600, 500, 400, 300, 200];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25], 8);\nconst _sf_expected = [40, 25, 25, 23, 21, 19, 17, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], 8);\nconst _sf_expected = [25, 23, 21, 19, 17, 15, 13, 11];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 6, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25], 6);\nconst _sf_expected = [25, 25, 23, 21, 19, 18];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 24, 11], 7);\nconst _sf_expected = [25, 25, 24, 23, 21, 19, 18];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 1, 23, 25, 25, 11, 11], 8);\nconst _sf_expected = [25, 25, 23, 21, 19, 18, 15, 13];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 24, 11], 7);\nconst _sf_expected = [25, 25, 24, 23, 21, 19, 18];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 4, 100], 5);\nconst _sf_expected = [1000, 900, 800, 700, 600];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([70, 900, 800, 700, 600, 500, 400, 300, 200, 100], 4);\nconst _sf_expected = [900, 800, 700, 600];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 21, 500, 400, 300, 200, 100], 9);\nconst _sf_expected = [1000, 900, 800, 700, 600, 500, 400, 300, 200];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40], 8);\nconst _sf_expected = [40, 40, 25, 25, 23, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([100, 200, 300, 400, 500, 600, 4, 700, 800, 900, 1000], 5);\nconst _sf_expected = [1000, 900, 800, 700, 600];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40], 8);\nconst _sf_expected = [40, 40, 25, 25, 23, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], 1);\nconst _sf_expected = [1000];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 199, 701, 100], 4);\nconst _sf_expected = [1000, 900, 800, 701];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], 6);\nconst _sf_expected = [25, 23, 21, 19, 17, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([900, 700, 600, 500, 500, 400, 300, 200, 100, 800, 400], 9);\nconst _sf_expected = [900, 800, 700, 600, 500, 500, 400, 400, 300];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25], 2);\nconst _sf_expected = [25, 25];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 199, 701, 100], 5);\nconst _sf_expected = [1000, 900, 800, 701, 700];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([10, 20, 40, 30, 40, 50, 60, 70, 80, 90, 100], 3);\nconst _sf_expected = [100, 90, 80];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 21, 500, 400, 300, 199, 100], 9);\nconst _sf_expected = [1000, 900, 800, 700, 600, 500, 400, 300, 199];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([900, 700, 600, 500, 500, 400, 300, 200, 100, 800, 400], 10);\nconst _sf_expected = [900, 800, 700, 600, 500, 500, 400, 400, 300, 200];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([8, 7, 6, 5, 5, 4, 2, 1], 2);\nconst _sf_expected = [8, 7];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 800, 700, 600, 500, 400, 300, 4, 100], 5);\nconst _sf_expected = [1000, 800, 700, 600, 500];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 24], 6);\nconst _sf_expected = [25, 24, 23, 21, 19, 18];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([-10, 900, 800, 700, 600, 500, 400, 300, 200, 100, 800], 9);\nconst _sf_expected = [900, 800, 800, 700, 600, 500, 400, 300, 200];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([9, 8, 7, 6, 4, 3, 2, 1], 4);\nconst _sf_expected = [9, 8, 7, 6];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([9, 8, 7, 6, 5, 4, 3, 2, 1, 7], 2);\nconst _sf_expected = [9, 8];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 14, 15, 17, 19, 21, 23, 25], 8);\nconst _sf_expected = [25, 23, 21, 19, 17, 15, 14, 13];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 199, 701, 100, 100], 5);\nconst _sf_expected = [1000, 900, 800, 701, 700];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 24, 25], 7);\nconst _sf_expected = [40, 25, 24, 23, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 17, 19, 21, 23, 25, 25], 7);\nconst _sf_expected = [25, 25, 23, 21, 19, 17, 13];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 21, 500, 400, 300, 200, 100], 4);\nconst _sf_expected = [1000, 900, 800, 700];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 199, 701], 4);\nconst _sf_expected = [1000, 900, 800, 701];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([-10, 900, 800, 700, 600, 500, 400, 300, 200, 100, 800], 10);\nconst _sf_expected = [900, 800, 800, 700, 600, 500, 400, 300, 200, 100];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([10, 21, 30, 40, 50, 70, 80, 100], 3);\nconst _sf_expected = [100, 80, 70];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 14, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40], 8);\nconst _sf_expected = [40, 40, 25, 25, 23, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 300, 199, 701, 701], 4);\nconst _sf_expected = [1000, 900, 800, 701];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 25, 7, 9, 11, 13, 15, 16, 19, 21, 23, 25], 7);\nconst _sf_expected = [25, 25, 23, 21, 19, 16, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 14, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40], 2);\nconst _sf_expected = [40, 40];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([9, 8, 7, 6, 5, 4, 3, 2, 1, 6], 8);\nconst _sf_expected = [9, 8, 7, 6, 6, 5, 4, 3];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([101, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], 5);\nconst _sf_expected = [1000, 900, 800, 700, 600];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([100, 200, 400, 500, 600, 800, 900, 1000], 5);\nconst _sf_expected = [1000, 900, 800, 600, 500];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 21, 500, 400, 300, 200, 100], 5);\nconst _sf_expected = [1000, 900, 800, 700, 600];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 21, 500, 400, 300, 199, 800, 100], 9);\nconst _sf_expected = [1000, 900, 800, 800, 700, 600, 500, 400, 300];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([8, 7, 6, 5, 5, 4, 2, 0], 2);\nconst _sf_expected = [8, 7];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([100, 200, 300, 400, 500, 599, 700, 800, 900, 1000], 1);\nconst _sf_expected = [1000];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 21, 11, 13, 15, 17, 19, 21, 23, 25, 21], 7);\nconst _sf_expected = [25, 23, 21, 21, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 8, 7, 6, 5, 4, 3, 2, 1, 6, 5], 9);\nconst _sf_expected = [1000, 8, 7, 6, 6, 5, 5, 4, 3];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([101, 100, 200, 300, 3, 400, 500, 600, 700, 800, 900, 1000], 5);\nconst _sf_expected = [1000, 900, 800, 700, 600];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 40, 24, 25], 7);\nconst _sf_expected = [40, 25, 24, 23, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 25, 7], 7);\nconst _sf_expected = [25, 25, 23, 21, 19, 17, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 900, 600, 500, 400, 300, 199, 100], 4);\nconst _sf_expected = [1000, 900, 900, 800];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 1, 23, 25, 25, 11, 11], 7);\nconst _sf_expected = [25, 25, 23, 21, 19, 18, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 8, 7, 6, 5, 4, 3, 2, 1, 6], 9);\nconst _sf_expected = [1000, 8, 7, 6, 6, 5, 4, 3, 2];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([101, 100, 200, 300, 3, 400, 500, 600, 700, 800, 40, 1000], 5);\nconst _sf_expected = [1000, 800, 700, 600, 500];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 23, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 1, 23, 25, 25, 11, 11], 8);\nconst _sf_expected = [25, 25, 23, 23, 21, 19, 18, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 15, 500, 400, 300, 4, 100, 400], 5);\nconst _sf_expected = [1000, 900, 800, 700, 600];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 40, 24, 25], 8);\nconst _sf_expected = [40, 25, 24, 23, 21, 19, 17, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 17, 19, 21, 23, 25, 25], 8);\nconst _sf_expected = [25, 25, 23, 21, 19, 17, 13, 11];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 24, 11, 21], 7);\nconst _sf_expected = [25, 25, 24, 23, 21, 21, 19];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([8, 7, 6, 5, 4, 2, 1, 8], 2);\nconst _sf_expected = [8, 8];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 900, 800, 700, 600, 500, 400, 1001, 300, 200, 100], 9);\nconst _sf_expected = [1001, 1000, 900, 800, 700, 600, 500, 400, 300];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1000, 8, 7, 6, 5, 4, 3, 99, 2, 1, 6], 9);\nconst _sf_expected = [1000, 99, 8, 7, 6, 6, 5, 4, 3];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25], 9);\nconst _sf_expected = [40, 25, 25, 23, 21, 19, 17, 15, 13];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([-10, 900, 800, 700, 600, 500, 400, 300, 200, 100, 800], 3);\nconst _sf_expected = [900, 800, 800];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], 5);\nconst _sf_expected = [25, 23, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 9, 11, 13, 15, 17, 21, 23, 40, 25, 25], 8);\nconst _sf_expected = [40, 25, 25, 23, 21, 17, 15, 13];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 9, 900, 13, 15, 17, 19, 21, 19, 25, 25, 7], 7);\nconst _sf_expected = [900, 25, 25, 21, 19, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 6, 14, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40], 2);\nconst _sf_expected = [40, 40];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([9, 8, 7, 6, 5, 4, 3, 2, 1, 4, 7], 4);\nconst _sf_expected = [9, 8, 7, 7];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 40, 24, 25], 8);\nconst _sf_expected = [40, 25, 24, 23, 21, 19, 17, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 13, 15, 13, 21, 1, 23, 25, 25, 11, 11], 8);\nconst _sf_expected = [25, 25, 23, 21, 15, 13, 13, 11];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([100, 200, 400, 500, 800, 900, 1000], 5);\nconst _sf_expected = [1000, 900, 800, 500, 400];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([1, 3, 5, 7, 9, 11, 22, 13, 15, 17, 19, 21, 23, 40, 25, 25], 8);\nconst _sf_expected = [40, 25, 25, 23, 22, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25], 8);\nconst _sf_expected = [40, 25, 25, 23, 21, 19, 17, 15];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([3, 5, 8, 9, 11, 17, 19, 21, 23, 40, 24, 25], 7);\nconst _sf_expected = [40, 25, 24, 23, 21, 19, 17];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([100, 200, 300, 400, 30, 600, 700, 800, 900, 1000], 4);\nconst _sf_expected = [1000, 900, 800, 700];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = heap_queue_largest([900, 700, 600, 500, 500, 400, 300, 200, 100, 800, 400, 900], 10);\nconst _sf_expected = [900, 900, 800, 700, 600, 500, 500, 400, 400, 300];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_4_heap_queue_largest",
+    "mbpp_plus_hidden_tests": 105
+   }
+  },
+  {
+   "task_id": "Mbpp/12",
+   "title": "sort matrix",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "javascript",
+   "execution_mode": "function",
+   "entry_point": "sort_matrix",
+   "problem_statement": "Write a function to sort a given matrix in ascending order according to the sum of its rows.\nExample: require(\"node:assert\").deepEqual(sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]]),[[1, 1, 1], [1, 2, 3], [2, 4, 5]]);\n\nImplement this JavaScript function, keeping the given signature, imports and includes.\n//Write a function to sort a given matrix in ascending order according to the sum of its rows.\nfunction sort_matrix(M){\n",
+   "visible_tests": [
+    {
+     "assertion": "require(\"node:assert\").deepEqual(sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]]),[[1, 1, 1], [1, 2, 3], [2, 4, 5]]);",
+     "category": "normal"
+    },
+    {
+     "assertion": "require(\"node:assert\").deepEqual(sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]]),[[-2, 4, -5], [1, -1, 1], [1, 2, 3]]);",
+     "category": "normal"
+    },
+    {
+     "assertion": "require(\"node:assert\").deepEqual(sort_matrix([[5, 8, 9], [6, 4, 3], [2, 1, 4]]),[[2, 1, 4], [6, 4, 3], [5, 8, 9]]);",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]]);\nconst _sf_expected = [[-2, 4, -5], [1, -1, 1], [1, 2, 3]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[5, 8, 9], [6, 4, 3], [2, 1, 4]]);\nconst _sf_expected = [[2, 1, 4], [6, 4, 3], [5, 8, 9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9], [-6, -4, -3], [-2, -1, -4]]);\nconst _sf_expected = [[-5, -8, -9], [-6, -4, -3], [-2, -1, -4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1000000, 999999, 999998], [999997, 999996, 999995], [999994, 999993, 999992]]);\nconst _sf_expected = [[999994, 999993, 999992], [999997, 999996, 999995], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999999999, 999999998, 999999997], [999999996, 999999995, 999999994], [999999993, 999999992, 999999991]]);\nconst _sf_expected = [[999999993, 999999992, 999999991], [999999996, 999999995, 999999994], [999999999, 999999998, 999999997]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[9, 8, 7], [6, 5, 4], [3, 2, 1], [0, -1, -2], [-3, -4, -5]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [3, 2, 1], [6, 5, 4], [9, 8, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[5, -2, 4], [1, -3, 7], [-6, 8, -1], [0, 9, -5]]);\nconst _sf_expected = [[-6, 8, -1], [0, 9, -5], [1, -3, 7], [5, -2, 4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[11, -5, 23, 0], [6, 9, -8, 15], [-2, 10, 7, -4], [20, -3, 1, 18]]);\nconst _sf_expected = [[-2, 10, 7, -4], [6, 9, -8, 15], [11, -5, 23, 0], [20, -3, 1, 18]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999999999, 999999998, 999999997], [999999996, 999999995, 999999994], [999999993, 999999992, 999999991], [999999999, 999999998, 999999997]]);\nconst _sf_expected = [[999999993, 999999992, 999999991], [999999996, 999999995, 999999994], [999999999, 999999998, 999999997], [999999999, 999999998, 999999997]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1000000, 999999, 999998], [999997, 999996, 999995], [999994, 999993, 999992], [999997, 999996, 999995]]);\nconst _sf_expected = [[999994, 999993, 999992], [999997, 999996, 999995], [999997, 999996, 999995], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-2, 10, 7, -4], [20, -3, 1, 18]]);\nconst _sf_expected = [[-2, 10, 7, -4], [20, -3, 1, 18]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1, -3, 7], [-6, 8, -1]]);\nconst _sf_expected = [[-6, 8, -1], [1, -3, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[6, 5, 4], [3, 2, 1], [0, -1, -2], [-3, -4, -5]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [3, 2, 1], [6, 5, 4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9], [-6, -4, -3], [-5, -8, -9]]);\nconst _sf_expected = [[-5, -8, -9], [-5, -8, -9], [-6, -4, -3]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9]]);\nconst _sf_expected = [[-5, -8, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1000000, 999999, 999998], [999994, 999993, 999999998], [999997, 999996, 999995], [999994, 999993, 999999998], [999997, 999996, 999995]]);\nconst _sf_expected = [[999997, 999996, 999995], [999997, 999996, 999995], [1000000, 999999, 999998], [999994, 999993, 999999998], [999994, 999993, 999999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999999999, 999999998, 999999997], [999999996, 999999995, 999999994], [999999993, 999999992, 999999991], [999999999, 999999998, 999999997], [999999999, 999999998, 999999997]]);\nconst _sf_expected = [[999999993, 999999992, 999999991], [999999996, 999999995, 999999994], [999999999, 999999998, 999999997], [999999999, 999999998, 999999997], [999999999, 999999998, 999999997]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9, -9]]);\nconst _sf_expected = [[-5, -8, -9, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-6, -4, -3], [-2, -1, -4]]);\nconst _sf_expected = [[-6, -4, -3], [-2, -1, -4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9, -9, -5]]);\nconst _sf_expected = [[-5, -8, -9, -9, -5]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9, -9], [-5, -8, -9, -9]]);\nconst _sf_expected = [[-5, -8, -9, -9], [-5, -8, -9, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[20, -3, 1, 18]]);\nconst _sf_expected = [[20, -3, 1, 18]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[6, 5, 4], [3, 2, 1], [0, -1, -2], [-3, -4, -5], [0, -1, -2]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [0, -1, -2], [3, 2, 1], [6, 5, 4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1000000, 999999, 999998], [999997, 999996, 999995], [999994, 999993, 999992], [1000000, 999999, 999998]]);\nconst _sf_expected = [[999994, 999993, 999992], [999997, 999996, 999995], [1000000, 999999, 999998], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[3, 2, 1], [0, -1, -2], [-3, -4, -5], [0, -1, -2]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [0, -1, -2], [3, 2, 1]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-6, -4, -3], [-2, -1, -4], [-2, -1, -4]]);\nconst _sf_expected = [[-6, -4, -3], [-2, -1, -4], [-2, -1, -4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9], [-2, -1, -4]]);\nconst _sf_expected = [[-5, -8, -9], [-2, -1, -4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999995, -1, -2], [6, 5, 4], [3, 2, 1], [999995, -1, -2], [-3, -4, -5], [999995, -1, -2]]);\nconst _sf_expected = [[-3, -4, -5], [3, 2, 1], [6, 5, 4], [999995, -1, -2], [999995, -1, -2], [999995, -1, -2]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9], [999999999, -1, -4]]);\nconst _sf_expected = [[-5, -8, -9], [999999999, -1, -4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6]]);\nconst _sf_expected = [[-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1000000, 999999, 999998], [999997, 999996, 999995]]);\nconst _sf_expected = [[999997, 999996, 999995], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9, -9, -5], [-5, -8, -9, -9, -5]]);\nconst _sf_expected = [[-5, -8, -9, -9, -5], [-5, -8, -9, -9, -5]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6]]);\nconst _sf_expected = [[-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9], [-6, -4, -3], [-5, -8, -9], [-5, -8, -9]]);\nconst _sf_expected = [[-5, -8, -9], [-5, -8, -9], [-5, -8, -9], [-6, -4, -3]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999994, 999993, 1], [1000000, 999999, 999998], [999994, 999993, 1], [999997, 999996, 999995], [999994, 999993, 1], [999997, 999996, 999995]]);\nconst _sf_expected = [[999994, 999993, 1], [999994, 999993, 1], [999994, 999993, 1], [999997, 999996, 999995], [999997, 999996, 999995], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[5, -2, 4], [-6, 8, -1], [0, 9, -5]]);\nconst _sf_expected = [[-6, 8, -1], [0, 9, -5], [5, -2, 4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1000000, 999999, 999998], [999997, 999996, 999995], [999994, 999993, 999992], [999997, 999996, 999995], [1000000, 999999, 999998]]);\nconst _sf_expected = [[999994, 999993, 999992], [999997, 999996, 999995], [999997, 999996, 999995], [1000000, 999999, 999998], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, 999999991], [-6, -4, -3], [-5, -8, 999999991], [-5, -8, 999999991]]);\nconst _sf_expected = [[-6, -4, -3], [-5, -8, 999999991], [-5, -8, 999999991], [-5, -8, 999999991]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999994, 999993, 1], [1000000, 999999, 999998], [999994, 999993, 1], [999997, 999996, 999995], [999997, 999996, 999995], [999997, 999996, 999995]]);\nconst _sf_expected = [[999994, 999993, 1], [999994, 999993, 1], [999997, 999996, 999995], [999997, 999996, 999995], [999997, 999996, 999995], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-9, 20, -3, 1, 18]]);\nconst _sf_expected = [[-9, 20, -3, 1, 18]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[5, -2, 4], [-6, 8, -1]]);\nconst _sf_expected = [[-6, 8, -1], [5, -2, 4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999994, 999993, 1], [1000000, 999999, 999998], [999994, 999993, 1], [999995, 999996, 999995], [999995, 999996, 999995], [999995, 999996, 999995]]);\nconst _sf_expected = [[999994, 999993, 1], [999994, 999993, 1], [999995, 999996, 999995], [999995, 999996, 999995], [999995, 999996, 999995], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999999996, 999999995, 999999994], [999999993, 999999992, 999999991], [999999999, 999999998, 999999997]]);\nconst _sf_expected = [[999999993, 999999992, 999999991], [999999996, 999999995, 999999994], [999999999, 999999998, 999999997]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[9, 8, 7], [6, 5, 4], [3, 2, 1], [0, -1, -2], [-3, -4, -5], [3, 2, 1]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [3, 2, 1], [3, 2, 1], [6, 5, 4], [9, 8, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[0, 0, -6, 8, -1], [0, 0, -6, 8, -1], [0, 0, -6, 8, -1]]);\nconst _sf_expected = [[0, 0, -6, 8, -1], [0, 0, -6, 8, -1], [0, 0, -6, 8, -1]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-1, 999999999, -1, -4], [-1, 999999999, -1, -4]]);\nconst _sf_expected = [[-1, 999999999, -1, -4], [-1, 999999999, -1, -4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[6, 5, 4], [3, 2, 1], [0, -1, -2], [-3, -4, -5], [3, 2, 1]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [3, 2, 1], [3, 2, 1], [6, 5, 4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, 2, -9], [-5, -8, 2, -9], [-5, -8, 2, -9]]);\nconst _sf_expected = [[-5, -8, 2, -9], [-5, -8, 2, -9], [-5, -8, 2, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[9, 8, 7], [6, 5, 4], [0, -1, -2], [-3, -4, -5], [3, 2, 1], [3, 2, 1]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [3, 2, 1], [3, 2, 1], [6, 5, 4], [9, 8, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9, -9], [-5, -8, -9, -9], [-5, -8, -9, -9]]);\nconst _sf_expected = [[-5, -8, -9, -9], [-5, -8, -9, -9], [-5, -8, -9, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[9, 8, 7], [6, 5, 4], [3, 2, 1], [0, -1, -2], [-3, -4, -5], [0, -1, -2]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [0, -1, -2], [3, 2, 1], [6, 5, 4], [9, 8, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-7, -4, -3], [-7, -4, -3]]);\nconst _sf_expected = [[-7, -4, -3], [-7, -4, -3]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999999996, 999999994, 999999994], [999999993, 999999992, 999999991]]);\nconst _sf_expected = [[999999993, 999999992, 999999991], [999999996, 999999994, 999999994]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, 999999995, 10, 999999991], [-5, 999999995, 10, 999999991], [-5, 999999995, 10, 999999991], [-5, 999999995, 10, 999999991], [-5, 999999995, 10, 999999991]]);\nconst _sf_expected = [[-5, 999999995, 10, 999999991], [-5, 999999995, 10, 999999991], [-5, 999999995, 10, 999999991], [-5, 999999995, 10, 999999991], [-5, 999999995, 10, 999999991]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[0, 6, 0, -6, 8, -1], [0, 6, 0, -6, 8, -1], [0, 6, 0, -6, 8, -1]]);\nconst _sf_expected = [[0, 6, 0, -6, 8, -1], [0, 6, 0, -6, 8, -1], [0, 6, 0, -6, 8, -1]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[9, 8, 7], [6, 5, 4], [0, -1, -2], [-3, -4, -5], [5, 2, 1], [5, 2, 1], [0, -1, -2]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [0, -1, -2], [5, 2, 1], [5, 2, 1], [6, 5, 4], [9, 8, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5]]);\nconst _sf_expected = [[-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5], [-5, 999999995, 10, 999999991, -5]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1]]);\nconst _sf_expected = [[0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9, -5]]);\nconst _sf_expected = [[-5, -8, -9, -5]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-9, -5, -8, -8, -9, 18, -8, -6], [-9, -5, -8, -8, -9, 18, -8, -6], [-9, -5, -8, -8, -9, 18, -8, -6], [-9, -5, -8, -8, -9, 18, -8, -6], [-9, -5, -8, -8, -9, 18, -8, -6]]);\nconst _sf_expected = [[-9, -5, -8, -8, -9, 18, -8, -6], [-9, -5, -8, -8, -9, 18, -8, -6], [-9, -5, -8, -8, -9, 18, -8, -6], [-9, -5, -8, -8, -9, 18, -8, -6], [-9, -5, -8, -8, -9, 18, -8, -6]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[6, 5, 4], [0, -1, -2], [-3, -4, -5], [0, -1, -2]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [0, -1, -2], [6, 5, 4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[10, -1, -2], [3, 2, 1], [10, -1, -2], [10, -1, -2], [-3, -4, -5], [10, -1, -2], [10, -1, -2]]);\nconst _sf_expected = [[-3, -4, -5], [3, 2, 1], [10, -1, -2], [10, -1, -2], [10, -1, -2], [10, -1, -2], [10, -1, -2]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1000000, 999999, 999998], [999994, 999993, 999999998], [999997, 999996, 999995], [999994, 999993, 999999998], [999997, 999996, 999995], [999994, 999993, 999999998]]);\nconst _sf_expected = [[999997, 999996, 999995], [999997, 999996, 999995], [1000000, 999999, 999998], [999994, 999993, 999999998], [999994, 999993, 999999998], [999994, 999993, 999999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[9, 8, 7], [6, 5, 4], [0, -1, -2], [3, 2, 1], [3, 2, 1]]);\nconst _sf_expected = [[0, -1, -2], [3, 2, 1], [3, 2, 1], [6, 5, 4], [9, 8, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999997, 999996, 999995]]);\nconst _sf_expected = [[999997, 999996, 999995]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[20, -3, 18]]);\nconst _sf_expected = [[20, -3, 18]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999999996, 999999995, 999999994], [-1, 999999992, 999999991], [-1, 999999992, 999999991], [999999999, 999999998, 999999997]]);\nconst _sf_expected = [[-1, 999999992, 999999991], [-1, 999999992, 999999991], [999999996, 999999995, 999999994], [999999999, 999999998, 999999997]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8]]);\nconst _sf_expected = [[-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -9, -8, -9, -9, -5], [-5, -9, -8, -9, -9, -5]]);\nconst _sf_expected = [[-5, -9, -8, -9, -9, -5], [-5, -9, -8, -9, -9, -5]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[5, -2, 4], [-6, 8, -1], [5, -2, 4]]);\nconst _sf_expected = [[-6, 8, -1], [5, -2, 4], [5, -2, 4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999994, 999993, 1], [999994, 999993, 1], [999995, 999996, 999995], [999995, 999996, 999995], [999995, 999996, 999995]]);\nconst _sf_expected = [[999994, 999993, 1], [999994, 999993, 1], [999995, 999996, 999995], [999995, 999996, 999995], [999995, 999996, 999995]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8]]);\nconst _sf_expected = [[-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8], [-5, -8, -8, -9, 18, -8, -6, -8]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -9, 2, -9], [-5, -9, 2, -9], [-5, -9, 2, -9]]);\nconst _sf_expected = [[-5, -9, 2, -9], [-5, -9, 2, -9], [-5, -9, 2, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[20, -3, 1, 18], [20, -3, 1, 18]]);\nconst _sf_expected = [[20, -3, 1, 18], [20, -3, 1, 18]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-3, 1, 18], [-3, 1, 18], [-3, 1, 18], [-3, 1, 18]]);\nconst _sf_expected = [[-3, 1, 18], [-3, 1, 18], [-3, 1, 18], [-3, 1, 18]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999997, 999996, 999995], [999994, 10, 999992], [999997, 999996, 999995]]);\nconst _sf_expected = [[999994, 10, 999992], [999997, 999996, 999995], [999997, 999996, 999995]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[9, 8, 7], [6, 5, 4], [0, -1, -2], [-3, -4, -5]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [6, 5, 4], [9, 8, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1]]);\nconst _sf_expected = [[0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1], [0, 3, 3, -6, 8, -1]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9], [-5, -8, -9]]);\nconst _sf_expected = [[-5, -8, -9], [-5, -8, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-1, 999999999, -1, 2, -4, 2], [-1, 999999999, -1, 2, -4, 2], [-1, 999999999, -1, 2, -4, 2]]);\nconst _sf_expected = [[-1, 999999999, -1, 2, -4, 2], [-1, 999999999, -1, 2, -4, 2], [-1, 999999999, -1, 2, -4, 2]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6]]);\nconst _sf_expected = [[-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9], [-6, -4, -3], [-2, -1, -4], [-2, -1, -4]]);\nconst _sf_expected = [[-5, -8, -9], [-6, -4, -3], [-2, -1, -4], [-2, -1, -4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[1000000, 999999, 999998], [999997, 999996, 999995], [1000000, 999999, 999998]]);\nconst _sf_expected = [[999997, 999996, 999995], [1000000, 999999, 999998], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[9, 8, 7], [0, -1, -2], [-3, -4, -5]]);\nconst _sf_expected = [[-3, -4, -5], [0, -1, -2], [9, 8, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[0, 999999992, 0, -6, 8, -1, 8], [0, 999999992, 0, -6, 8, -1, 8], [0, 999999992, 0, -6, 8, -1, 8], [0, 999999992, 0, -6, 8, -1, 8], [0, 999999992, 0, -6, 8, -1, 8]]);\nconst _sf_expected = [[0, 999999992, 0, -6, 8, -1, 8], [0, 999999992, 0, -6, 8, -1, 8], [0, 999999992, 0, -6, 8, -1, 8], [0, 999999992, 0, -6, 8, -1, 8], [0, 999999992, 0, -6, 8, -1, 8]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9]]);\nconst _sf_expected = [[-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999999999, 999999998, 999999997], [999999996, 999999995, 999999994], [999999993, 999999992, 999999991], [999999999, 999999998, 999999997], [999999996, 999999995, 999999994]]);\nconst _sf_expected = [[999999993, 999999992, 999999991], [999999996, 999999995, 999999994], [999999996, 999999995, 999999994], [999999999, 999999998, 999999997], [999999999, 999999998, 999999997]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-8, -8, -9, 18, -8, -6, -8], [-8, -8, -9, 18, -8, -6, -8], [-8, -8, -9, 18, -8, -6, -8], [-8, -8, -9, 18, -8, -6, -8], [-8, -8, -9, 18, -8, -6, -8]]);\nconst _sf_expected = [[-8, -8, -9, 18, -8, -6, -8], [-8, -8, -9, 18, -8, -6, -8], [-8, -8, -9, 18, -8, -6, -8], [-8, -8, -9, 18, -8, -6, -8], [-8, -8, -9, 18, -8, -6, -8]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[6, 5, 4], [0, 0, -2], [3, 2, 1], [0, 0, -2], [-3, -4, -5], [0, 0, -2]]);\nconst _sf_expected = [[-3, -4, -5], [0, 0, -2], [0, 0, -2], [0, 0, -2], [3, 2, 1], [6, 5, 4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[11, -5, 23, 0], [-2, 10, 7, -4]]);\nconst _sf_expected = [[-2, 10, 7, -4], [11, -5, 23, 0]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, 999999995, 10, 999999991, 999999995, 10], [-5, 999999995, 10, 999999991, 999999995, 10], [-5, 999999995, 10, 999999991, 999999995, 10], [-5, 999999995, 10, 999999991, 999999995, 10], [-5, 999999995, 10, 999999991, 999999995, 10]]);\nconst _sf_expected = [[-5, 999999995, 10, 999999991, 999999995, 10], [-5, 999999995, 10, 999999991, 999999995, 10], [-5, 999999995, 10, 999999991, 999999995, 10], [-5, 999999995, 10, 999999991, 999999995, 10], [-5, 999999995, 10, 999999991, 999999995, 10]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[8, 1, 7], [8, 1, 7], [8, 1, 7], [-6, 8, -1]]);\nconst _sf_expected = [[-6, 8, -1], [8, 1, 7], [8, 1, 7], [8, 1, 7]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-1, 999999999, -1, -4], [-1, 999999999, -1, -4], [-1, 999999999, -1, -4]]);\nconst _sf_expected = [[-1, 999999999, -1, -4], [-1, 999999999, -1, -4], [-1, 999999999, -1, -4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -9], [-6, -4, -3], [-2, -1, -4], [-5, -8, -9]]);\nconst _sf_expected = [[-5, -8, -9], [-5, -8, -9], [-6, -4, -3], [-2, -1, -4]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-4, -3], [-4, -3], [-4, -3]]);\nconst _sf_expected = [[-4, -3], [-4, -3], [-4, -3]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[0, 3, -6, 8, -1], [0, 3, -6, 8, -1], [0, 3, -6, 8, -1], [0, 3, -6, 8, -1], [0, 3, -6, 8, -1], [0, 3, -6, 8, -1]]);\nconst _sf_expected = [[0, 3, -6, 8, -1], [0, 3, -6, 8, -1], [0, 3, -6, 8, -1], [0, 3, -6, 8, -1], [0, 3, -6, 8, -1], [0, 3, -6, 8, -1]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6]]);\nconst _sf_expected = [[-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6], [-5, -8, -8, -9, 18, -8, -6]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999994, 999993, 1], [1000000, 999999, 999998], [999997, 999996, 999995], [999994, 999993, 1], [999997, 999996, 999995]]);\nconst _sf_expected = [[999994, 999993, 1], [999994, 999993, 1], [999997, 999996, 999995], [999997, 999996, 999995], [1000000, 999999, 999998]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-1, 999999999, -1, 2, -4, 2], [-1, 999999999, -1, 2, -4, 2]]);\nconst _sf_expected = [[-1, 999999999, -1, 2, -4, 2], [-1, 999999999, -1, 2, -4, 2]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[999999998, -8, -8, -9, 18, -8, -6], [999999998, -8, -8, -9, 18, -8, -6]]);\nconst _sf_expected = [[999999998, -8, -8, -9, 18, -8, -6], [999999998, -8, -8, -9, 18, -8, -6]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -8, -9, 18, -8, 20, -8, 11, -9], [-5, -8, -8, -9, 18, -8, 20, -8, 11, -9], [-5, -8, -8, -9, 18, -8, 20, -8, 11, -9], [-5, -8, -8, -9, 18, -8, 20, -8, 11, -9], [-5, -8, -8, -9, 18, -8, 20, -8, 11, -9]]);\nconst _sf_expected = [[-5, -8, -8, -9, 18, -8, 20, -8, 11, -9], [-5, -8, -8, -9, 18, -8, 20, -8, 11, -9], [-5, -8, -8, -9, 18, -8, 20, -8, 11, -9], [-5, -8, -8, -9, 18, -8, 20, -8, 11, -9], [-5, -8, -8, -9, 18, -8, 20, -8, 11, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9]]);\nconst _sf_expected = [[-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9], [-5, -8, -7, -9, 18, -8, -6, -8, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-9, 20, -3, 1, 1000000, 18]]);\nconst _sf_expected = [[-9, 20, -3, 1, 1000000, 18]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, 2], [-5, -8, 2], [-5, -8, 2]]);\nconst _sf_expected = [[-5, -8, 2], [-5, -8, 2], [-5, -8, 2]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    },
+    {
+     "assertion": "const _sf_actual = sort_matrix([[-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9]]);\nconst _sf_expected = [[-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9], [-5, -8, -8, -9, 18, -8, -6, -8, -9]];\nrequire(\"node:assert\").ok(require(\"node:util\").isDeepStrictEqual(_sf_actual, _sf_expected), \"expected \" + JSON.stringify(_sf_expected) + \", got \" + JSON.stringify(_sf_actual));",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_12_sort_matrix",
+    "mbpp_plus_hidden_tests": 105
+   }
+  }
+ ]
+}

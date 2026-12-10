@@ -150,13 +150,24 @@ def test_function_run_without_trusted_tests_fails_before_model_calls_or_history(
     assert client.requests == []
 
 
+def missing_toolchain(monkeypatch, language):
+    """Simulate a machine without the compiler the catalog's language needs."""
+    import importlib
+    module = importlib.import_module(f"src.verifier.runners.{language}")
+
+    def preflight(execution_mode="stdio"):
+        raise RuntimeError(f"{language} toolchain not found")
+    monkeypatch.setattr(module, "preflight", preflight)
+
+
 @pytest.mark.parametrize("task", [function_task("java"), function_task("cpp")])
-def test_benchmark_respects_catalog_contract_before_starting_sweep(tmp_path, task):
+def test_benchmark_respects_catalog_contract_before_starting_sweep(tmp_path, monkeypatch, task):
+    missing_toolchain(monkeypatch, task["language"])
     path = tmp_path / "catalog.json"
     write_benchmark(path, [task])
     client = BenchmarkClient()
     with ExperimentStore(tmp_path / "history.db") as store:
-        with pytest.raises(ValueError, match="execution is not implemented"):
+        with pytest.raises(RuntimeError, match="toolchain not found"):
             run_benchmark(client, load_benchmark(path), history_store=store, run_id="new")
         assert store._connection.execute("SELECT COUNT(*) FROM benchmark_runs").fetchone()[0] == 0
     assert client.requests == []
@@ -173,6 +184,8 @@ def test_language_filter_never_reinterprets_other_language_tasks(tmp_path):
 
 @pytest.mark.parametrize("task", [function_task("java"), function_task("cpp")])
 def test_cli_cannot_silently_treat_function_catalog_as_python_stdio(tmp_path, monkeypatch, task):
+    # The toolchain check runs only if the catalog's language is honoured.
+    missing_toolchain(monkeypatch, task["language"])
     path = tmp_path / "catalog.json"
     database = tmp_path / "unused.db"
     write_benchmark(path, [task])
@@ -196,6 +209,7 @@ def test_cli_rejects_conflicting_catalog_language(tmp_path, monkeypatch, capsys)
 
 
 def test_benchmark_cli_rejects_unsupported_contract_before_opening_history(tmp_path, monkeypatch):
+    missing_toolchain(monkeypatch, "java")
     path, database = tmp_path / "catalog.json", tmp_path / "unused.db"
     write_benchmark(path, [function_task("java")])
     monkeypatch.setattr(sys, "argv", ["run_benchmark.py", str(path), "--history-db", str(database)])

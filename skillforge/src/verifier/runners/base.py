@@ -92,6 +92,13 @@ class LanguageRunner:
         if not inputs:
             return []
         function_mode = execution_mode == ExecutionMode.FUNCTION
+        if execution_mode == ExecutionMode.HTTP:
+            # Each scenario starts a fresh interpreter process serving the candidate.
+            from src.verifier.runners.http import run_local_http
+            with tempfile.TemporaryDirectory(prefix="skillforge-") as directory:
+                candidate = Path(directory) / ("candidate" + self.suffix)
+                candidate.write_text(code, encoding="utf-8")
+                return run_local_http(self.command(candidate), inputs, timeout)
         if function_mode and any(not isinstance(test, str) or not test.strip() for test in inputs):
             raise ValueError("function tests must be non-empty native assertion source")
         with tempfile.TemporaryDirectory(prefix="skillforge-") as directory:

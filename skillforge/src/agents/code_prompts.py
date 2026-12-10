@@ -6,6 +6,7 @@ from pathlib import Path
 
 from src.benchmark.execution_mode import ExecutionMode, validate_execution
 from src.benchmark.language import Language
+from src.agents.http_skeletons import SKELETON_LANGUAGES, handler_contract
 
 
 PROMPT_TEMPLATE_VERSION = "compile-first-grounded-review-v18"
@@ -52,6 +53,30 @@ def execution_contract(language="python", execution_mode="stdio", entry_point=No
             "When splitting complete input, preserve trailing empty fields if the format allows them. "
             "Use lowercase identifiers for destructuring pattern bindings; uppercase patterns refer to stable identifiers."
         )
+    elif language == Language.CPP:
+        runtime = (
+            "C++17 compiled with clang++/g++ (-std=c++17 -O2). Use only the C++ standard library; "
+            "#include <bits/stdc++.h> is available. Use long long (or long) for values that can exceed 32 bits. "
+            "Avoid undefined behaviour: check bounds before indexing and never read uninitialised variables."
+        )
+        stdin = (
+            "Define int main(). Read standard input with std::cin (for speed call "
+            "std::ios::sync_with_stdio(false); std::cin.tie(nullptr);). operator>> skips whitespace, "
+            "including newlines; use std::getline only when line boundaries matter, and remember that "
+            "a getline after operator>> first reads the rest of the current line."
+        )
+    elif language == Language.JAVA:
+        runtime = (
+            "Java 21 (javac). Use only the JDK standard library (org.javatuples is also on the classpath). "
+            "Use long for values that can exceed 32 bits. Compare objects (String, Long, lists) with "
+            ".equals, never ==. Do not declare a package."
+        )
+        stdin = (
+            "Define public class Main with public static void main(String[] args). Read standard input "
+            "with a BufferedReader over System.in (or Scanner for small inputs); split tokens on any "
+            "whitespace when the format is whitespace-separated, and read whole lines when line "
+            "boundaries matter. Print with System.out (a StringBuilder or PrintWriter for large output)."
+        )
     else:
         raise ValueError(f"{language} generation prompts are not implemented")
 
@@ -61,6 +86,11 @@ def execution_contract(language="python", execution_mode="stdio", entry_point=No
             "If the task has no input, do not read stdin.\n"
             "Write only the required answer to standard output, following the task's input/output formats."
         )
+    elif mode == ExecutionMode.HTTP and language.value in SKELETON_LANGUAGES:
+        # The model writes only handle(); a tested server is placed around it.
+        interface = handler_contract(language.value)
+    elif mode == ExecutionMode.HTTP and language != Language.SCALA:
+        interface = _http_interface(language)
     elif mode == ExecutionMode.HTTP:
         interface = (
             "Execution mode: http. Define object Main with def main(args: Array[String]): Unit. "
@@ -102,6 +132,21 @@ def execution_contract(language="python", execution_mode="stdio", entry_point=No
             "Do not read standard input, print the answer, or add top-level entry-point calls or test invocations.\n"
             "Recursive calls inside the solution are allowed unless the task forbids recursion."
         )
+    if mode == ExecutionMode.FUNCTION and language == Language.CPP:
+        interface = (
+            f"Execution mode: function. Define a free (non-member) function named exactly {entry_point} "
+            "with exactly the parameter and return types specified by the task, plus the #include lines "
+            "it needs. The harness appends its own main() and native assert() checks to your source, so "
+            "do not define main, read stdin, or print results. Return native C++ values."
+        )
+    if mode == ExecutionMode.FUNCTION and language == Language.JAVA:
+        interface = (
+            f"Execution mode: function. Define class Solution (not public is fine) containing "
+            f"public static {entry_point} with exactly the parameter and return types specified by the task, "
+            "plus the imports it needs. The harness calls Solution's static method and uses native Java "
+            "assertions. Do not add main, a package declaration, stdin reading, or printing. "
+            "Return native Java values (for example ArrayList<Long>), not serialized text."
+        )
     if mode == ExecutionMode.FUNCTION and language == Language.SCALA:
         interface = (
             f"Execution mode: function. Define object Solution containing def {entry_point} with exactly "
@@ -115,6 +160,67 @@ def execution_contract(language="python", execution_mode="stdio", entry_point=No
         "Do not include demonstration calls, debug output, or an example-running driver.\n"
         "Return ONLY solution code, without explanations or Markdown fences."
     )
+
+
+_HTTP_COMMON = (
+    "Bind to 127.0.0.1 using the port explicitly required by the task; otherwise use port 0 "
+    "so the operating system chooses a free port. After the server is listening, write the bound port "
+    "number as plain UTF-8 text to the file named by the environment variable SKILLFORGE_PORT_FILE, "
+    "ONLY when that optional variable exists. The same program must start normally without any "
+    "SKILLFORGE_* environment variables. Keep serving requests until the harness terminates the process. "
+    "Implement the task's exact routes, methods, status codes, headers, and body behavior; "
+    "do not invent endpoints or application requirements. The harness sends UTF-8 requests. "
+    "Decode request bodies as UTF-8 and encode response bodies as UTF-8 bytes; Content-Length is the "
+    "byte count, not the character count. HTTP 204 and 304 responses have no body. "
+    "Protect shared mutable state when requests may be handled concurrently, and handle multiple "
+    "requests in the same process without unintended state leakage. "
+    "Represent absent state separately from valid empty values."
+)
+
+_HTTP_LIBRARIES = {
+    Language.PYTHON: (
+        "Execution mode: http. Return a complete Python program. Implement the service with "
+        "http.server.ThreadingHTTPServer and a BaseHTTPRequestHandler subclass (do_GET, do_POST, do_PUT, "
+        "do_DELETE, ... as required); read exactly Content-Length bytes from self.rfile, call "
+        "send_response, send_header('Content-Length', ...), end_headers, then write the body. "
+        "Override log_message to stay quiet. Use server.server_address[1] for the bound port, then "
+        "serve_forever(). Protect shared state with threading.Lock."
+    ),
+    Language.JAVASCRIPT: (
+        "Execution mode: http. Return a complete Node.js (CommonJS) program using require('node:http'). "
+        "Collect request body chunks before decoding them as UTF-8; respond with res.writeHead(status, "
+        "{'Content-Length': Buffer.byteLength(body)}) and res.end(body). Call server.listen(port, "
+        "'127.0.0.1', callback) and write server.address().port to the port file inside the callback "
+        "with require('node:fs').writeFileSync."
+    ),
+    Language.JAVA: (
+        "Execution mode: http. Define public class Main with public static void main(String[] args). "
+        "Use com.sun.net.httpserver.HttpServer bound with new InetSocketAddress(\"127.0.0.1\", port); "
+        "call server.setExecutor(java.util.concurrent.Executors.newFixedThreadPool(4)) for concurrent "
+        "requests, then server.start(); write server.getAddress().getPort() with "
+        "java.nio.file.Files.writeString. Read the request body once with readAllBytes and decode that "
+        "array. Send response headers BEFORE writing the body; sendResponseHeaders length 0 means "
+        "chunked, so use -1 for a bodyless response. Close every exchange on every branch, including "
+        "errors. java.util maps return null for absent keys."
+    ),
+    Language.CPP: (
+        "Execution mode: http. Return a complete C++17 program with int main(). No HTTP library is "
+        "installed: implement a minimal HTTP/1.1 server with POSIX sockets (<sys/socket.h>, "
+        "<netinet/in.h>, <arpa/inet.h>, <unistd.h>): socket, setsockopt SO_REUSEADDR, bind, listen, "
+        "getsockname for the port, then an accept loop. Set sin_addr.s_addr = htonl(INADDR_LOOPBACK) "
+        "and sin_port = htons(port) (network byte order), and call ::bind, because with using namespace "
+        "std a bare bind is std::bind. For each connection read until the header "
+        "terminator \\r\\n\\r\\n, parse the request line and headers case-insensitively, then read "
+        "exactly Content-Length body bytes (they may arrive in several reads). Reply with a status line, "
+        "Content-Length and Connection: close headers, the body, then close the connection. Write the "
+        "port with std::ofstream. Handle each connection fully before accepting the next unless the "
+        "task requires concurrency (then use std::thread and a std::mutex)."
+    ),
+}
+
+
+def _http_interface(language):
+    return _HTTP_LIBRARIES[language] + " " + _HTTP_COMMON
 
 
 def generation_system(strategy, contract):
@@ -161,7 +267,7 @@ def prompt_template_identity():
         (directory / name).read_bytes()
         for name in ("code_prompts.py", "code_generator.py", "refinement_agent.py", "algorithm_planner.py",
                      "test_generator.py", "http_test_generator.py", "test_review.py", "test_oracle.py", "test_builder.py", "differential.py", "source_edits.py",
-                     "llm_client.py", "task_spec.py", "task_spec_cache.py", "sdk_hints.py")
+                     "llm_client.py", "task_spec.py", "task_spec_cache.py", "sdk_hints.py", "http_skeletons.py")
     ]
     sources.extend(
         (directory.parent / "feedback" / name).read_bytes()

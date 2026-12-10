@@ -5,6 +5,33 @@ MAX_FEEDBACK_VALUE_CHARACTERS = 500
 MAX_DIAGNOSTIC_CHARACTERS = 1400
 _ANSI = re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
 _SCALA_COMPILER = re.compile(r'^-- (?:\[E\d+\] |Error:)', re.MULTILINE)
+# clang/gcc "file:line:col: error:" and javac "File.java:line: error:" headers.
+_NATIVE_COMPILER = re.compile(r'^\S+:\d+(?::\d+)?: (?:fatal )?error:', re.MULTILINE)
+
+
+def _native_diagnostic(text):
+    """Keep whole C++/Java error blocks (with their source/caret lines), first errors first."""
+    first = _NATIVE_COMPILER.search(text)
+    if not first:
+        return None
+    text = text[first.start():]
+    blocks = re.split(r'(?=^\S+:\d+(?::\d+)?: (?:fatal )?error:)', text, flags=re.MULTILINE)
+    kept, seen, size = [], set(), 0
+    for block in blocks:
+        # Template instantiation notes can dwarf the error itself; keep the first few lines.
+        lines = [line for line in block.strip().splitlines() if line.strip()]
+        block = '\n'.join(lines[:8])
+        if not block or block in seen:
+            continue
+        seen.add(block)
+        if size + len(block) + 1 > MAX_DIAGNOSTIC_CHARACTERS:
+            break
+        kept.append(block)
+        size += len(block) + 1
+    if not kept:
+        return text[:MAX_DIAGNOSTIC_CHARACTERS] + '...[truncated]'
+    omitted = len(blocks) - len(kept)
+    return '\n'.join(kept) + ('\n[additional compiler output omitted]' if omitted > 0 else '')
 
 
 def bounded_text(value, limit=MAX_FEEDBACK_VALUE_CHARACTERS):
@@ -17,6 +44,10 @@ def bounded_diagnostic(value):
     # Scala CLI's offline notice can consume the excerpt before the actual
     # compiler error. Keep the error's source/caret/required type together.
     compiler = _SCALA_COMPILER.search(text)
+    if not compiler:
+        native = _native_diagnostic(text)
+        if native is not None:
+            return native
     if compiler:
         text = text[compiler.start():]
         text = re.sub(r'/(?:[^\s/:]+/)+([^\s/:]+\.scala)(?=:)', r'\1', text)

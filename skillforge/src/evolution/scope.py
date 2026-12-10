@@ -7,8 +7,6 @@ def validate_workspace_scope(language, mode, store=None):
     language, mode = str(language), str(mode)
     validate_experiment(language=language)
     ExecutionMode(mode)
-    if mode == 'http' and language != 'scala':
-        raise ValueError('HTTP evolution currently supports Scala only')
     if store is not None:
         if any(reasoning != 'direct' for reasoning in store.training_reasoning_modes()):
             raise ValueError('prompt evolution currently validates direct reasoning only; '

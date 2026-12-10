@@ -1,4 +1,5 @@
 import json
+import re
 from typing import Iterable
 
 from src.evaluation.taxonomy import FailureCategory
@@ -90,12 +91,26 @@ def _normalized_prompt(prompt: str) -> str:
     return " ".join(prompt.split()).casefold()
 
 
+# Whole-word spellings: "java" must not match "javascript", and C++ prompts say "C++".
+LANGUAGE_NAMES = {
+    "python": (r"\bpython\b",),
+    "javascript": (r"\bjavascript\b", r"\bnode\.?js\b"),
+    "scala": (r"\bscala\b",),
+    "cpp": (r"c\+\+", r"\bcpp\b"),
+    "java": (r"\bjava\b(?!script)",),
+}
+LANGUAGE_TITLES = {"python": "Python", "javascript": "JavaScript", "scala": "Scala", "cpp": "C++", "java": "Java"}
+
+
+def _mentions(text, language):
+    return any(re.search(pattern, text) for pattern in LANGUAGE_NAMES[language])
+
+
 def _validate_prompt_contract(prompt: str, language="python") -> None:
     normalized = prompt.casefold()
-    if language not in normalized:
-        raise ValueError(f"proposed prompt must retain the {language.title()} output contract")
-    other_languages = {"python", "javascript", "scala"} - {language}
-    if any(other in normalized for other in other_languages):
+    if not _mentions(normalized, language):
+        raise ValueError(f"proposed prompt must retain the {LANGUAGE_TITLES[language]} output contract")
+    if any(_mentions(normalized, other) for other in LANGUAGE_NAMES if other != language):
         raise ValueError("proposed prompt must not introduce another language's output contract")
     if not any(term in normalized for term in ("complete", "runnable")):
         raise ValueError("proposed prompt must require a complete runnable solution")
@@ -187,8 +202,6 @@ def propose_prompt(
         raise ValueError("current_prompt must be non-empty")
     _, language = validate_experiment(language=language)
     mode = ExecutionMode(execution_mode)
-    if mode == ExecutionMode.HTTP and language != "scala":
-        raise ValueError("HTTP evolution currently supports Scala only")
 
     context_json = json.dumps(
         training_context,
@@ -198,11 +211,16 @@ def propose_prompt(
     interface = {
         ExecutionMode.STDIO: "Complete runnable program reading stdin and writing the required stdout.",
         ExecutionMode.FUNCTION: "Native function using each task's signature. No main or stdin/stdout driver."
-            + (" Define the method inside object Solution." if language == "scala" else ""),
-        ExecutionMode.HTTP: "HTTP server in object Main using the supplied port-file readiness contract and each task's routes and responses.",
+            + {"scala": " Define the method inside object Solution.",
+               "java": " Define the static method inside class Solution."}.get(language, ""),
+        ExecutionMode.HTTP: ("HTTP server in object Main using the supplied port-file readiness contract and each task's routes and responses."
+                             if language == "scala" else
+                             "Complete HTTP server program using the supplied port-file readiness contract and each task's routes and responses."),
     }[mode]
-    base_prompt = f"""Target language: {language}. Execution mode: {mode}.
-Contract to preserve INSIDE proposed_prompt: {interface} The coding agent must output only complete {language} solution code.
+    # Existing languages keep their original spelling so earlier proposal policies stay identical.
+    title = {"cpp": "C++", "java": "Java"}.get(language, language)
+    base_prompt = f"""Target language: {title}. Execution mode: {mode}.
+Contract to preserve INSIDE proposed_prompt: {interface} The coding agent must output only complete {title} solution code.
 Your response to this request must be proposal JSON, not solution code.
 The coding execution contract overrides language or interface directions in the current strategy.
 Current prompt version: {current_prompt_id}

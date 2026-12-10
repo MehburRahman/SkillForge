@@ -28,8 +28,23 @@ _ESCAPES = {
 }
 
 
+# Greek letters and maths symbols in running text: the T1 text font has no glyph
+# for them, so they are typeset as maths (\\ensuremath works in text and maths).
+_SYMBOLS = {
+    **{ch: rf"\ensuremath{{\{name}}}" for ch, name in zip(
+        "αβγδεϵζηθικλμνξπρστυφϕχψωΓΔΘΛΞΠΣΥΦΨΩ",
+        "alpha beta gamma delta varepsilon epsilon zeta eta theta iota kappa lambda mu nu xi pi rho sigma "
+        "tau upsilon varphi phi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega".split())},
+    "∆": r"\ensuremath{\Delta}", "∞": r"\ensuremath{\infty}", "≤": r"\ensuremath{\le}", "≥": r"\ensuremath{\ge}", "≠": r"\ensuremath{\neq}",
+    "≈": r"\ensuremath{\approx}", "→": r"\ensuremath{\rightarrow}", "←": r"\ensuremath{\leftarrow}",
+    "∈": r"\ensuremath{\in}", "∑": r"\ensuremath{\sum}", "∏": r"\ensuremath{\prod}", "√": r"\ensuremath{\surd}",
+    "∂": r"\ensuremath{\partial}", "∇": r"\ensuremath{\nabla}", "∗": "*", "−": "-", "⋅": r"\ensuremath{\cdot}",
+    "∼": r"\ensuremath{\sim}", "⊤": r"\ensuremath{\top}", "∀": r"\ensuremath{\forall}", "∃": r"\ensuremath{\exists}",
+}
+
+
 def latex_escape(text: str) -> str:
-    escaped = "".join(_ESCAPES.get(ch, ch) for ch in text)
+    escaped = "".join(_ESCAPES.get(ch) or _SYMBOLS.get(ch, ch) for ch in text)
     # Straight double quotes would both render as closing quotes; use ``...'' instead.
     escaped = re.sub(r'(^|(?<=[\s(\[{]))"', "``", escaped)
     return escaped.replace('"', "''")
@@ -39,6 +54,9 @@ def render_runs(runs) -> str:
     """Deterministic rendering of formatted runs (used for front matter)."""
     out = []
     for run in runs:
+        if getattr(run, "note", None) is not None:
+            out.append(f"\\footnote{{{render_runs(run.note)}}}")
+            continue
         if getattr(run, "latex", None) is not None:
             out.append(f"${run.latex}$")        # an inline Word equation, translated exactly
             continue
@@ -147,6 +165,12 @@ def describe_blocks(blocks) -> str:
 
 # ----------------------------------------------------------------- templates
 
+# A table wider than the column is scaled down to fit (a narrow one keeps its size):
+# a wide table would otherwise run off the page and lose its last columns.
+_FIT_OPEN = "\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{%\n"
+_FIT_CLOSE = "}"
+
+
 def _preamble(fmt: str) -> str:
     common = (
         "\\usepackage{iftex}\n"
@@ -182,7 +206,18 @@ def assemble(model, chunk_latex: list[str], fmt: str) -> str:
     affiliation_lines = ([render_runs(b.runs) for b in model.affiliation_blocks]
                          or [latex_escape(a) for a in model.affiliations])
     affiliations = "\\\\ ".join(affiliation_lines)
-    if model.affiliations and fmt == "ieee":
+    cards = (model.author_details if len(model.author_details) == len(model.authors) and any(model.author_details)
+             else None)
+    if cards and fmt == "ieee":
+        blocks = [f"\\IEEEauthorblockN{{{name}}}\n\\IEEEauthorblockA{{{'\\\\ '.join(latex_escape(l) for l in lines)}}}"
+                  for name, lines in zip(_author_names(model), cards)]
+        parts.append("\\author{" + "\n\\and\n".join(blocks) + "}")
+    elif cards:
+        blocks = [name + "".join(f"\\\\ \\small {latex_escape(line)}" for line in lines)
+                  for name, lines in zip(_author_names(model), cards)]
+        parts.append("\\author{" + " \\and ".join(blocks) + "}")
+        parts.append("\\date{}")
+    elif model.affiliations and fmt == "ieee":
         names = ", ".join(_author_names(model))
         parts.append(f"\\author{{\\IEEEauthorblockN{{{names}}}\n\\IEEEauthorblockA{{{affiliations}}}}}")
     elif model.affiliations:
@@ -247,6 +282,67 @@ def chunk_for_line(tex: str, line_number: int) -> int | None:
 _HEADING_COMMANDS = {1: "section", 2: "subsection", 3: "subsubsection", 4: "paragraph"}
 
 
+def _position(blocks, block):
+    """Index by identity: two blocks with equal content are still different blocks."""
+    return next(i for i, other in enumerate(blocks) if other is block)
+
+
+def figure_width(block, default):
+    """The source's figure width when the reader measured it (PDF), else the default."""
+    if getattr(block, "width", None):
+        return f"{block.width:.2f}\\linewidth"
+    return default
+
+
+_CAPTION_LABEL = re.compile(r"^\s*(?:table|fig\.?|figure)\s*[\dIVXLC]+\s*[:.\-—–]?\s*", re.I)
+
+
+def _caption_owner(chunk, caption):
+    """The table or figure a caption sits next to (tables: above first; figures: below first)."""
+    blocks = chunk.blocks
+    index = _position(blocks, caption)
+    label = caption.text.strip().lower()
+    wanted = "table" if label.startswith("table") else "figure" if label.startswith("fig") else None
+    order = (1, -1) if wanted == "table" else (-1, 1)
+    for step in order:
+        other = index + step
+        if 0 <= other < len(blocks) and blocks[other].kind in ("table", "figure") \
+                and (wanted is None or blocks[other].kind == wanted):
+            if _float_caption_block(chunk, blocks[other]) is caption:
+                return blocks[other]
+    return None
+
+
+def _float_caption_block(chunk, float_block):
+    blocks = chunk.blocks
+    index = _position(blocks, float_block)
+    order = (-1, 1) if float_block.kind == "table" else (1, -1)
+    for step in order:
+        other = index + step
+        if 0 <= other < len(blocks) and blocks[other].kind == "caption":
+            label = blocks[other].text.strip().lower()
+            if label.startswith(float_block.kind[:3]) or not re.match(r"^(table|fig)", label):
+                return blocks[other]
+    return None
+
+
+def _float_caption(chunk, float_block):
+    caption = _float_caption_block(chunk, float_block)
+    if caption is None:
+        return ""
+    text = _CAPTION_LABEL.sub("", render_runs(caption.runs), count=1)
+    return f"\n\\caption{{{text}}}"
+
+
+def source_figure_widths(latex, chunk):
+    """Give each figure the width it had in the source PDF, whatever the model wrote."""
+    for block in chunk.blocks:
+        if block.kind == "figure" and getattr(block, "width", None) and block.image:
+            latex = re.sub(r"\\includegraphics(\[[^\]]*\])?\{" + re.escape(block.image) + r"\}",
+                           lambda m: f"\\includegraphics[width={block.width:.2f}\\linewidth]{{{block.image}}}", latex)
+    return latex
+
+
 def fallback_latex(chunk, fmt) -> str:
     """Rule-based LaTeX for one part, used only when the model could not produce a
     part that passes the checks. Every text run is escaped, so it always compiles;
@@ -278,7 +374,8 @@ def fallback_latex(chunk, fmt) -> str:
             math = block.latex or f"\\text{{{latex_escape(block.math or '')}}}"
             out.append(f"\\begin{{equation}}\n{math}\n\\end{{equation}}")
         elif block.kind == "figure":
-            out.append(f"\\begin{{figure}}[htbp]\n\\centering\n\\includegraphics[width={width}]{{{block.image}}}\n\\end{{figure}}")
+            out.append(f"\\begin{{figure}}[htbp]\n\\centering\n\\includegraphics[width={figure_width(block, width)}]"
+                       f"{{{block.image}}}{_float_caption(chunk, block)}\n\\end{{figure}}")
         elif block.kind == "table":
             columns = table_columns(block)
             spec = "|" + "l|" * columns
@@ -289,10 +386,18 @@ def fallback_latex(chunk, fmt) -> str:
                 cells += [""] * (columns - sum(cell_spans(block, r)))
                 lines.append(" & ".join(cells) + r" \\ \hline")
             rows = "\n".join(lines)
-            out.append(f"\\begin{{table}}[htbp]\n\\centering\n\\begin{{tabular}}{{{spec}}}\n\\hline\n{rows}\n"
-                       f"\\end{{tabular}}\n\\end{{table}}")
+            out.append(f"\\begin{{table}}[htbp]{_float_caption(chunk, block)}\n\\centering\n{_FIT_OPEN}\\begin{{tabular}}{{{spec}}}\n"
+                       f"\\hline\n{rows}\n\\end{{tabular}}{_FIT_CLOSE}\n\\end{{table}}")
+        elif block.kind == "caption" and _caption_owner(chunk, block) is not None:
+            continue                                   # written inside its table or figure
         else:  # paragraph, caption
-            out.append(render_runs(block.runs))
+            text = render_runs(block.runs)
+            position = _position(chunk.blocks, block)
+            previous = chunk.blocks[position - 1] if position else None
+            if block.kind == "paragraph" and previous is not None and previous.kind == "equation" \
+                    and block.text[:1].islower():
+                text = "\\noindent " + text            # the sentence continues after the equation
+            out.append(text)
         out.append("")
     if open_list:
         out.append(f"\\end{{{open_list}}}")

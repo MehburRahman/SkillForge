@@ -1,0 +1,434 @@
+{
+ "language": "java",
+ "dropped_tasks": {
+  "Mbpp/2": "not in MultiPL-E for this language",
+  "Mbpp/14": "no translatable hidden tests",
+  "Mbpp/65": "not in MultiPL-E for this language",
+  "Mbpp/80": "no translatable hidden tests",
+  "Mbpp/82": "not in MultiPL-E for this language",
+  "Mbpp/85": "not in MultiPL-E for this language",
+  "Mbpp/98": "not in MultiPL-E for this language",
+  "Mbpp/111": "not in MultiPL-E for this language",
+  "Mbpp/124": "not in MultiPL-E for this language",
+  "Mbpp/139": "not in MultiPL-E for this language",
+  "Mbpp/140": "not in MultiPL-E for this language",
+  "Mbpp/222": "no translatable hidden tests",
+  "Mbpp/232": "not in MultiPL-E for this language",
+  "Mbpp/233": "not in MultiPL-E for this language",
+  "Mbpp/235": "not in MultiPL-E for this language",
+  "Mbpp/240": "no translatable hidden tests",
+  "Mbpp/253": "not in MultiPL-E for this language",
+  "Mbpp/262": "no translatable hidden tests",
+  "Mbpp/267": "no translatable hidden tests",
+  "Mbpp/287": "no translatable hidden tests",
+  "Mbpp/294": "not in MultiPL-E for this language",
+  "Mbpp/297": "not in MultiPL-E for this language",
+  "Mbpp/312": "not in MultiPL-E for this language",
+  "Mbpp/405": "not in MultiPL-E for this language",
+  "Mbpp/410": "not in MultiPL-E for this language",
+  "Mbpp/413": "no translatable hidden tests",
+  "Mbpp/418": "no translatable hidden tests",
+  "Mbpp/425": "no translatable hidden tests",
+  "Mbpp/446": "no translatable hidden tests",
+  "Mbpp/568": "no translatable hidden tests",
+  "Mbpp/579": "no translatable hidden tests",
+  "Mbpp/580": "no translatable hidden tests",
+  "Mbpp/587": "no translatable hidden tests",
+  "Mbpp/590": "not in MultiPL-E for this language",
+  "Mbpp/612": "no translatable hidden tests",
+  "Mbpp/725": "no translatable hidden tests",
+  "Mbpp/726": "no translatable hidden tests",
+  "Mbpp/730": "no translatable hidden tests",
+  "Mbpp/737": "no translatable hidden tests",
+  "Mbpp/744": "no translatable hidden tests",
+  "Mbpp/758": "not in MultiPL-E for this language",
+  "Mbpp/767": "no translatable hidden tests",
+  "Mbpp/778": "no translatable hidden tests",
+  "Mbpp/787": "no translatable hidden tests",
+  "Mbpp/791": "no translatable hidden tests",
+  "Mbpp/794": "no translatable hidden tests",
+  "Mbpp/465": "a visible test does not compile against the signature"
+ },
+ "skipped_hidden_tests": {
+  "Mbpp/6": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/14": {
+   "integer type mismatch": 107
+  },
+  "Mbpp/17": {
+   "integer type mismatch": 91
+  },
+  "Mbpp/19": {
+   "integer type mismatch": 76
+  },
+  "Mbpp/20": {
+   "integer type mismatch": 89
+  },
+  "Mbpp/62": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/66": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/67": {
+   "integer type mismatch": 73
+  },
+  "Mbpp/70": {
+   "integer type mismatch": 2
+  },
+  "Mbpp/75": {
+   "tuple arity mismatch": 95
+  },
+  "Mbpp/77": {
+   "integer type mismatch": 56
+  },
+  "Mbpp/80": {
+   "integer type mismatch": 95
+  },
+  "Mbpp/89": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/93": {
+   "integer type mismatch": 34
+  },
+  "Mbpp/94": {
+   "tuple arity mismatch": 59,
+   "string type mismatch": 1,
+   "integer type mismatch": 1
+  },
+  "Mbpp/106": {
+   "tuple arity mismatch": 19,
+   "integer type mismatch": 93
+  },
+  "Mbpp/108": {
+   "integer type mismatch": 5
+  },
+  "Mbpp/113": {
+   "boolean type mismatch": 3
+  },
+  "Mbpp/116": {
+   "integer type mismatch": 28,
+   "tuple arity mismatch": 70
+  },
+  "Mbpp/119": {
+   "integer type mismatch": 4
+  },
+  "Mbpp/126": {
+   "integer type mismatch": 55
+  },
+  "Mbpp/127": {
+   "integer type mismatch": 60
+  },
+  "Mbpp/135": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/138": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/166": {
+   "integer type mismatch": 8
+  },
+  "Mbpp/168": {
+   "integer type mismatch": 80
+  },
+  "Mbpp/171": {
+   "integer type mismatch": 88
+  },
+  "Mbpp/222": {
+   "unsupported type Object": 126
+  },
+  "Mbpp/224": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/227": {
+   "integer type mismatch": 80
+  },
+  "Mbpp/234": {
+   "integer type mismatch": 96
+  },
+  "Mbpp/240": {
+   "unsupported type Object": 114
+  },
+  "Mbpp/245": {
+   "integer type mismatch": 2
+  },
+  "Mbpp/250": {
+   "integer type mismatch": 97
+  },
+  "Mbpp/262": {
+   "unsupported type Object": 108
+  },
+  "Mbpp/264": {
+   "integer type mismatch": 2
+  },
+  "Mbpp/266": {
+   "integer type mismatch": 84
+  },
+  "Mbpp/267": {
+   "integer type mismatch": 111
+  },
+  "Mbpp/277": {
+   "integer type mismatch": 20
+  },
+  "Mbpp/281": {
+   "integer type mismatch": 67
+  },
+  "Mbpp/287": {
+   "integer type mismatch": 100
+  },
+  "Mbpp/299": {
+   "string type mismatch": 2
+  },
+  "Mbpp/308": {
+   "integer type mismatch": 96
+  },
+  "Mbpp/309": {
+   "integer type mismatch": 83
+  },
+  "Mbpp/412": {
+   "integer type mismatch": 6
+  },
+  "Mbpp/413": {
+   "unsupported return type": 7,
+   "tuple arity mismatch": 91,
+   "integer type mismatch": 6
+  },
+  "Mbpp/414": {
+   "integer type mismatch": 32
+  },
+  "Mbpp/418": {
+   "unsupported type Object": 105,
+   "unsupported return type": 4
+  },
+  "Mbpp/420": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/421": {
+   "integer type mismatch": 5,
+   "tuple arity mismatch": 93,
+   "string type mismatch": 11
+  },
+  "Mbpp/425": {
+   "unsupported type Object": 107
+  },
+  "Mbpp/428": {
+   "integer type mismatch": 9
+  },
+  "Mbpp/429": {
+   "tuple arity mismatch": 36
+  },
+  "Mbpp/432": {
+   "integer type mismatch": 51
+  },
+  "Mbpp/433": {
+   "integer type mismatch": 84
+  },
+  "Mbpp/439": {
+   "integer type mismatch": 99
+  },
+  "Mbpp/440": {
+   "expected a sequence": 44
+  },
+  "Mbpp/441": {
+   "integer type mismatch": 98
+  },
+  "Mbpp/446": {
+   "unsupported type Object": 103
+  },
+  "Mbpp/447": {
+   "integer type mismatch": 44
+  },
+  "Mbpp/453": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/458": {
+   "integer type mismatch": 100
+  },
+  "Mbpp/460": {
+   "integer type mismatch": 79
+  },
+  "Mbpp/465": {
+   "string type mismatch": 75
+  },
+  "Mbpp/479": {
+   "integer type mismatch": 19
+  },
+  "Mbpp/560": {
+   "integer type mismatch": 2
+  },
+  "Mbpp/562": {
+   "integer type mismatch": 101
+  },
+  "Mbpp/566": {
+   "integer type mismatch": 48
+  },
+  "Mbpp/567": {
+   "integer type mismatch": 29
+  },
+  "Mbpp/568": {
+   "unsupported return type": 95
+  },
+  "Mbpp/572": {
+   "integer type mismatch": 14
+  },
+  "Mbpp/576": {
+   "integer type mismatch": 34
+  },
+  "Mbpp/579": {
+   "set comparison of a non-list result": 2,
+   "tuple arity mismatch": 118,
+   "integer type mismatch": 8
+  },
+  "Mbpp/580": {
+   "unsupported return type": 2,
+   "tuple arity mismatch": 92,
+   "expected a sequence": 8,
+   "integer type mismatch": 1
+  },
+  "Mbpp/581": {
+   "integer type mismatch": 2
+  },
+  "Mbpp/587": {
+   "unsupported return type": 4,
+   "integer type mismatch": 107
+  },
+  "Mbpp/591": {
+   "integer type mismatch": 103
+  },
+  "Mbpp/592": {
+   "integer type mismatch": 73
+  },
+  "Mbpp/597": {
+   "integer type mismatch": 55
+  },
+  "Mbpp/598": {
+   "integer type mismatch": 29
+  },
+  "Mbpp/606": {
+   "integer type mismatch": 1
+  },
+  "Mbpp/607": {
+   "expected a sequence": 80
+  },
+  "Mbpp/608": {
+   "integer type mismatch": 76
+  },
+  "Mbpp/612": {
+   "unsupported type Object": 103
+  },
+  "Mbpp/615": {
+   "integer type mismatch": 2
+  },
+  "Mbpp/623": {
+   "integer type mismatch": 56
+  },
+  "Mbpp/626": {
+   "integer type mismatch": 83
+  },
+  "Mbpp/630": {
+   "tuple arity mismatch": 116
+  },
+  "Mbpp/632": {
+   "integer type mismatch": 2
+  },
+  "Mbpp/637": {
+   "integer type mismatch": 4
+  },
+  "Mbpp/638": {
+   "integer type mismatch": 12
+  },
+  "Mbpp/725": {
+   "unsupported return type": 112
+  },
+  "Mbpp/726": {
+   "unsupported return type": 84,
+   "integer type mismatch": 22
+  },
+  "Mbpp/730": {
+   "unsupported type Object": 108
+  },
+  "Mbpp/735": {
+   "integer type mismatch": 3
+  },
+  "Mbpp/737": {
+   "unsupported assertion form": 106
+  },
+  "Mbpp/742": {
+   "integer type mismatch": 96
+  },
+  "Mbpp/744": {
+   "unsupported type Object": 127
+  },
+  "Mbpp/745": {
+   "integer type mismatch": 6
+  },
+  "Mbpp/766": {
+   "integer type mismatch": 73
+  },
+  "Mbpp/767": {
+   "integer type mismatch": 103
+  },
+  "Mbpp/778": {
+   "unsupported type Object": 106
+  },
+  "Mbpp/780": {
+   "tuple arity mismatch": 62
+  },
+  "Mbpp/786": {
+   "integer type mismatch": 95
+  },
+  "Mbpp/787": {
+   "unsupported assertion form": 101
+  },
+  "Mbpp/788": {
+   "string type mismatch": 98
+  },
+  "Mbpp/791": {
+   "unsupported type Object": 108
+  },
+  "Mbpp/792": {
+   "integer type mismatch": 84,
+   "expected a sequence": 15
+  },
+  "Mbpp/794": {
+   "unsupported assertion form": 102
+  },
+  "Mbpp/796": {
+   "integer type mismatch": 5
+  }
+ },
+ "hidden_tests": 15996,
+ "visible_tests": 596,
+ "repaired_tuple_spellings": {
+  "Mbpp/75": 32,
+  "Mbpp/106": 4,
+  "Mbpp/116": 4,
+  "Mbpp/222": 3,
+  "Mbpp/413": 28,
+  "Mbpp/421": 4,
+  "Mbpp/429": 12,
+  "Mbpp/440": 4,
+  "Mbpp/446": 3,
+  "Mbpp/579": 12,
+  "Mbpp/580": 10,
+  "Mbpp/587": 3,
+  "Mbpp/607": 4,
+  "Mbpp/744": 3,
+  "Mbpp/773": 4,
+  "Mbpp/788": 4,
+  "Mbpp/791": 9
+ },
+ "task_count": 193,
+ "splits": {
+  "train": 91,
+  "validation": 50,
+  "hidden": 52
+ },
+ "conversion_version": "multipl-e-mbpp-plus-v1",
+ "multipl_e_revision": "28441b6024e71d4a1c1c0f6bf171c935cd5a43f2",
+ "multipl_e_config": "mbpp-java",
+ "validated": true,
+ "python_benchmark_sha256": "6560e44191e0c9d567cf13f739dd51ceac2137d1b009839278f8cd818624340b",
+ "benchmark_sha256": "499d1829005a2d43e29efefbd4fe97c738f54a0671df40038be0e2d789464659"
+}

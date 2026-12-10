@@ -20,7 +20,7 @@ export interface SolveResult {
   attempt_budget_source: string; stop_reason: string; test_source: string
   model_calls: number; wall_clock_seconds: number; evaluation: Evaluation | null
   validation_error?: string | null
-  test_validation?: { status?: string; generated_tests_error?: string; coverage_complete?: boolean; coverage_warning?: string; reference_anchors_verified?: boolean; independent_anchor_count?: number; request_count?: number; scenario_count?: number; differential?: { seed: number; requested: number; added: number }; differential_error?: string }
+  test_validation?: { status?: string; generated_tests_error?: string; coverage_complete?: boolean; coverage_warning?: string; reference_anchors_verified?: boolean; independent_anchor_count?: number; request_count?: number; scenario_count?: number; differential?: { seed: number; requested: number; added: number }; differential_error?: string; reason?: string; skipped?: string[] }
   stage_metrics?: { evaluated_candidates: number; compiled_candidates: number; compile_rate: number | null; all_tests_passed_candidates: number; repaired_after_initial_failure: boolean; diagnostic_candidates?: number; diagnostic_compilation_failures?: number }
   reasoning_mode?: ReasoningMode
   test_model?: string | null; test_model_calls?: number
@@ -64,6 +64,7 @@ export interface SolveInput {
   model: string; context_window?: number; judge_model?: string; max_attempts?: number; seed?: number
   test_model?: string
   differential_cases?: number
+  check_depth?: 'auto' | 'full'
   reasoning_mode?: ReasoningMode
   config?: 'single_shot' | 'best_of_n' | 'scalar_repair' | 'full'
 }
@@ -82,6 +83,8 @@ export interface ConversionResult {
   model_calls: number; wall_clock_seconds: number
   issues: ConversionIssue[]; attempts: ConversionAttempt[]
   has_pdf: boolean; tex: string; reader_warnings: string[]
+  source_type?: 'docx' | 'pdf'
+  equation_checks?: { equations: number; verified: number; repaired: number; unverified: { equation: number; latex: string; problem: string }[] } | null
 }
 export interface ConvertInput {
   filename: string; document_base64: string; format: ConversionFormat; mode?: ConversionMode; authors?: string[]

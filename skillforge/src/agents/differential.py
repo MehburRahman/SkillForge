@@ -13,7 +13,7 @@ from src.verifier.runners.base import Status
 
 
 def expand_suite(client, statement, suite, oracle, *, count, seed):
-    from src.agents.test_generator import build_test_suite
+    from src.agents.test_generator import VALID_CATEGORIES, build_test_suite
     if type(count) is not int or not 1 <= count <= 1000:
         raise ValueError('differential cases must be between 1 and 1000')
     source = strip_markdown_fence(client.generate(
@@ -56,19 +56,28 @@ print(json.dumps(dict(cases=cases, generated=generated), ensure_ascii=False))
     for item in records:
         if item['input'] not in seen:
             seen.add(item['input'])
-            unique.append(dict(item, expected_output=''))
+            # The category is only a label for a random input: an unexpected one
+            # ("random", "boundary") is kept as normal rather than losing the batch.
+            category = item['category'] if item['category'] in VALID_CATEGORIES else 'normal'
+            unique.append(dict(item, category=category, expected_output=''))
+    rejected = 0
     if unique:
         extra = build_test_suite(unique, allow_empty_input=True)
         # Freeze the reference: changing it for these new inputs would leave
         # the base suite's answers tied to a different implementation.
         outputs = oracle._execute(extra)
-        if any(not output['input_valid'] for output in outputs):
-            raise ValueError('random inputs rejected by the frozen reference')
+        kept = []
         for case, output in zip(extra.cases, outputs):
+            if not output['input_valid']:
+                rejected += 1               # outside the input contract: drop this one only
+                continue
             case.expected_output = output['expected_output']
-        suite.cases.extend(extra.cases)
+            kept.append(case)
+        if not kept:
+            raise ValueError('every random input was rejected by the frozen reference')
+        suite.cases.extend(kept)
     suite.validation['differential'] = dict(seed=seed, requested=count, generated=generated,
-        added=len(unique),
+        added=len(unique) - rejected, rejected_inputs=rejected,
         generator_sha256=hashlib.sha256(source.encode()).hexdigest(),
         reference_sha256=hashlib.sha256(oracle.code.encode()).hexdigest(),
         answer_source='model_generated_executable_reference', independent_proof=False)

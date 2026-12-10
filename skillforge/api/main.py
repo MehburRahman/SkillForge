@@ -17,6 +17,7 @@ from api.jobs import JobManager, JobStore, QueueFullError, TERMINAL, encode
 from api.models import ConvertRequest, EvolutionRequest, PromptID, SolveRequest
 from api.queries import HistoryQueries, diff
 from api.service import Service
+from api.transcribe import MAX_AUDIO_BYTES, Transcriber, TranscriberUnavailable
 from src.evolution.prompt_registry import PromptRegistry
 
 
@@ -24,7 +25,7 @@ Limit = Annotated[int, Query(ge=1, le=100)]
 Offset = Annotated[int, Query(ge=0)]
 
 
-def create_app(settings=None, *, client_factory=None, meta_factory=None, test_client_factory=None):
+def create_app(settings=None, *, client_factory=None, meta_factory=None, test_client_factory=None, transcriber=None):
     settings = settings or Settings()
     factories = {k: v for k, v in {"client_factory": client_factory, "meta_factory": meta_factory,
                                   "test_client_factory": test_client_factory}.items() if v is not None}
@@ -103,6 +104,21 @@ def create_app(settings=None, *, client_factory=None, meta_factory=None, test_cl
     @app.post("/evolutions", status_code=202)
     def evolve(body: EvolutionRequest):
         return submit("evolution", body)
+
+    speech = transcriber or Transcriber()
+
+    @app.post("/transcriptions")
+    async def transcription(request: Request):
+        """Spoken problem statement (browser audio such as audio/webm) -> text, on this machine."""
+        audio = bytearray()
+        async for chunk in request.stream():
+            audio.extend(chunk)
+            if len(audio) > MAX_AUDIO_BYTES:
+                raise ValueError("The recording is too long. Keep a spoken problem under about 20 minutes.")
+        try:
+            return await asyncio.to_thread(speech.transcribe, bytes(audio))
+        except TranscriberUnavailable as exc:
+            return JSONResponse(status_code=503, content={"detail": str(exc)})
 
     @app.post("/conversions", status_code=202)
     def convert(body: ConvertRequest):

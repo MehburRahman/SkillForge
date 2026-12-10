@@ -51,11 +51,16 @@ def test_stated_formats_use_the_verbatim_grammar_instead_of_a_shortened_paraphra
         assert text.count(excerpt) == 1
 
 
-def test_unquoted_stated_formats_are_rejected_instead_of_overriding_the_problem():
+def test_unquoted_stated_formats_are_never_accepted_as_quotes_of_the_problem():
     response = dict(input_format='A made-up encoding', input_format_origin='stated',
                     input_format_source_excerpt='This is not in the statement.')
-    with pytest.raises(ValueError, match='quote the original format'):
-        parse_task(TaskAnalysisClient(response), 'Read the supplied values.')
+    client = TaskAnalysisClient(response)
+    task = parse_task(client, 'Read the supplied values.')
+    # Repair is requested first; only the final attempt downgrades the claim.
+    assert len(client.requests) == 3
+    assert task.input_format_origin == 'selected'
+    assert task.input_format_source_excerpt == ''
+    assert 'This is not in the statement.' not in task.input_format
 
 
 def test_uncertainty_is_resolved_by_a_reference_checked_against_withheld_verified_cases():

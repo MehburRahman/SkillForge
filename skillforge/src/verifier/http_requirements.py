@@ -57,14 +57,42 @@ def extract_http_requirements(statement, atomic_requirements=()):
 
 
 _ALLOWED_IMPORT_ROOTS = ('scala', 'java', 'javax', 'jdk')
+_NODE_BUILTINS = frozenset("""assert buffer child_process cluster crypto dgram dns events fs http http2 https
+net os path perf_hooks process querystring readline stream string_decoder timers tls url util
+worker_threads zlib""".split())
+_POSIX_HEADER = re.compile(r'^(?:sys|netinet|arpa|bits)/|^(?:unistd|fcntl|signal|errno|netdb|poll|pthread|'
+                           r'string|stdio|stdlib|time|limits|stdint|ctype|math|assert)\.h$')
 
 
-def library_violations(code, require_httpserver):
-    """Deterministic source check: Scala/JDK imports only, no dependency directives."""
+def _cpp_standard_header(name):
+    return bool(re.fullmatch(r'[a-z_]+', name)) or bool(_POSIX_HEADER.search(name))
+
+
+def library_violations(code, require_httpserver, language='scala'):
+    """Deterministic source check: the language's standard library only, no dependency directives."""
     problems = []
+    if language == 'python':
+        import sys
+        for name in re.findall(r'(?m)^\s*(?:from\s+([A-Za-z_][\w.]*)\s+import|import\s+([A-Za-z_][\w.]*))', code):
+            root = (name[0] or name[1]).split('.')[0]
+            if root not in sys.stdlib_module_names:
+                problems.append(f'imports {root}')
+        if require_httpserver and 'http.server' not in code:
+            problems.append('does not use http.server')
+        return problems
+    if language == 'javascript':
+        for name in re.findall(r"""require\(\s*['"]([^'"]+)['"]\s*\)""", code):
+            if name.removeprefix('node:').split('/')[0] not in _NODE_BUILTINS:
+                problems.append(f'requires {name}')
+        return problems
+    if language == 'cpp':
+        for name in re.findall(r'(?m)^\s*#\s*include\s*[<"]([^>"]+)[>"]', code):
+            if not _cpp_standard_header(name):
+                problems.append(f'includes {name}')
+        return problems
     if re.search(r'(?m)^\s*//>\s*using\s+(?:dep|deps|lib|libs|repository)\b', code):
         problems.append('declares an external dependency')
-    for name in re.findall(r'(?m)^\s*import\s+(?:_root_\.)?([A-Za-z_][\w.]*)', code):
+    for name in re.findall(r'(?m)^\s*import\s+(?:static\s+)?(?:_root_\.)?([A-Za-z_][\w.]*)', code):
         if name.split('.')[0] not in _ALLOWED_IMPORT_ROOTS and not name.startswith('com.sun.net.httpserver'):
             problems.append(f'imports {name}')
     if require_httpserver and 'com.sun.net.httpserver' not in code:
@@ -78,7 +106,7 @@ def _matches(claim, requirement):
     return bool(claim) and (claim in normalize(requirement['source_quote']) or claim == normalize(requirement['text']))
 
 
-def execution_ledger(requirements, suite, verification, code, independent=False):
+def execution_ledger(requirements, suite, verification, code, independent=False, language='scala'):
     evidence=[]
     def record(req,test_id,result,detail,evidence_type='executed_test'):
         evidence.append(dict(requirement_id=req['id'],test_id=test_id,type=evidence_type,
@@ -123,7 +151,7 @@ def execution_ledger(requirements, suite, verification, code, independent=False)
                 warning='Patterns are hints, not proof of synchronization or thread safety.'),'static_check')
         if cap=='library_use':
             compiled=any(case.execution.status.value!='compile_error' for case in verification.case_results)
-            problems=library_violations(code,selector.get('httpserver',False))
+            problems=library_violations(code,selector.get('httpserver',False),language)
             if compiled:
                 record(req,None,'fail' if problems else 'pass',
                        dict(check='compiled offline; imports limited to Scala/JDK packages',problems=problems),

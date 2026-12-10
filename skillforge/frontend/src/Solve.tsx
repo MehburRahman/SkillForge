@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, Circle, LoaderCircle, Play, Plus, Terminal, Workflow } from 'lucide-react'
 import { aborted, catalogTasks, message, request } from './api'
+import { VoiceInput } from './Voice'
+
+const LANGUAGES = ['python', 'javascript', 'scala', 'cpp', 'java']
+const ASSERTION_EXAMPLES: Record<string, string> = {
+  python: '[{"assertion": "assert solve(2, 3) == 5", "category": "normal"}]',
+  javascript: '[{"assertion": "assert.strictEqual(solve(2, 3), 5);", "category": "normal"}]',
+  scala: '[{"assertion": "assert(solve(2, 3) == 5)", "category": "normal"}]',
+  cpp: '[{"assertion": "assert(solve(2, 3) == 5);", "category": "normal"}]',
+  java: '[{"assertion": "assert(solve(2L, 3L) == 5L);", "category": "normal"}]',
+}
 import { Code, ErrorBox, Evidence, Status, duration } from './components'
 import { terminal, useJob } from './useJob'
 import type { Job, ReasoningMode, SolveInput, Task } from './types'
@@ -24,6 +34,8 @@ const stageLabels: Record<string, string> = {
   run_started: 'Saving run', verification: 'Running tests', evaluation: 'Evaluating the evidence',
   requirement_gaps: 'Generating tests for unverified requirements', requirement_evidence: 'Updating requirement evidence', requirement_gaps_exhausted: 'Coverage investigation limit reached',
   refinement: 'Refining the solution', finished: 'Saving results',
+  fast_check: 'Easy problem: running one quick set of tests', fast_check_passed: 'Quick tests passed',
+  fast_check_escalated: 'Quick tests did not settle it; running the full checks',
   model_selected: 'Choosing 7B or 14B for this problem', model_escalated: 'Switching to the larger model',
   compilation: 'Compiling the Scala candidate', test_execution: 'Running compiled tests',
   server_testing: 'Starting the server and testing requests',
@@ -56,6 +68,9 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
   // Random inputs answered by the executable reference catch wrong algorithms that
   // pass the few small base tests; 32 keeps a solve within a few extra seconds.
   const [differentialCases, setDifferentialCases] = useState('32')
+  // Easy problems finish on one quick test call when the draft passes it; this
+  // forces the full checks (reference, review, random checks, judge) every time.
+  const [fullChecks, setFullChecks] = useState(false)
   const [budget, setBudget] = useState('')
   const [config, setConfig] = useState('')
   const [seed, setSeed] = useState('')
@@ -79,6 +94,13 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
     setBudget('6'); setUseJudge(true); setModel(demo.model || DEFAULT_GENERATOR)
   }
 
+  // Back to an empty form for the next problem; model and run settings are kept.
+  function startNew() {
+    setProblem(''); setTests(''); setReferenceTests(''); setDemoId(''); setTaskId(''); setError('')
+    onJob('')
+    window.scrollTo({ top: 0 })
+  }
+
   const submittingRef = useRef(false)
   const progress = useJob(jobId)
   const busy = submitting || (!!jobId && !terminal(progress.status))
@@ -88,14 +110,15 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
   useEffect(() => {
     // Follow a language the problem names ("in Scala") until the user picks one.
     if (languageManuallySelected.current) return
-    const named = [['scala', /\bscala\b/i], ['javascript', /\b(?:javascript|node\.?js)\b/i], ['python', /\bpython\b/i]]
+    const named = [['scala', /\bscala\b/i], ['javascript', /\b(?:javascript|node\.?js)\b/i], ['python', /\bpython\b/i],
+      ['cpp', /(?:\bc\+\+|\bcpp\b)/i], ['java', /\bjava\b(?!script)/i]]
       .filter(([, pattern]) => (pattern as RegExp).test(problem)).map(([name]) => name as string)
     if (named.length === 1) setLanguage(named[0])
   }, [problem])
 
   useEffect(() => {
     if (modeManuallySelected.current) return
-    setMode(language === 'scala' && /\bhttps?\s+(?:web\s+)?(?:server|service)\b/i.test(problem) ? 'http' : 'stdio')
+    setMode(/\bhttps?\s+(?:web\s+)?(?:server|service)\b/i.test(problem) ? 'http' : 'stdio')
   }, [problem, language])
 
   useEffect(() => {
@@ -144,6 +167,7 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
       if (reasoningMode !== 'direct') body.reasoning_mode = reasoningMode
       if (source === 'custom' && mode === 'stdio' && !body.tests && differentialCases !== '0') body.differential_cases = Number(differentialCases)
       if (useJudge) body.judge_model = judge.trim()
+      if (fullChecks) body.check_depth = 'full'
       if (budget) body.max_attempts = Number(budget)
       if (config) body.config = config as SolveInput['config']
       if (seed) {
@@ -159,7 +183,7 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
 
   return <>
     <div className="page-heading"><div><p className="eyebrow">CODE WORKSPACE</p><h1>Solve a problem</h1><p>Generate, test, and refine a solution. Follow the evidence at every step.</p></div>
-      {jobId && <button className="button secondary" disabled={busy && !progress.connectionError} onClick={() => onJob('')}><Plus size={16} />New solve</button>}</div>
+      {jobId && <button className="button secondary" disabled={busy && !progress.connectionError} onClick={startNew}><Plus size={16} />New solve</button>}</div>
     <div className="solve-grid">
       <section className="panel input-panel"><div className="panel-heading"><span className="step-number">01</span><h2>{jobId ? 'Submitted problem' : 'The problem'}</h2></div>
         {jobId ? <div className="submitted-summary">
@@ -182,10 +206,11 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
             {source === 'custom' ? <>
               {DEMO_PROBLEMS.length > 0 && <label className="field">Demo problem <span className="optional">optional</span><select aria-label="Demo problem" value={demoId} onChange={e => loadDemo(e.target.value)}><option value="">Write my own</option>{DEMO_PROBLEMS.map(demo => <option key={demo.id} value={demo.id}>{demo.title}</option>)}</select><small>Fills in a problem with verified tests. Supplied tests skip test generation, so the run takes minutes.</small></label>}
               <label className="field">Problem statement<textarea required maxLength={20000} value={problem} onChange={e => setProblem(e.target.value)} rows={9} placeholder={'Describe the task, inputs, outputs, and constraints.\n\nExample: Read two integers from standard input and print their sum.'} /></label>
-              <label className="field">Language<select value={language} onChange={e => { languageManuallySelected.current = true; setLanguage(e.target.value); if (mode === 'http') setMode('stdio') }}><option value="python">Python</option><option value="javascript">JavaScript</option><option value="scala">Scala</option></select></label>
+              <VoiceInput disabled={busy} onText={text => setProblem(previous => previous.trim() ? `${previous.trimEnd()}\n${text}` : text)} />
+              <label className="field">Language<select value={language} onChange={e => { languageManuallySelected.current = true; setLanguage(e.target.value) }}><option value="python">Python</option><option value="javascript">JavaScript</option><option value="scala">Scala</option><option value="cpp">C++</option><option value="java">Java</option></select></label>
             </> : <>
               <label className="field">Catalog<select value={catalog} onChange={e => setCatalog(e.target.value)}>{Array.from(new Set([catalog, ...catalogs])).map(name => <option key={name}>{name}</option>)}</select></label>
-              <label className="field">Task<select required value={taskId} disabled={loadingTasks} onChange={e => setTaskId(e.target.value)}><option value="">{loadingTasks ? 'Loading tasks…' : 'Select a task'}</option>{tasks.map(task => <option key={task.task_id} value={task.task_id} disabled={!['python', 'javascript', 'scala'].includes(task.language)}>{task.task_id} · {task.title}</option>)}</select></label>
+              <label className="field">Task<select required value={taskId} disabled={loadingTasks} onChange={e => setTaskId(e.target.value)}><option value="">{loadingTasks ? 'Loading tasks…' : 'Select a task'}</option>{tasks.map(task => <option key={task.task_id} value={task.task_id} disabled={!LANGUAGES.includes(task.language)}>{task.task_id} · {task.title}</option>)}</select></label>
               {selected && <div className="task-preview"><p>{selected.problem_statement}</p><div className="tags"><span>{selected.language}</span><span>{selected.execution_mode}</span><span>{selected.split}</span></div><small>Uses the catalog’s visible tests.</small></div>}
               {catalogError && <ErrorBox>{catalogError} <button type="button" className="text-button" onClick={() => setReload(n => n + 1)}>Retry</button></ErrorBox>}
             </>}
@@ -196,6 +221,7 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
             {useJudge && <label className="field">Judge model<input required maxLength={200} value={judge} onChange={e => setJudge(e.target.value)} spellCheck={false} /><small>Advisory assessment. Using the same model gives correlated opinions; executable checks remain essential.</small></label>}
             <details className="advanced"><summary>Run settings & tests</summary>
               {source === 'custom' && mode === 'stdio' && <label className="field">Random reference checks<select aria-label="Random reference checks" disabled={!!tests.trim()} value={differentialCases} onChange={e => setDifferentialCases(e.target.value)}><option value="0">Base tests only</option><option value="32">32 small inputs</option><option value="128">128 small inputs</option><option value="1000">Up to 1000 small inputs (slow)</option></select><small>Random inputs use your run seed and are checked against an executable reference. Agreement is evidence, not a proof.</small></label>}
+              <div className="judge-option"><label><input type="checkbox" checked={fullChecks} onChange={e => setFullChecks(e.target.checked)} /><span><strong>Always run full checks</strong><small>Problems rated easy normally finish once the solution agrees with a quick reference program on a few tests. Tick this to always build checked tests, random checks and the judge.</small></span></label></div>
               <label className="field">Model context (tokens)<input required type="number" min={1024} max={32768} value={context} onChange={e => setContext(e.target.value)} /><small>Saved with model requests for reproducible runs.</small></label>
               <label className="field">Experiment strategy<select value={config} onChange={e => setConfig(e.target.value)}>
                 <option value="">Adaptive repair (default)</option><option value="full">Full feedback, fixed candidate budget</option>
@@ -205,9 +231,9 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
               <div className="two-fields"><label className="field">Maximum attempts<input type="number" min={1} max={20} step={1} value={budget} onChange={e => setBudget(e.target.value)} placeholder="Let model decide" /><small>Leave empty for the model’s attempt budget.</small></label>
                 <label className="field">Seed <span className="optional">optional</span><input type="number" min={0} max={Number.MAX_SAFE_INTEGER} step={1} value={seed} onChange={e => setSeed(e.target.value)} placeholder="e.g. 42" /></label></div>
               {source === 'custom' && <>
-                <label className="field">Execution mode<select value={mode} onChange={e => { modeManuallySelected.current = true; setMode(e.target.value) }}><option value="stdio">Standard input / output</option><option value="function">Function with assertion tests</option>{language === 'scala' && <option value="http">HTTP service with request tests</option>}</select></label>
+                <label className="field">Execution mode<select value={mode} onChange={e => { modeManuallySelected.current = true; setMode(e.target.value) }}><option value="stdio">Standard input / output</option><option value="function">Function with assertion tests</option><option value="http">HTTP service with request tests</option></select></label>
                 {mode === 'function' && <label className="field">Function name<input required value={entry} onChange={e => setEntry(e.target.value)} /></label>}
-                <label className="field">{mode === 'http' ? 'HTTP scenarios (optional)' : mode === 'function' ? 'Assertion tests (required)' : 'Tests (optional)'}<textarea value={tests} onChange={e => setTests(e.target.value)} rows={4} spellCheck={false} placeholder={mode === 'http' ? '[{"requests":[{"method":"POST","path":"/your-route","body":"your input","expected_status":200,"expected_body":"expected result"}],"category":"normal"}]' : mode === 'function' ? (language === 'scala' ? '[{"assertion": "assert(solve(2, 3) == 5)", "category": "normal"}]' : language === 'javascript' ? '[{"assertion": "assert.strictEqual(solve(2, 3), 5);", "category": "normal"}]' : '[{"assertion": "assert solve(2, 3) == 5", "category": "normal"}]') : '[{"input": "2 3", "expected_output": "5", "category": "normal"}]'} /><small>{mode === 'http' ? 'Leave empty for model-generated request scenarios and executable reference answers. Each scenario uses a fresh server; its requests share state. HTTP execution requires a configured runner.' : mode === 'function' ? 'Provide assertions in the selected language.' : 'Paste official or otherwise trusted tests to skip test generation. Leave empty to use the test generation model.'}</small></label>
+                <label className="field">{mode === 'http' ? 'HTTP scenarios (optional)' : mode === 'function' ? 'Assertion tests (required)' : 'Tests (optional)'}<textarea value={tests} onChange={e => setTests(e.target.value)} rows={4} spellCheck={false} placeholder={mode === 'http' ? '[{"requests":[{"method":"POST","path":"/your-route","body":"your input","expected_status":200,"expected_body":"expected result"}],"category":"normal"}]' : mode === 'function' ? (ASSERTION_EXAMPLES[language] ?? ASSERTION_EXAMPLES.python) : '[{"input": "2 3", "expected_output": "5", "category": "normal"}]'} /><small>{mode === 'http' ? 'Leave empty for model-generated request scenarios and executable reference answers. Each scenario uses a fresh server; its requests share state. HTTP execution requires a configured runner.' : mode === 'function' ? 'Provide assertions in the selected language.' : 'Paste official or otherwise trusted tests to skip test generation. Leave empty to use the test generation model.'}</small></label>
                 {mode === 'stdio' && <label className="field">Verified reference cases <span className="optional">optional</span><textarea value={referenceTests} onChange={e => setReferenceTests(e.target.value)} disabled={!!tests.trim()} rows={3} spellCheck={false} placeholder="Paste independently verified input, expected_output and category objects as a JSON array." /><small>Checks the generated reference while retaining generated tests. Use official cases or independently checked answers.</small></label>}
               </>}
             </details>
@@ -236,12 +262,14 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
           {result.test_validation?.status === 'trusted_samples_only' && <p className="notice">Generated tests could not be verified. This result covers only the independently supplied cases. {result.test_validation.generated_tests_error}</p>}
           {result.test_validation?.differential && <p className="form-note">Added {result.test_validation.differential.added} reference checks with seed {result.test_validation.differential.seed}. These use a model-generated reference; agreement is not independent verification.</p>}
           {result.test_validation?.request_count != null && <p className="form-note">Generated HTTP checks: {result.test_validation.scenario_count} scenarios, {result.test_validation.request_count} requests. Expected responses came from an executed model-written reference; agreement is not independent verification.</p>}
+          {result.test_validation?.status === 'fast_check' && <p className="notice">Fast check: {result.test_validation.reason ?? 'the problem was rated easy'}, and the solution gave the same output as a separately written reference program on a quick set of tests, so the {(result.test_validation.skipped ?? []).join(', ') || 'extra checks'} were skipped. Tick “Always run full checks” under Run settings for the full evidence.</p>}
           {result.test_validation?.differential_error && <p className="notice">Additional random checks could not be completed: {result.test_validation.differential_error}</p>}
           {(result.input_format || result.output_format) && <details><summary>Input and output format</summary><dl className="submitted-settings">
             {result.input_format && <div><dt>Input</dt><dd>{result.input_format}</dd></div>}
             {result.output_format && <div><dt>Output</dt><dd>{result.output_format}</dd></div>}
           </dl></details>}
-          <Code key={result.code} code={result.code} title={result.status === 'unverified' ? 'Unverified draft' : `Best solution · attempt ${result.best_attempt_number}`} /></section>
+          <Code key={result.code} code={result.code} title={result.status === 'unverified' ? 'Unverified draft' : `Best solution · attempt ${result.best_attempt_number}`} />
+          <button type="button" className="button primary next-task" onClick={startNew}><Plus size={16} />Solve another problem</button></section>
           : progress.attempts.length > 0 ? <section className="panel result-panel"><p className="eyebrow">LATEST ATTEMPT · FINAL RESULT PENDING</p><Evidence evaluation={progress.attempts.at(-1)!.evaluation} /><Code key={progress.attempts.at(-1)!.attempt_number} code={progress.attempts.at(-1)!.code} title="Latest candidate" /></section>
           : progress.draftCode ? <section className="panel result-panel"><p className="notice">{terminal(progress.status) ? 'Verification did not finish. This saved draft has not been graded.' : 'Verification is pending. This draft has not been graded.'}</p><Code code={progress.draftCode} title="Unverified draft" /></section>
           : <div className="quiet-note"><Terminal size={18} /><p>Generated code, test results, and evaluation evidence will appear here.</p></div>}

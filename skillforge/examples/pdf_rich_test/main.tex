@@ -1,0 +1,71 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\title{A Richer Test Paper for PDF to LaTeX Conversion}
+\author{\IEEEauthorblockN{Jane Doe}
+\IEEEauthorblockA{Department of Computer Science, Example University\\ jane@example.edu}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test fractions, roots, integrals, cases, Greek letters and booktabs tables in a two-column layout.
+\end{abstract}
+\begin{IEEEkeywords}
+PDF, LaTeX, equations, tables
+\end{IEEEkeywords}
+
+\section{Introduction}
+Let $\alpha + \beta = \gamma$ and $x^2 + y^2 = r^2$ hold for every point. The model is trained for $T$ steps with learning rate $\eta$.
+
+\section{Equations}
+The quadratic formula is
+\begin{equation}
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\end{equation}
+The Gaussian integral evaluates to
+\begin{equation}
+\int_{-\infty}^{\infty} e^{-x^2}\, dx = \sqrt{\pi}
+\end{equation}
+The absolute value is defined by cases:
+\begin{equation}
+|x| = \begin{cases} x & \text{if } x \geq 0 \\ -x & \text{otherwise} \end{cases}
+\end{equation}
+A product and a norm:
+\begin{equation}
+P = \prod_{k=1}^{K} p_k, \quad \|v\|_2 = \sqrt{\sum_{j=1}^{d} v_j^2}
+\end{equation}
+The softmax probability is
+\begin{equation}
+\sigma(z)_i = \frac{e^{z_i}}{\sum_{j} e^{z_j}}
+\end{equation}
+
+\section{Results}
+Table~\ref{tab:res} lists the scores.
+\begin{table}[t]
+\caption{Scores by method}
+\label{tab:res}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Method & Accuracy & Time (s) \\
+\midrule
+Baseline & 71.2 & 3.4 \\
+Ours & 84.5 & 2.9 \\
+Ours + repair & 88.1 & 4.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The improvement is significant. We also list the main findings:
+\begin{itemize}
+\item Fractions and roots are rebuilt from drawn rules.
+\item Limits attach to big operators.
+\end{itemize}
+
+\section{Conclusion}
+The reader rebuilds equations and tables from glyph positions.
+
+\begin{thebibliography}{1}
+\bibitem{a} J. Doe, ``Reading PDFs,'' 2025.
+\bibitem{b} R. Roe, ``Equations from glyphs,'' 2026.
+\end{thebibliography}
+\end{document}

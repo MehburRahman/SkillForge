@@ -54,8 +54,20 @@ class ModelRouter:
 
     # ---------------------------------------------------------------- predict
 
+    def start_task(self):
+        """Forget the previous task's route; the next task starts on the faster model."""
+        self.events = []
+        self.failed_on_small = 0
+        self._switch(self.small)
+
     def choose(self, task_spec, *, language=None, execution_mode=None):
-        """Pick the starting model for one coding task."""
+        """Pick the starting model for one coding task.
+
+        One router serves every task of a benchmark run or API session, so each
+        task starts from a clean state: an earlier task's escalation must not
+        carry over (auto-03 ran 59 of 60 tasks on the large model that way)."""
+        self.events = []
+        self.failed_on_small = 0
         reasons = []
         difficulty = (getattr(task_spec, "difficulty", "") or "").lower()
         if difficulty == "hard":
@@ -71,6 +83,7 @@ class ModelRouter:
             self._switch(self.large)
             reason = "Started with the larger model because " + "; ".join(reasons) + "."
         else:
+            self._switch(self.small)
             rated = f"rated {difficulty}" if difficulty else "not rated hard"
             reason = f"Started with the faster model: the task was {rated} and has no high-risk features."
         self.events.append(RouteEvent(self.model, reason, "selected"))
@@ -111,6 +124,16 @@ class ModelRouter:
     def summary(self):
         return [dict(kind=e.kind, model=e.model, reason=e.reason, attempt_number=e.attempt_number)
                 for e in self.events]
+
+
+def router_of(client):
+    """The ModelRouter behind ``client``, also through wrappers (call counting,
+    recording) that forward attribute access; None for a single-model client."""
+    try:
+        router = getattr(client, "router", None)
+    except Exception:  # noqa: BLE001 - a wrapper without the attribute
+        return None
+    return router if isinstance(router, ModelRouter) else None
 
 
 class RoutedClient:

@@ -103,7 +103,7 @@ def test_read_endpoints_do_not_create_history_or_mutate_registry(setup):
 
 @pytest.mark.parametrize("body", [
     {}, {"problem": " "}, {"problem": "x", "task_id": "double-train"},
-    {"problem": "x", "catalog": "mbpp"}, {"problem": "x", "language": "cpp"},
+    {"problem": "x", "catalog": "mbpp"}, {"problem": "x", "language": "rust"},
     {"problem": "x", "max_attempts": 0}, {"problem": "x", "max_attempts": True},
     {"problem": "x", "seed": -1}, {"problem": "x", "history_db": "elsewhere"},
     {"task_id": "double-train", "language": "javascript"},

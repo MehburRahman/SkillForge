@@ -18,6 +18,14 @@ class Settings:
         "scala_algorithms": PROJECT / "data" / "scala_algorithms.json",
         "scala_functions": PROJECT / "data" / "scala_functions.json",
         "scala_http": PROJECT / "data" / "scala_http.json",
+        "mbpp_cpp": PROJECT / "benchmark" / "mbpp_plus_cpp.json",
+        "mbpp_java": PROJECT / "benchmark" / "mbpp_plus_java.json",
+        "mbpp_javascript": PROJECT / "benchmark" / "mbpp_plus_javascript.json",
+        "mbpp_scala": PROJECT / "benchmark" / "mbpp_plus_scala.json",
+        "python_http": PROJECT / "data" / "python_http.json",
+        "javascript_http": PROJECT / "data" / "javascript_http.json",
+        "java_http": PROJECT / "data" / "java_http.json",
+        "cpp_http": PROJECT / "data" / "cpp_http.json",
     })
     allowed_origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173")
     queue_capacity: int = 8

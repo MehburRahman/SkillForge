@@ -320,15 +320,17 @@ test('Scala HTTP accepts task-defined request scenarios without assuming routes'
   expect(body).not.toHaveProperty('tests')
 })
 
-test('switching away from Scala clears unsupported HTTP mode', async () => {
+test('HTTP mode is offered for every language and kept when the language changes', async () => {
   const user = userEvent.setup()
   render(<Solve jobId="" onJob={vi.fn()} onRun={vi.fn()} />)
   await user.selectOptions(screen.getByLabelText('Language'), 'scala')
   await user.click(screen.getByText('Run settings & tests'))
   await user.selectOptions(screen.getByLabelText('Execution mode'), 'http')
-  await user.selectOptions(screen.getByLabelText('Language'), 'python')
-  expect(screen.getByLabelText('Execution mode')).toHaveValue('stdio')
-  expect(screen.queryByRole('option', {name:'HTTP service with request tests'})).toBeNull()
+  for (const language of ['python', 'javascript', 'java', 'cpp']) {
+    await user.selectOptions(screen.getByLabelText('Language'), language)
+    expect(screen.getByLabelText('Execution mode')).toHaveValue('http')
+    expect(screen.getByRole('option', {name:'HTTP service with request tests'})).toBeInTheDocument()
+  }
 })
 
 test('requirement evidence remains visible and advisory scores are capped by coverage', () => {
@@ -375,4 +377,87 @@ test('a solve explains which model was chosen and when it switched', async () =>
   expect(route).toHaveTextContent('Started with qwen2.5-coder:7b')
   expect(route).toHaveTextContent('Attempt 2: switched to qwen2.5-coder:14b')
   expect(route).toHaveTextContent('after 1 failed attempt')
+})
+
+test('after a solve finishes, "Solve another problem" opens an empty form without a reload', async () => {
+  streams()
+  vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => response({ ...job, status: 'completed', result, resource_id: 'r1',
+    request: { problem: 'First problem.', model: 'qwen2.5-coder:7b', max_attempts: 3 } })))
+  vi.stubGlobal('scrollTo', vi.fn())
+  const onJob = vi.fn()
+  const view = render(<Solve jobId="" onJob={onJob} onRun={vi.fn()} />)
+  await userEvent.type(screen.getByLabelText('Problem statement'), 'First problem.')
+  view.rerender(<Solve jobId="j1" onJob={onJob} onRun={vi.fn()} />)
+  await userEvent.click(await screen.findByRole('button', { name: /Solve another problem/ }))
+  expect(onJob).toHaveBeenCalledWith('')
+  view.rerender(<Solve jobId="" onJob={onJob} onRun={vi.fn()} />)
+  expect(screen.getByLabelText('Problem statement')).toHaveValue('')
+  expect(screen.getByRole('button', { name: /Start solve/ })).toBeEnabled()
+})
+
+class FakeRecorder extends EventTarget {
+  static last: FakeRecorder | null = null
+  state = 'inactive'
+  mimeType = 'audio/webm'
+  ondataavailable: ((event: { data: Blob }) => void) | null = null
+  onstop: (() => void) | null = null
+  constructor(public stream: unknown) { super(); FakeRecorder.last = this }
+  start() { this.state = 'recording' }
+  stop() { this.state = 'inactive'; this.ondataavailable?.({ data: new Blob(['voice'], { type: 'audio/webm' }) }); this.onstop?.() }
+}
+
+test('a spoken problem is recorded, transcribed by the API and added to the problem text', async () => {
+  streams()
+  const stopTrack = vi.fn()
+  vi.stubGlobal('MediaRecorder', FakeRecorder)
+  Object.defineProperty(navigator, 'mediaDevices', { configurable: true,
+    value: { getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: stopTrack }] }) } })
+  const fetch = vi.fn().mockImplementation(async (url: string) => url === '/api/transcriptions'
+    ? response({ text: 'Read two integers and print their sum.', duration_seconds: 3, model: 'small.en' })
+    : response({ items: [] }))
+  vi.stubGlobal('fetch', fetch)
+  render(<Solve jobId="" onJob={vi.fn()} onRun={vi.fn()} />)
+  await userEvent.type(screen.getByLabelText('Problem statement'), 'Use 64-bit integers.')
+  await userEvent.click(screen.getByRole('button', { name: /Speak the problem/ }))
+  await userEvent.click(await screen.findByRole('button', { name: /Stop recording/ }))
+  await waitFor(() => expect(screen.getByLabelText('Problem statement')).toHaveValue('Use 64-bit integers.\nRead two integers and print their sum.'))
+  const [, options] = fetch.mock.calls.find(([url]) => url === '/api/transcriptions')!
+  expect(options.method).toBe('POST')
+  expect(options.headers['Content-Type']).toBe('audio/webm')
+  expect(stopTrack).toHaveBeenCalled()                       // the microphone is released
+})
+
+test('a blocked microphone explains how to allow it', async () => {
+  streams()
+  vi.stubGlobal('MediaRecorder', FakeRecorder)
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({ items: [] })))
+  Object.defineProperty(navigator, 'mediaDevices', { configurable: true,
+    value: { getUserMedia: vi.fn().mockRejectedValue(new Error('NotAllowedError')) } })
+  render(<Solve jobId="" onJob={vi.fn()} onRun={vi.fn()} />)
+  await userEvent.click(screen.getByRole('button', { name: /Speak the problem/ }))
+  expect(await screen.findByText(/Microphone access was blocked/)).toBeInTheDocument()
+})
+
+test('easy problems use the fast check unless full checks are requested', async () => {
+  const user = userEvent.setup()
+  const fetch = vi.fn().mockResolvedValue(response(job, 202))
+  vi.stubGlobal('fetch', fetch)
+  render(<Solve jobId="" onJob={vi.fn()} onRun={vi.fn()} />)
+  await user.type(screen.getByLabelText('Problem statement'), 'Check whether a word is a palindrome.')
+  await user.click(screen.getByRole('button', { name: /Start solve/ }))
+  expect(JSON.parse(fetch.mock.calls[0][1].body)).not.toHaveProperty('check_depth')   // the server default: auto
+  await user.click(screen.getByText('Run settings & tests'))
+  await user.click(screen.getByLabelText(/Always run full checks/))
+  await user.click(screen.getByRole('button', { name: /Start solve/ }))
+  expect(JSON.parse(fetch.mock.calls[1][1].body)).toMatchObject({ check_depth: 'full' })
+})
+
+test('a fast-checked result says which checks were skipped', async () => {
+  streams()
+  const fast: SolveResult = { ...result, test_validation: { status: 'fast_check', reason: 'the task analysis rated it easy',
+    skipped: ['reference plan', 'answer review', 'random checks', 'model judge'] } }
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({ ...job, status: 'completed', result: fast })))
+  render(<Solve jobId="j1" onJob={vi.fn()} onRun={vi.fn()} />)
+  expect(await screen.findByText(/Fast check: the task analysis rated it easy/)).toHaveTextContent(
+    'reference plan, answer review, random checks, model judge were skipped')
 })

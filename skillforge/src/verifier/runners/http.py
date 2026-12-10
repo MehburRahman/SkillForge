@@ -22,12 +22,29 @@ class HTTPInfrastructureError(RuntimeError):
     """The harness failed; no candidate correctness verdict is available."""
 
 
+def _jar_command(jar, java):
+    return [java, '-Xmx256m', '-XX:ActiveProcessorCount=2', '-jar', str(jar)]
+
+
 def _run_scenarios(jar, scenarios, java, timeout):
+    return _run_command_scenarios(_jar_command(jar, java), scenarios, timeout, jvm=True)
+
+
+def _run_command_scenarios(command, scenarios, timeout, *, jvm=False):
     try:
-        return [_scenario(jar, requests, java, timeout) for requests in scenarios]
+        return [_scenario(command, requests, timeout, jvm=jvm) for requests in scenarios]
     except Exception as exc:
         raise HTTPInfrastructureError(
             f'Infrastructure error: HTTP verifier crashed ({type(exc).__name__}): {str(exc)[:1000]}') from exc
+
+
+def run_local_http(command, scenarios, timeout, *, jvm=False):
+    """Run scenarios against a local server process (Python, JavaScript, Java, C++).
+
+    Each scenario starts a fresh server; the server reports its port through
+    SKILLFORGE_PORT_FILE exactly as in the Scala contract.
+    """
+    return _run_command_scenarios(list(command), scenarios, timeout, jvm=jvm)
 
 
 def _excerpt(value, limit=2000):
@@ -119,7 +136,7 @@ def _send_request(proc, port, requests, index, timeout, barrier=None):
     return status,details,counterexample,observation
 
 
-def _scenario(jar, scenario, java, timeout):
+def _scenario(command, scenario, timeout, *, jvm=False):
     from concurrent.futures import ThreadPoolExecutor
     requests=scenario['requests'] if isinstance(scenario,dict) else scenario
     clean=isinstance(scenario,dict) and scenario.get('clean_environment',False)
@@ -129,7 +146,7 @@ def _scenario(jar, scenario, java, timeout):
         port_file=Path(directory)/'port'
         env={'PATH':os.environ.get('PATH',''),'LANG':'en_US.UTF-8'}
         if not clean:env['SKILLFORGE_PORT_FILE']=str(port_file)
-        proc=subprocess.Popen([java,'-Xmx256m','-XX:ActiveProcessorCount=2','-jar',str(jar)],cwd=directory,
+        proc=subprocess.Popen(command,cwd=directory,
             env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
         logs,overflow=[bytearray(),bytearray()],threading.Event()
         def drain(pipe,buffer):
@@ -192,9 +209,11 @@ def _scenario(jar, scenario, java, timeout):
             proc.stdout.close();proc.stderr.close()
         if expired.is_set():status=Status.TIMEOUT;details.append('HTTP scenario deadline exceeded')
         if overflow.is_set():status=Status.ERROR;details.append('Server output limit exceeded')
-        if clean and b'Exception in thread' in logs[1]:
+        crash_marker=b'Exception in thread' if jvm else (b'Traceback (most recent call last)' if 'python' in Path(command[0]).name else b'Error:')
+        if clean and crash_marker in logs[1]:
             status=Status.ERROR
-            startup['clean_environment_error']='Candidate emitted an uncaught JVM exception without harness environment variables'
+            startup['clean_environment_error']=('Candidate emitted an uncaught JVM exception without harness environment variables'
+                                                if jvm else 'Candidate emitted an uncaught exception without harness environment variables')
             details.append(startup['clean_environment_error'])
         return ExecutionResult(status,logs[0].decode('utf-8',errors='replace')[:4000],
             ('\n'.join(details)+'\n'+logs[1].decode('utf-8',errors='replace'))[:12000],

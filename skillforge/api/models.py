@@ -51,7 +51,7 @@ class SolveRequest(InputModel):
     problem: str | None = Field(default=None, min_length=1, max_length=20000)
     task_id: Text | None = None
     catalog: Text = "problems"
-    language: Literal["python", "javascript", "scala"] | None = None
+    language: Literal["python", "javascript", "scala", "cpp", "java"] | None = None
     execution_mode: Literal["stdio", "function", "http"] | None = None
     entry_point: Text | None = None
     tests: list[StdioTest | FunctionTest | HTTPTest] | None = Field(default=None, min_length=1, max_length=100)
@@ -62,6 +62,9 @@ class SolveRequest(InputModel):
     test_model: Text | None = None
     test_generation_method: Literal['program', 'json'] = 'program'
     differential_cases: Annotated[int, Field(strict=True, ge=0, le=1000)] = 0
+    # 'auto': a task rated easy finishes on one quick test call when the draft passes
+    # it (else the full checks run); 'full': always the full test pipeline.
+    check_depth: Literal['auto', 'full'] = 'auto'
     judge_model: Text | None = None
     # 'passing' judges only attempts whose tests all pass, saving a model swap and
     # a judge call per failed attempt; 'all' matches benchmark/CLI behaviour.
@@ -119,7 +122,7 @@ class EvolutionRequest(InputModel):
 
 MAX_DOCX_BYTES = 15 * 1024 * 1024
 DocxName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=6, max_length=200,
-                                            pattern=r"(?i)^[^/\\\x00]+\.docx$")]
+                                            pattern=r"(?i)^[^/\\\x00]+\.(?:docx|pdf)$")]
 
 
 class ConvertOptions(InputModel):

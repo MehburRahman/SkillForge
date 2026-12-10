@@ -12,7 +12,22 @@ from src.verifier.runners.process import execute
 
 def check_source(code, *, language='python', on_progress=None):
     language = Language(language)
-    if language == Language.SCALA:
+    if language == Language.CPP:
+        # Syntax and type checking only: a function-mode candidate has no main.
+        from src.verifier.runners import cpp
+        with tempfile.TemporaryDirectory(prefix='skillforge-source-check-') as directory:
+            root = Path(directory)
+            source = root / 'candidate.cpp'
+            source.write_text(code, encoding='utf-8')
+            compiler, _ = cpp.toolchain()
+            result = execute([compiler, f'-std={cpp.CPP_STANDARD}', '-fsyntax-only', '-w',
+                              '-fdiagnostics-color=never', '-I', str(cpp._write_shim(root)), str(source)],
+                             '', directory, cpp.COMPILE_TIMEOUT)
+            result.stderr = result.stderr.replace(directory + '/', '')
+            if result.status == Status.ERROR:
+                result.status = Status.COMPILE_ERROR
+            return result
+    if language in (Language.SCALA, Language.JAVA):
         return get_runner(language).run_many(
             code, [''], timeout=5, execution_mode='stdio', entry_point=None,
             compile_only=True, on_progress=on_progress,

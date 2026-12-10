@@ -37,7 +37,7 @@ test('uploads the document as base64 with the chosen format, authors and model',
   vi.stubGlobal('fetch', fetch)
   render(<Convert jobId="" onJob={onJob} />)
 
-  await user.upload(screen.getByLabelText('Word document (.docx)'), docx())
+  await user.upload(screen.getByLabelText('Document (.docx or .pdf)'), docx())
   await user.click(screen.getByRole('button', { name: 'IEEE conference paper' }))
   await user.type(screen.getByLabelText(/Authors/), 'Mehbur Rahman\nMd Al Amin Anick\n\nTesha Akter')
   await user.click(screen.getByRole('button', { name: /Start conversion/ }))
@@ -59,10 +59,10 @@ test('non-Word files and a missing file never reach the API', async () => {
   render(<Convert jobId="" onJob={vi.fn()} />)
 
   await user.click(screen.getByRole('button', { name: /Start conversion/ }))
-  expect(screen.getByRole('alert')).toHaveTextContent('Choose a .docx file')
-  fireEvent.change(screen.getByLabelText('Word document (.docx)'), { target: { files: [docx('notes.pdf')] } })
+  expect(screen.getByRole('alert')).toHaveTextContent('Choose a .docx or .pdf file')
+  fireEvent.change(screen.getByLabelText('Document (.docx or .pdf)'), { target: { files: [docx('notes.txt')] } })
   await user.click(screen.getByRole('button', { name: /Start conversion/ }))
-  expect(screen.getByRole('alert')).toHaveTextContent('Only Word .docx files')
+  expect(screen.getByRole('alert')).toHaveTextContent('Only Word .docx and PDF files')
   expect(fetch).not.toHaveBeenCalled()
 })
 
@@ -136,7 +136,7 @@ test('the AI-for-every-part method is sent when chosen', async () => {
   const fetch = vi.fn().mockResolvedValue(response({ job_id: 'c2', kind: 'convert', status: 'queued' }, 202))
   vi.stubGlobal('fetch', fetch)
   render(<Convert jobId="" onJob={vi.fn()} />)
-  await user.upload(screen.getByLabelText('Word document (.docx)'), docx())
+  await user.upload(screen.getByLabelText('Document (.docx or .pdf)'), docx())
   await user.selectOptions(screen.getByLabelText('Conversion method'), 'model')
   expect(screen.getByText(/Much slower/)).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: /Start conversion/ }))
@@ -174,4 +174,42 @@ test('a conversion shows the model for each part, any switch and the chosen budg
   expect(route).toHaveTextContent('Part 2: switched to qwen2.5-coder:14b')
   expect(screen.getByText(/Attempt budget: part 2: contains only 1 table: 2 attempts/)).toBeInTheDocument()
   expect(screen.getByText(/Attempt 2 · model repaired part 2 \(qwen2.5-coder:14b\)/)).toBeInTheDocument()
+})
+
+test('a PDF is uploaded as is and its equation checks are reported', async () => {
+  const user = userEvent.setup()
+  const onJob = vi.fn()
+  const fetch = vi.fn().mockResolvedValue(response({ job_id: 'c3', kind: 'convert', status: 'queued' }, 202))
+  vi.stubGlobal('fetch', fetch)
+  const { unmount } = render(<Convert jobId="" onJob={onJob} />)
+  const pdf = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])], 'paper.pdf', { type: 'application/pdf' })
+  await user.upload(screen.getByLabelText('Document (.docx or .pdf)'), pdf)
+  await user.click(screen.getByRole('button', { name: /Start conversion/ }))
+  await waitFor(() => expect(onJob).toHaveBeenCalledWith('c3'))
+  const body = JSON.parse(fetch.mock.calls[0][1].body)
+  expect(body.filename).toBe('paper.pdf')
+  expect(atob(body.document_base64).slice(0, 4)).toBe('%PDF')
+  unmount()
+
+  streams()
+  const fromPdf: ConversionResult = { ...result, filename: 'paper.pdf', source_type: 'pdf',
+    equation_checks: { equations: 5, verified: 5, repaired: 1, unverified: [] } }
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({ job_id: 'c3', kind: 'convert', status: 'completed', resource_id: null, error: null, result: fromPdf })))
+  render(<Convert jobId="c3" onJob={vi.fn()} />)
+  expect(await screen.findByText(/Equations rebuilt from the PDF: 5 of 5 print exactly the PDF's symbols when compiled \(1 repaired by the model\)/)).toBeInTheDocument()
+})
+
+test('after a conversion finishes, "Convert another document" opens an empty form without a reload', async () => {
+  streams()
+  const done = { job_id: 'c1', kind: 'convert', status: 'completed', resource_id: null, error: null, result,
+    request: { filename: 'paper.docx', format: 'ieee', model: 'qwen2.5-coder:7b', authors: [], max_attempts: 3 } }
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(done)))
+  vi.stubGlobal('scrollTo', vi.fn())
+  const onJob = vi.fn()
+  const view = render(<Convert jobId="c1" onJob={onJob} />)
+  await userEvent.click(await screen.findByRole('button', { name: /Convert another document/ }))
+  expect(onJob).toHaveBeenCalledWith('')
+  view.rerender(<Convert jobId="" onJob={onJob} />)
+  expect(screen.getByRole('button', { name: /Start conversion/ })).toBeEnabled()
+  expect((screen.getByLabelText('Document (.docx or .pdf)') as HTMLInputElement).files).toHaveLength(0)
 })
