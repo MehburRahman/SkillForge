@@ -80,15 +80,23 @@ class TaskSpecCache:
                 execution_contract(language, mode, entry_point).encode()).hexdigest()
         return identity
 
-    def get_or_analyze(self, client, problem_statement, language="python", *,
-                       execution_mode="stdio", entry_point=None):
-        """Return (spec, cache_hit, actual_analysis_calls). Uses a fixed analysis seed."""
+    def entry(self, client, problem_statement, language="python", execution_mode="stdio", entry_point=None):
+        """(identity, key, path) of the cache entry for this analysis."""
         identity = self.identity(problem_statement, getattr(client, "model", "unknown"), language,
                                  execution_mode, entry_point)
         if getattr(client, 'generation_options', None):
             identity['model_options'] = dict(client.generation_options)
         key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
-        path = self.directory / f"{key}.json"
+        return identity, key, self.directory / f"{key}.json"
+
+    def discard(self, path):
+        """Forget an analysis whose self-chosen format led to unusable tests."""
+        Path(path).unlink(missing_ok=True)
+
+    def get_or_analyze(self, client, problem_statement, language="python", *,
+                       execution_mode="stdio", entry_point=None):
+        """Return (spec, cache_hit, actual_analysis_calls). Uses a fixed analysis seed."""
+        identity, key, path = self.entry(client, problem_statement, language, execution_mode, entry_point)
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
             if payload["identity"] == identity:

@@ -44,6 +44,17 @@ Experiment settings still apply, for example:
 python run_reinforcement.py --task-id arithmetic_square_001 --config full --seed 42 --no-history
 ```
 
+## Automatic model choice
+
+`--model auto` (or **auto** in the Solve page's model list) lets SkillForge choose
+between `qwen2.5-coder:7b` and `qwen2.5-coder:14b`. The 7B model analyses the task and
+rates its difficulty; a task rated hard, a Scala task, an HTTP service or a very long
+statement starts on 14B, otherwise on 7B. If 7B's candidate fails (after one attempt
+for budgets up to 3, after two for larger budgets), the remaining attempts switch to
+14B. Only one model is kept in memory: the other is unloaded before a switch. The
+result lists the chosen model, any switch and the reason. The attempt budget is still
+chosen by the analysis unless `--max-attempts` or a fixed `--config` sets it.
+
 ## Plan and review before coding
 
 Use the same generator model to propose an algorithm, review that plan, and then
@@ -308,6 +319,61 @@ tasks.
 Because the dataset contents changed, existing benchmark sweeps cannot be resumed
 against the new catalog. Start a new run ID, or provide the exact original dataset
 to resume an old sweep. Existing history records are retained.
+
+## Convert a Word document to LaTeX
+
+`run_convert.py` turns a `.docx` file into LaTeX, as a standard article or an IEEE
+conference paper (`IEEEtran`). It uses the same bounded loop as code solving:
+LaTeX is written for each part of the document, the result is compiled, graded
+against the source document, and only the failing parts are repaired.
+
+Two methods (`--mode`, the API's `mode`, or **Conversion method** in the UI):
+
+- `hybrid` (default): parts that contain only text, headings, lists or code have one
+  exact LaTeX form and are converted by rules in well under a second; only parts with
+  tables, equations or figures go to the model. A text-only paper needs no model call.
+- `model`: the model writes every part (slow on a 16 GB Mac: 15-40 minutes for a
+  ten-part paper); useful for experiments.
+
+Both are compiled and checked in the same way.
+
+The model defaults to `auto` (`--model auto`, the API's `"model": "auto"`, or **auto**
+in the UI's model list): a part with 3+ equations, a long equation, a large table or
+3+ tables/figures starts on `qwen2.5-coder:14b`, other parts on `qwen2.5-coder:7b`,
+and a part whose 7B attempt fails is retried on 14B. The attempt budget is chosen per
+part (2 for simple parts, 3 for complex ones) unless `--max-attempts` sets it. The
+report lists each part's model, any switch, and the budget with its reason. If a model-written part still fails
+after its attempts, that part is converted by rules and the verdict becomes REVIEW.
+
+```bash
+brew install tectonic          # LaTeX compiler, once (first compile downloads packages)
+python run_convert.py examples/sample_paper.docx --format ieee \
+  --author "Mehbur Rahman" --author "Md Al Amin Anick" --author "Tesha Akter" --seed 42
+```
+
+Output goes to `<input>_latex/` (or `--out`): `main.tex`, `images/`, `main.pdf`
+and `report.json` with the verdict, each attempt's problems and the model-call count.
+
+In the browser, open **Convert**, choose a `.docx`, pick *Standard article* or
+*IEEE conference paper*, optionally list the authors, and start. The job runs on
+the same queue as solves (one model job at a time), streams its progress, and the
+result shows the checks, every attempt's problems, a PDF preview, the LaTeX source
+and a `.zip` download. The API is `POST /conversions` (the file as base64 JSON) and
+`GET /conversions/{id}/main.pdf`, `/main.tex` and `/download`. Uploaded documents
+and outputs are kept under `data/conversions/`; delete old folders there to free space.
+
+Grading uses no model:
+
+- **Compile:** Tectonic (or `pdflatex`) must succeed; errors are traced to the part
+  that caused them, using marker comments in `main.tex`.
+- **Content:** every heading, paragraph, list item, table cell, caption and reference
+  of the source must appear in the PDF text in order (tables and captions may float),
+  and words not found in the source are reported as invented content.
+- **Structure/format:** heading, table and figure counts per part, balanced
+  environments, and no preamble commands inside body parts.
+
+The title, authors, abstract, keywords and references are rendered by the template,
+not by the model. Word equations (fractions, roots, sums/integrals with limits, matrices, accents, limits and equation arrays) are translated to exact LaTeX; inline equations stay in their sentence. Every equation the model writes is compared term by term with that translation, and every table is read back and compared cell by cell, including merged cells (`\multicolumn`). PDF input and scanned documents are not supported yet (convert a PDF to .docx first).
 
 ## Repository tests
 

@@ -101,7 +101,8 @@ def main() -> None:
         )
         if not args.no_history:
             history_store = ExperimentStore(args.history_db)
-        print("Generator model:", client.model)
+        print("Generator model:", "auto (qwen2.5-coder:7b or :14b, chosen per task)"
+              if getattr(client, "router", None) is not None else client.model)
         print("Judge model:", judge_client.model if judge_client else "disabled")
         print("Configuration:", mode)
         print("Reasoning mode:", args.reasoning_mode)

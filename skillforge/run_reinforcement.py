@@ -124,7 +124,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--model",
         default=DEFAULT_MODEL,
-        help=f"Ollama model that generates and repairs code (default: {DEFAULT_MODEL}).",
+        help=(f"Ollama model that generates and repairs code (default: {DEFAULT_MODEL}); "
+              "auto picks qwen2.5-coder:7b or :14b from the task analysis and escalates to 14b after failures."),
     )
     parser.add_argument(
         "--llm-judge",
@@ -260,7 +261,8 @@ def main() -> None:
             print("Catalog task:", task_id)
             print("Using visible tests; run run_benchmark.py for hidden-test evaluation.")
         print(f"Preparing one fixed {source} test suite and an initial solution...")
-        print("Generator model:", client.model)
+        print("Generator model:", "auto (qwen2.5-coder:7b or :14b, chosen per task)"
+              if getattr(client, "router", None) is not None else client.model)
         print("Test generation model:", (args.test_model or client.model) if trusted_suite is None else "bypassed (trusted tests)")
         print("Judge model:", judge_client.model if judge_client else "disabled")
         print("Configuration:", mode)
@@ -324,6 +326,9 @@ def main() -> None:
     print("Attempt budget:", result.attempt_budget)
     print("Budget source:", result.attempt_budget_source)
     print("Budget reason:", result.attempt_budget_reason)
+    for step in getattr(result, "model_route", []):
+        where = f" (attempt {step['attempt_number']})" if step.get("attempt_number") else ""
+        print(f"Model {step['kind']}{where}: {step['model']} - {step['reason']}")
     if result.history_run_id:
         print("History run ID:", result.history_run_id)
     print("Model calls:", result.model_calls)

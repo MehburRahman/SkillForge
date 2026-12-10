@@ -24,6 +24,7 @@ const stageLabels: Record<string, string> = {
   run_started: 'Saving run', verification: 'Running tests', evaluation: 'Evaluating the evidence',
   requirement_gaps: 'Generating tests for unverified requirements', requirement_evidence: 'Updating requirement evidence', requirement_gaps_exhausted: 'Coverage investigation limit reached',
   refinement: 'Refining the solution', finished: 'Saving results',
+  model_selected: 'Choosing 7B or 14B for this problem', model_escalated: 'Switching to the larger model',
   compilation: 'Compiling the Scala candidate', test_execution: 'Running compiled tests',
   server_testing: 'Starting the server and testing requests',
   algorithm_plan: 'Planning the algorithm', algorithm_review: 'Reviewing the algorithm plan',
@@ -49,7 +50,7 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
   const [reasoningMode, setReasoningMode] = useState<ReasoningMode>('direct')
   const [model, setModel] = useState(DEFAULT_GENERATOR)
   // A separate family checks the 7B generator's code (tests, references, judge).
-  const [testModel, setTestModel] = useState('granite4.2:8b')
+  const [testModel, setTestModel] = useState('')
   const [useJudge, setUseJudge] = useState(false)
   const [judge, setJudge] = useState('llama3.1:8b')
   // Random inputs answered by the executable reference catch wrong algorithms that
@@ -189,7 +190,7 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
               {catalogError && <ErrorBox>{catalogError} <button type="button" className="text-button" onClick={() => setReload(n => n + 1)}>Retry</button></ErrorBox>}
             </>}
             <label className="field">Generator model<select value={GENERATOR_MODELS.some(item => item.name === model) ? model : ''} onChange={e => setModel(e.target.value)}>{GENERATOR_MODELS.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}<option value="">Other installed model…</option></select>{!GENERATOR_MODELS.some(item => item.name === model) && <input required maxLength={200} value={model} onChange={e => setModel(e.target.value)} placeholder="e.g. llama3.1:8b" spellCheck={false} />}<small>{GENERATOR_MODELS.find(item => item.name === model)?.note ?? 'Type any model installed in Ollama.'}</small></label>
-            {source === 'custom' && mode !== 'function' && <label className="field">Test generation model <span className="optional">optional</span><input maxLength={200} value={testModel} onChange={e => setTestModel(e.target.value)} disabled={!!tests.trim()} spellCheck={false} placeholder="Same as generator" /><small>Choose an installed model to generate and check tests, including reference code. Supplied tests skip this step.</small></label>}
+            {source === 'custom' && mode !== 'function' && <label className="field">Test generation model <span className="optional">optional</span><input maxLength={200} value={testModel} onChange={e => setTestModel(e.target.value)} disabled={!!tests.trim()} spellCheck={false} placeholder="Qwen (same as generator)" /><small>Empty: the Qwen generator builds and checks the tests (with auto, Qwen 7B), with no extra model load. Enter another installed model, such as granite4.2:8b, for more independent tests. Supplied tests skip this step.</small></label>}
             <label className="field">Reasoning mode<select value={reasoningMode} onChange={e => setReasoningMode(e.target.value as ReasoningMode)}><option value="direct">Direct</option><option value="plan_critique">Plan and review</option></select><small>Plan and review adds two requests before coding and may add planning during repair. The candidate budget stays the same.</small></label>
             <div className="judge-option"><label><input type="checkbox" checked={useJudge} onChange={e => setUseJudge(e.target.checked)} /><span><strong>Use a model judge</strong><small>Add a separate model’s assessment to the checks.</small></span></label></div>
             {useJudge && <label className="field">Judge model<input required maxLength={200} value={judge} onChange={e => setJudge(e.target.value)} spellCheck={false} /><small>Advisory assessment. Using the same model gives correlated opinions; executable checks remain essential.</small></label>}
@@ -227,6 +228,7 @@ export function Solve({ jobId, onJob, onRun }: { jobId: string; onJob: (id: stri
           </>}
         </section>
         {result ? <section className="panel result-panel">{result.evaluation ? <Evidence evaluation={result.evaluation} testSource={result.test_source} /> : <><div className="section-heading"><h3>Verification incomplete</h3><Status value="unverified" /></div><p className="notice">The draft has not been graded. Supply verified tests or reference cases, or choose another test model.</p>{result.validation_error && <details><summary>View validation failure</summary><pre>{result.validation_error}</pre></details>}</>}
+          {!!result.model_route?.length && <ul className="route-list" aria-label="Model choice">{result.model_route.map((step, i) => <li key={i}><strong>{step.kind === 'escalated' ? `Attempt ${step.attempt_number ?? ''}: switched to ${step.model}` : `Started with ${step.model}`}</strong><small>{step.reason}</small></li>)}</ul>}
           <div className="result-meta"><span>{result.attempt_count} / {result.attempt_budget} attempts</span><span>{result.model_calls} model calls</span><span>{duration(result.wall_clock_seconds)}</span><span>{result.prompt_id}</span></div>
           {result.stage_metrics && <p className="form-note">Compiled candidates: {result.stage_metrics.compiled_candidates}/{result.stage_metrics.evaluated_candidates}. All tests passed: {result.stage_metrics.all_tests_passed_candidates}. {result.stage_metrics.repaired_after_initial_failure ? 'A later candidate passed after the first failed.' : ''}</p>}
           {!!result.stage_metrics?.diagnostic_candidates && <p className="form-note">Preliminary candidates checked: {result.stage_metrics.diagnostic_candidates}. Candidates with compiler failures: {result.stage_metrics.diagnostic_compilation_failures}. These checks are separate from graded attempts.</p>}

@@ -3,17 +3,18 @@ import { ApiError, aborted, message, pathId, request } from './api'
 import type { Evaluation, Job, JobStatus, SolveInput, SolveResult } from './types'
 
 export const terminal = (status?: JobStatus) => status === 'completed' || status === 'failed' || status === 'interrupted'
-export interface Progress {
+export interface Progress<R = SolveResult> {
   status?: JobStatus; stage: string; attempt?: number; budget?: number; runId?: string | null
-  result?: SolveResult | null; error?: string | null; connectionError?: string
+  result?: R | null; error?: string | null; connectionError?: string
+  messages: string[]
   request?: Partial<SolveInput>
   draftCode?: string
   attempts: { attempt_number: number; duplicate_of?: number | null; reused_from?: number | null; code: string; reward: number; evaluation: Evaluation }[]
 }
-const initial: Progress = { stage: 'queued', attempts: [] }
+const initial: Progress<never> = { stage: 'queued', attempts: [], messages: [] }
 
-export function useJob(jobId: string) {
-  const [progress, setProgress] = useState<Progress>(initial)
+export function useJob<R = SolveResult>(jobId: string) {
+  const [progress, setProgress] = useState<Progress<R>>(initial)
   useEffect(() => {
     setProgress(initial)
     if (!jobId) return
@@ -34,7 +35,7 @@ export function useJob(jobId: string) {
         const alreadyDone = done
         setProgress(previous => alreadyDone ? { ...previous, request: job.request } :
           { ...previous, request: job.request, status: previous.status === 'running' && job.status === 'queued' ? previous.status : job.status, runId: job.resource_id ?? previous.runId,
-            result: job.result, error: job.error, connectionError: undefined,
+            result: job.result as R | null, error: job.error, connectionError: undefined,
             draftCode: job.draft_code ?? previous.draftCode })
         if (terminal(job.status)) stop()
       } catch (error) {
@@ -64,6 +65,7 @@ export function useJob(jobId: string) {
             runId: data.history_run_id ?? previous.runId,
             draftCode: data.stage === 'draft_ready' ? data.code : previous.draftCode }
           if (type === 'attempt') return { ...base, attempts: [...previous.attempts.filter(a => a.attempt_number !== data.attempt_number), data] }
+          if (type === 'progress') return { ...base, status: 'running', messages: [...previous.messages, String(data.message)] }
           if (type === 'completed' || type === 'failed' || type === 'interrupted') return {
             ...base, status: type, result: data.result ?? previous.result, error: data.error ?? data.message,
             runId: data.result?.history_run_id ?? previous.runId,
@@ -76,7 +78,7 @@ export function useJob(jobId: string) {
         void snapshot()
       }
     }
-    for (const type of ['queued', 'running', 'stage', 'attempt', 'completed', 'failed', 'interrupted']) {
+    for (const type of ['queued', 'running', 'stage', 'attempt', 'progress', 'completed', 'failed', 'interrupted']) {
       stream.addEventListener(type, receive(type) as EventListener)
     }
     stream.onopen = () => { clearTimeout(retry); void snapshot() }

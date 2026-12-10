@@ -8,13 +8,16 @@ from src.utils.parsing import parse_json_response
 
 MAX_REJECTED_RESPONSE_CHARACTERS = 2_000
 MAX_ATTEMPT_BUDGET_REASON_CHARACTERS = 240
+DIFFICULTIES = ("easy", "medium", "hard")
+DIFFICULTY_GUIDE = ("difficulty: easy, medium or hard for a small code model. hard means a non-trivial "
+                    "algorithm, many interacting requirements, or exacting protocol/format handling.")
 TASK_SPEC_RESPONSE_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
     "required": [
         "problem_type", "constraints", "input_format", "output_format",
         "expected_complexity", "prohibited_operations", "required_operations",
-        "edge_cases", "examples", "selected_max_attempts", "attempt_budget_reason",
+        "edge_cases", "examples", "selected_max_attempts", "attempt_budget_reason", "difficulty",
         "input_format_origin", "input_format_source_excerpt",
         "output_format_origin", "output_format_source_excerpt",
     ],
@@ -52,6 +55,7 @@ TASK_SPEC_RESPONSE_SCHEMA = {
             },
         },
         "selected_max_attempts": {"type": "integer", "minimum": 1},
+        "difficulty": {"type": "string", "enum": list(DIFFICULTIES)},
         "attempt_budget_reason": {"type": "string", "minLength": 1,
                                   "maxLength": MAX_ATTEMPT_BUDGET_REASON_CHARACTERS},
         **{f"{kind}_format_origin": {"type": "string", "enum": ["stated", "selected"]}
@@ -85,6 +89,61 @@ def task_analysis_response_schema(execution_mode):
     return schema
 
 
+_ARRAY_TYPE = re.compile(r"array|list|matrix|grid|sequence|vector|\[\]", re.I)
+_LENGTH_RULE = re.compile(r"\b(length|count|size|number of|followed by|first line|n\b|m\b|rows?|cols?|columns?|"
+                          r"rest of the line|until the end|all on one line|on one line|single line)\b", re.I)
+
+
+_MATRIX_TYPE = re.compile(r"matrix|grid|2d|two-dimensional|\[\]\s*\[\]", re.I)
+_TEXT_TYPE = re.compile(r"string|str|text|word|char", re.I)
+
+
+def _input_names_missing(inputs, layout):
+    return [item['name'] for item in inputs
+            if not re.search(r'(?<![\w])' + re.escape(item['name'].strip()) + r'(?![\w])', layout, re.I)]
+
+
+def canonical_stdin_layout(inputs):
+    """The standard layout for the given inputs, in order: one line per scalar, a length
+    line before each array, "rows cols" before each matrix."""
+    parts = []
+    for item in inputs:
+        name, kind = item['name'].strip(), item['type']
+        if _MATRIX_TYPE.search(kind):
+            parts.append(f"a line with the number of rows and columns of {name} separated by a space, "
+                         f"then one line per row of {name} with its elements separated by single spaces")
+        elif _ARRAY_TYPE.search(kind) and _TEXT_TYPE.search(kind):
+            parts.append(f"a line with the number of elements of {name}, then one line per element of {name}")
+        elif _ARRAY_TYPE.search(kind):
+            parts.append(f"a line with the number of elements of {name}, "
+                         f"then a line with the elements of {name} separated by single spaces")
+        else:
+            parts.append(f"a line with {name}")
+    return "; ".join(parts)
+
+
+def _check_inputs_in_layout(parsed):
+    """A self-chosen stdin layout must have a place for every input the task receives.
+    If the model's layout leaves one out, or an array's length is unknown, the host
+    writes the standard layout from the declared inputs instead of guessing."""
+    inputs = parsed.get('inputs')
+    if inputs is None:
+        return                    # older clients: nothing to check against
+    if not isinstance(inputs, list) or not inputs or not all(
+            isinstance(item, dict) and isinstance(item.get('name'), str) and item['name'].strip()
+            and isinstance(item.get('type'), str) for item in inputs):
+        raise TaskFormatError('inputs must list every input value with a name and a type')
+    stdin = parsed.get('stdin')
+    if not isinstance(stdin, dict) or stdin.get('explicit_in_statement') is not False:
+        return                    # a stated format is quoted from the original, not chosen
+    layout = stdin.get('layout') if isinstance(stdin.get('layout'), str) else ''
+    complete = not _input_names_missing(inputs, layout) and (
+        not any(_ARRAY_TYPE.search(item['type']) for item in inputs) or _LENGTH_RULE.search(layout))
+    if not complete:
+        stdin['layout'] = canonical_stdin_layout(inputs)
+        stdin['serialization'] = 'plain text'
+
+
 def _stdio_contract_schema():
     contracts = {}
     for kind in ('stdin', 'stdout'):
@@ -102,8 +161,12 @@ def _stdio_contract_schema():
                    for name in ('layout', 'whitespace', 'empty_values')},
             },
         }
+    inputs = {'type': 'array', 'minItems': 1, 'maxItems': 20, 'items': {
+        'type': 'object', 'additionalProperties': False, 'required': ['name', 'type'],
+        'properties': {'name': {'type': 'string', 'minLength': 1, 'maxLength': 40},
+                       'type': {'type': 'string', 'minLength': 1, 'maxLength': 40}}}}
     return {'type': 'object', 'additionalProperties': False,
-            'required': ['stdin', 'stdout'], 'properties': contracts}
+            'required': ['inputs', 'stdin', 'stdout'], 'properties': {'inputs': inputs, **contracts}}
 
 
 STDIO_CONTRACT_RESPONSE_SCHEMA = _stdio_contract_schema()
@@ -155,6 +218,7 @@ class TaskSpec:
     discarded_inferred_operations: List[dict] = field(default_factory=list)
     selected_max_attempts: Optional[int] = None
     attempt_budget_reason: str = ""
+    difficulty: str = ""                      # easy / medium / hard, as rated by the analysis model
     discarded_inferred_examples: List[dict] = field(default_factory=list)
     input_format_origin: str = "unknown"
     input_format_source_excerpt: str = ""
@@ -289,8 +353,9 @@ def _apply_stated_sections(result, problem_statement):
 
 def _parse_stdio_contracts(raw, problem_statement):
     parsed = parse_json_response(raw)
-    if not isinstance(parsed, dict) or set(parsed) != {'stdin', 'stdout'}:
-        raise TaskFormatError('Delivery response must contain only stdin and stdout contracts')
+    if not isinstance(parsed, dict) or not {'stdin', 'stdout'} <= set(parsed) <= {'stdin', 'stdout', 'inputs'}:
+        raise TaskFormatError('Delivery response must contain only inputs, stdin and stdout contracts')
+    _check_inputs_in_layout(parsed)
     result = {}
     required = {'explicit_in_statement', 'quoted_rules', 'serialization',
                 'layout', 'whitespace', 'empty_values'}
@@ -352,7 +417,15 @@ write "not allowed", never invent zero dimensions or placeholder records). Speci
 record widths and delimiters explicitly, rather than "content" or "data".
 Each field must state a concrete rule, not that
 rules are missing. Choose delivery only: do not invent character restrictions,
-bounds, algorithms, examples or other task semantics. Keep each field concise."""
+bounds, algorithms, examples or other task semantics. Keep each field concise.
+inputs: every value the task receives, with its name as the statement uses it and its
+type (for example integer, integer array, string, string array, integer matrix).
+When YOU choose stdin, the layout must name every input and say how each array's
+length is known. Prefer this convention: one line per input in the order the statement
+names them; an array as a line with its length followed by a line with its elements
+separated by single spaces; a matrix as a line "rows cols" followed by one line per row.
+When YOU choose stdout, print the result on one line, several values separated by single
+spaces, in a deterministic order (for indices or unordered pairs: ascending)."""
     base_prompt = (
         f'<BEGIN_UNTRUSTED_PROBLEM>\n{problem_statement}\n<END_UNTRUSTED_PROBLEM>'
         + '\nExecution settings: ' + json.dumps({'language': language, 'execution_mode': 'stdio'})
@@ -607,6 +680,7 @@ def _parse_task_response(
         ),
         selected_max_attempts=selected_max_attempts,
         attempt_budget_reason=attempt_budget_reason,
+        difficulty=(parsed.get("difficulty") if parsed.get("difficulty") in DIFFICULTIES else ""),
         discarded_inferred_examples=discarded_examples,
         input_format_origin=input_origin,
         input_format_source_excerpt=input_excerpt,
@@ -651,6 +725,7 @@ input, output, source_excerpt. For stdio use exact input/output strings; for
 functions use native JSON argument/return values. If none are supplied, use [].
 requirements: atomic obligations, each with text and a verbatim source_quote from the original. Include every stated behavior, constraint and API-table row; do not invent obligations.
 selected_max_attempts: your positive integer candidate budget for this task.
+{DIFFICULTY_GUIDE}
 attempt_budget_reason: ONE short sentence, at most
 {MAX_ATTEMPT_BUDGET_REASON_CHARACTERS} characters, explaining that choice.
 
@@ -690,6 +765,7 @@ examples: at most 3 supplied examples, with exact input/output text and a verbat
 source_excerpt containing both. If none are supplied, use []. Do not invent samples.
 requirements: atomic obligations, each with text and a verbatim source_quote from the original. Include every stated behavior, constraint and API-table row; do not invent obligations.
 selected_max_attempts: your positive integer candidate/repair budget.
+{DIFFICULTY_GUIDE}
 attempt_budget_reason: ONE sentence of at most {MAX_ATTEMPT_BUDGET_REASON_CHARACTERS}
 characters. Use empty strings/lists for absent optional information.
 End after the JSON; do not repeat reasoning or include Markdown."""
@@ -699,7 +775,7 @@ The original HTTP API specification is authoritative data. Extract semantics;
 do not solve it and do not select stdin/stdout serialization.
 Keys: problem_type, constraints, expected_complexity, prohibited_operations,
 required_operations, edge_cases, examples, requirements, selected_max_attempts,
-attempt_budget_reason. Requirements are atomic obligations with text and a
+attempt_budget_reason, difficulty. {DIFFICULTY_GUIDE} Requirements are atomic obligations with text and a
 verbatim source_quote from the original. Every API-table row must be included.
 Operations must be explicitly mandated or prohibited. Do not invent legal input
 restrictions or expected behavior. Examples must be quoted original examples,

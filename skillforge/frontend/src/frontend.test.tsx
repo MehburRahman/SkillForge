@@ -49,7 +49,8 @@ test('custom solve preserves model-selected budget and avoids accidental judge a
   await user.click(screen.getByRole('button', { name: /Start solve/ }))
   expect(onJob).toHaveBeenCalledWith('j1')
   const body = JSON.parse(fetch.mock.calls[0][1].body)
-  expect(body).toMatchObject({ problem: 'Read two integers and print their sum.', language: 'python', model: 'qwen2.5-coder:7b', test_model: 'granite4.2:8b', differential_cases: 32 })
+  expect(body).toMatchObject({ problem: 'Read two integers and print their sum.', language: 'python', model: 'auto', differential_cases: 32 })
+  expect(body).not.toHaveProperty('test_model')                  // empty: Qwen builds the tests
   expect(body).not.toHaveProperty('max_attempts')
   expect(body).not.toHaveProperty('judge_model')
   expect(body).not.toHaveProperty('catalog')
@@ -72,7 +73,7 @@ test('function submission requires assertions and invalid JSON never reaches the
   expect(fetch).not.toHaveBeenCalled()
 })
 
-test('test generation model leaves the 7B candidate model unchanged', async () => {
+test('test generation model leaves the automatic candidate model choice unchanged', async () => {
   const user = userEvent.setup()
   const fetch = vi.fn().mockResolvedValue(response(job, 202))
   vi.stubGlobal('fetch', fetch)
@@ -82,7 +83,7 @@ test('test generation model leaves the 7B candidate model unchanged', async () =
   await user.type(screen.getByLabelText(/Test generation model/), 'reference-model:large')
   await user.click(screen.getByRole('button', { name: /Start solve/ }))
   expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({
-    model: 'qwen2.5-coder:7b', test_model: 'reference-model:large',
+    model: 'auto', test_model: 'reference-model:large',
   })
 })
 
@@ -360,4 +361,18 @@ test('a problem that names Scala and an HTTP server selects Scala HTTP mode', as
   await user.click(screen.getByRole('button', { name: /Start solve/ }))
   const body = JSON.parse(fetch.mock.calls[0][1].body)
   expect(body).toMatchObject({ language: 'scala', execution_mode: 'http' })
+})
+
+test('a solve explains which model was chosen and when it switched', async () => {
+  streams()
+  const routed: SolveResult = { ...result, model_route: [
+    { kind: 'selected', model: 'qwen2.5-coder:7b', reason: 'Started with the faster model: the task was rated easy.' },
+    { kind: 'escalated', model: 'qwen2.5-coder:14b', reason: 'Switched to the larger model after 1 failed attempt with the faster model.', attempt_number: 2 },
+  ] }
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({ ...job, status: 'completed', result: routed })))
+  render(<Solve jobId="j1" onJob={vi.fn()} onRun={vi.fn()} />)
+  const route = await screen.findByLabelText('Model choice')
+  expect(route).toHaveTextContent('Started with qwen2.5-coder:7b')
+  expect(route).toHaveTextContent('Attempt 2: switched to qwen2.5-coder:14b')
+  expect(route).toHaveTextContent('after 1 failed attempt')
 })

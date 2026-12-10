@@ -11,6 +11,7 @@ class Settings:
     registry: Path = PROJECT / "data" / "prompts.json"
     jobs_db: Path = PROJECT / "data" / "api_jobs.sqlite3"
     cache_dir: Path = PROJECT / "data" / "task_spec_cache"
+    conversions_dir: Path = PROJECT / "data" / "conversions"
     catalogs: dict[str, Path] = field(default_factory=lambda: {
         "problems": PROJECT / "data" / "problems.json",
         "mbpp": PROJECT / "benchmark" / "mbpp_plus_240_python.json",
@@ -22,7 +23,7 @@ class Settings:
     queue_capacity: int = 8
 
     def __post_init__(self):
-        for name in ("history_db", "registry", "jobs_db", "cache_dir"):
+        for name in ("history_db", "registry", "jobs_db", "cache_dir", "conversions_dir"):
             object.__setattr__(self, name, Path(getattr(self, name)).resolve())
         object.__setattr__(self, "catalogs", {key: Path(value).resolve() for key, value in self.catalogs.items()})
         if self.jobs_db == self.history_db:

@@ -5,6 +5,7 @@ from uuid import uuid4
 from typing import Callable, List, Optional
 
 from src.agents.code_generator import CodeCandidate, generate_code
+from src.agents.model_router import RoutedClient
 from src.agents.algorithm_planner import plan_algorithm, revise_algorithm
 from src.agents.llm_client import (
     CallCountingClient, RecordingClient, validate_judge_pair, DEFAULT_TEST_MODEL_OUTPUT_TOKENS, LLMClient,
@@ -75,6 +76,8 @@ class CandidateRefinementResult:
     reasoning_mode: str = 'direct'
     test_model: Optional[str] = None
     test_model_calls: int = 0
+    # Automatic model choice: which model started and any escalation, with reasons.
+    model_route: list = field(default_factory=list)
     draft_candidate: Optional[CodeCandidate] = None
     validation_error: Optional[str] = None
     diagnostics: List[dict] = field(default_factory=list)
@@ -268,6 +271,15 @@ def run_candidate_refinement_loop(
         if on_stage is not None:
             on_stage(name, data)
 
+    router = client.router if isinstance(client, RoutedClient) else None
+
+    def maybe_escalate(attempt_number, budget):
+        if router is None:
+            return
+        event = router.record_failure(attempt_number, budget)
+        if event is not None:
+            stage("model_escalated", attempt_number=attempt_number + 1, model=event.model, reason=event.reason)
+
     # Wrap before the first model call so task analysis is counted too, and
     # rebind the names so retries are counted and seeded at the same boundary.
     run_started = time.perf_counter()
@@ -275,7 +287,7 @@ def run_candidate_refinement_loop(
     request_log_id = str(uuid4()) if history_store is not None else None
     # Trusted/official tests never spend calls on an auxiliary test model.
     test_client = test_client if trusted_test_suite is None and test_client is not client else None
-    if trusted_test_suite is None and test_client is None and isinstance(client, LLMClient):
+    if trusted_test_suite is None and test_client is None and callable(getattr(client, 'for_tests', None)):
         test_client = client.for_tests()
     if test_client is not None:
         test_client.generation_options = {
@@ -292,7 +304,10 @@ def run_candidate_refinement_loop(
     cache_hit = False
     cached_analysis_calls = 0
     stage("analysis")
+    cache_path = None
     if task_spec_cache is not None:
+        if callable(getattr(task_spec_cache, 'entry', None)):     # other caches may not support discarding
+            cache_path = task_spec_cache.entry(client, problem_statement, language, execution_mode, entry_point)[2]
         task_spec, cache_hit, cached_analysis_calls = task_spec_cache.get_or_analyze(
             client, problem_statement, language,
             execution_mode=execution_mode, entry_point=entry_point,
@@ -316,6 +331,9 @@ def run_candidate_refinement_loop(
         attempt_budget_source,
         attempt_budget_reason,
     ) = _resolve_attempt_budget(task_spec, max_attempts, config_name)
+    if router is not None:
+        chosen = router.choose(task_spec, language=language, execution_mode=execution_mode)
+        stage("model_selected", model=chosen.model, reason=chosen.reason)
     test_model = None
     test_model_calls = 0
     algorithm_plan = None
@@ -454,7 +472,12 @@ def run_candidate_refinement_loop(
                 + (judge_client.call_count if judge_client is not None else 0),
             wall_clock_seconds=time.perf_counter() - run_started,
             diagnostics=diagnostics, diagnostic_repairs=diagnostic_repairs,
+            model_route=router.summary() if router is not None else [],
         )
+        if cache_path is not None and task_spec.input_format_origin == 'selected':
+            # The model chose this format and no usable tests could be built for it:
+            # the next attempt at the same problem analyses it afresh.
+            task_spec_cache.discard(cache_path)
         stage('unverified', reason=draft.validation_error, request_log_id=request_log_id)
         return draft
 
@@ -738,6 +761,8 @@ def run_candidate_refinement_loop(
             )
             result.stop_reason = "sample_budget"
             if attempt_number < remaining_attempts:
+                if evaluation_report.status != EvaluationStatus.PASS:
+                    maybe_escalate(attempt_number, remaining_attempts)
                 stage("generation", attempt_number=attempt_number + 1, attempt_budget=attempt_budget)
                 client.set_stage(f"candidate:{attempt_number + 1}")
                 candidate = generate_code(
@@ -765,6 +790,7 @@ def run_candidate_refinement_loop(
             break
 
         if attempt_number < remaining_attempts:
+            maybe_escalate(attempt_number, remaining_attempts)
             stage("refinement", attempt_number=attempt_number + 1, attempt_budget=attempt_budget)
             parsing_failure = _scala_parsing_diagnosis(
                 verification.failures, language, execution_mode, candidate.raw_code,
@@ -894,6 +920,7 @@ def run_candidate_refinement_loop(
             )
 
     result.test_model_calls = test_model_calls
+    result.model_route = router.summary() if router is not None else []
     result.model_calls = cached_analysis_calls + client.call_count + (
         judge_client.call_count if judge_client is not None else 0
     ) + (test_client.call_count if test_client is not None else 0)

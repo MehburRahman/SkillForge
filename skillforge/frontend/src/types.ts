@@ -25,7 +25,9 @@ export interface SolveResult {
   reasoning_mode?: ReasoningMode
   test_model?: string | null; test_model_calls?: number
   input_format?: string; output_format?: string
+  model_route?: ModelRouteStep[]
 }
+export interface ModelRouteStep { kind: 'selected' | 'escalated'; model: string; reason: string; attempt_number?: number | null; part?: number }
 export interface Job {
   job_id: string; kind: string; status: JobStatus; resource_id: string | null
   result: SolveResult | null; error: string | null
@@ -64,4 +66,24 @@ export interface SolveInput {
   differential_cases?: number
   reasoning_mode?: ReasoningMode
   config?: 'single_shot' | 'best_of_n' | 'scalar_repair' | 'full'
+}
+export type ConversionFormat = 'article' | 'ieee'
+export type ConversionMode = 'hybrid' | 'model'
+export interface ConversionIssue { category: string; message: string; part: number | null; blocking: boolean }
+export interface ConversionAttempt {
+  number: number; verdict: 'PASS' | 'FAIL' | 'REVIEW'; compiled: boolean; coverage: number; extra_ratio: number
+  categories: string[]; chunks_written: number[]; model_calls: number; compile_seconds: number; problems: string[]; fallback?: boolean; models?: Record<string, string>
+}
+export interface ConversionResult {
+  conversion_id: string; filename: string; format: ConversionFormat
+  verdict: 'PASS' | 'FAIL' | 'REVIEW'; stop_reason: string; best_attempt: number
+  compiled: boolean; content_coverage: number; extra_word_ratio: number; parts: number; fallback_parts?: number[]; rule_parts?: number[]; mode?: ConversionMode
+  model_route?: ModelRouteStep[]; budget_plan?: { part: number; attempts: number; reason: string }[]
+  model_calls: number; wall_clock_seconds: number
+  issues: ConversionIssue[]; attempts: ConversionAttempt[]
+  has_pdf: boolean; tex: string; reader_warnings: string[]
+}
+export interface ConvertInput {
+  filename: string; document_base64: string; format: ConversionFormat; mode?: ConversionMode; authors?: string[]
+  model: string; context_window?: number; max_attempts?: number; seed?: number
 }

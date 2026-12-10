@@ -9,12 +9,12 @@ from typing import Annotated, Literal
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from api.config import Settings
 from api.jobs import JobManager, JobStore, QueueFullError, TERMINAL, encode
-from api.models import EvolutionRequest, PromptID, SolveRequest
+from api.models import ConvertRequest, EvolutionRequest, PromptID, SolveRequest
 from api.queries import HistoryQueries, diff
 from api.service import Service
 from src.evolution.prompt_registry import PromptRegistry
@@ -103,6 +103,42 @@ def create_app(settings=None, *, client_factory=None, meta_factory=None, test_cl
     @app.post("/evolutions", status_code=202)
     def evolve(body: EvolutionRequest):
         return submit("evolution", body)
+
+    @app.post("/conversions", status_code=202)
+    def convert(body: ConvertRequest):
+        return submit("convert", body)
+
+    def conversion_output(conversion_id):
+        folder = service.conversion_folder(conversion_id) / "output"
+        if not folder.is_dir():
+            raise KeyError("conversion output is not available")
+        return folder
+
+    @app.get("/conversions/{conversion_id}/main.pdf")
+    def conversion_pdf(conversion_id: str):
+        path = conversion_output(conversion_id) / "main.pdf"
+        if not path.is_file():
+            raise KeyError("this conversion did not produce a PDF")
+        return FileResponse(path, media_type="application/pdf", content_disposition_type="inline",
+                            filename="main.pdf")
+
+    @app.get("/conversions/{conversion_id}/main.tex")
+    def conversion_tex(conversion_id: str):
+        return FileResponse(conversion_output(conversion_id) / "main.tex", media_type="text/x-tex",
+                            filename="main.tex")
+
+    @app.get("/conversions/{conversion_id}/download")
+    def conversion_zip(conversion_id: str):
+        import io
+        import zipfile
+        folder = conversion_output(conversion_id)
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted(folder.rglob("*")):
+                if path.is_file() and not path.is_symlink():
+                    archive.write(path, path.relative_to(folder).as_posix())
+        return Response(buffer.getvalue(), media_type="application/zip",
+                        headers={"Content-Disposition": 'attachment; filename="latex.zip"'})
 
     @app.get("/jobs/{job_id}")
     def job_status(job_id: str):

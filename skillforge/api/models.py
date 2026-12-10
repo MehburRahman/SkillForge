@@ -115,3 +115,25 @@ class EvolutionRequest(InputModel):
         if self.retry_proposal and not self.resume:
             raise ValueError("retry_proposal requires resume and the original run_id")
         return self
+
+
+MAX_DOCX_BYTES = 15 * 1024 * 1024
+DocxName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=6, max_length=200,
+                                            pattern=r"(?i)^[^/\\\x00]+\.docx$")]
+
+
+class ConvertOptions(InputModel):
+    """Settings for a document-to-LaTeX conversion; stored with the queued job."""
+    filename: DocxName
+    format: Literal["article", "ieee"] = "article"
+    mode: Literal["hybrid", "model"] = "hybrid"     # hybrid: rules for plain parts, model for the rest
+    authors: list[Text] = Field(default_factory=list, max_length=20)
+    model: Text = "auto"         # auto: 7B or 14B per part, escalating to 14B after a failure
+    context_window: ContextWindow = DEFAULT_CONTEXT_WINDOW
+    max_attempts: Annotated[int, Field(strict=True, ge=1, le=10)] | None = None   # None: chosen per part
+    seed: Seed | None = None
+
+
+class ConvertRequest(ConvertOptions):
+    # Base64 keeps uploads in the existing JSON API; 4/3 overhead plus padding.
+    document_base64: str = Field(min_length=4, max_length=(MAX_DOCX_BYTES * 4) // 3 + 4)
