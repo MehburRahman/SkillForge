@@ -1,7 +1,7 @@
 # SkillForge
 
-SkillForge generates Python, JavaScript, and Scala solutions, evaluates them, and
-uses feedback to repair them. Ordinary Python problems live in **`data/problems.json`**. Both the
+SkillForge generates Python, JavaScript, Scala, C++ and Java solutions, evaluates
+them, and uses feedback to repair them (see [Languages](#languages-and-benchmarks)). Ordinary Python problems live in **`data/problems.json`**. Both the
 single-task runner and benchmark runner use this catalog.
 
 For a detailed explanation of the code, read the
@@ -296,6 +296,22 @@ For an ad hoc problem, `--history-task-id cube_demo` supplies a history label an
 Catalog selection cannot be mixed with a custom statement, `--tests`, or metadata
 overrides, so the statement and tests cannot accidentally refer to different tasks.
 
+## Speak a problem instead of typing it
+
+On the Solve page, **Speak the problem** records from the microphone. The API
+transcribes the recording on this computer with an open Whisper model
+(faster-whisper, `small.en`) and adds the text to the problem statement, where
+you can correct it before solving. Audio is not stored and never leaves the
+machine. Install once with `python -m pip install faster-whisper` (ffmpeg, if
+installed, decodes the browser's audio); the model (~480 MB) downloads on the first
+recording. Set `SKILLFORGE_WHISPER_MODEL` to use another size, such as `base.en`
+for speed or `medium.en` for accuracy. The API endpoint is `POST /transcriptions`
+with the raw audio as the body.
+
+After a solve or a conversion finishes, **Solve another problem** /
+**Convert another document** (or **+ New solve** / **+ New conversion** at the
+top) opens an empty form; no page reload is needed.
+
 ## Judge diagnostic
 
 `examples/judge_sanity_cases.json` remains separate. It contains known correct and
@@ -320,9 +336,9 @@ Because the dataset contents changed, existing benchmark sweeps cannot be resume
 against the new catalog. Start a new run ID, or provide the exact original dataset
 to resume an old sweep. Existing history records are retained.
 
-## Convert a Word document to LaTeX
+## Convert a Word document or PDF to LaTeX
 
-`run_convert.py` turns a `.docx` file into LaTeX, as a standard article or an IEEE
+`run_convert.py` turns a `.docx` or born-digital `.pdf` file into LaTeX, as a standard article or an IEEE
 conference paper (`IEEEtran`). It uses the same bounded loop as code solving:
 LaTeX is written for each part of the document, the result is compiled, graded
 against the source document, and only the failing parts are repaired.
@@ -373,7 +389,49 @@ Grading uses no model:
   environments, and no preamble commands inside body parts.
 
 The title, authors, abstract, keywords and references are rendered by the template,
-not by the model. Word equations (fractions, roots, sums/integrals with limits, matrices, accents, limits and equation arrays) are translated to exact LaTeX; inline equations stay in their sentence. Every equation the model writes is compared term by term with that translation, and every table is read back and compared cell by cell, including merged cells (`\multicolumn`). PDF input and scanned documents are not supported yet (convert a PDF to .docx first).
+not by the model. Word equations (fractions, roots, sums/integrals with limits, matrices, accents, limits and equation arrays) are translated to exact LaTeX; inline equations stay in their sentence. Every equation the model writes is compared term by term with that translation, and every table is read back and compared cell by cell, including merged cells (`\multicolumn`).
+
+### PDF input
+
+A PDF has no paragraphs, tables or equations, only positioned glyphs and drawn
+lines, so `src/latex/pdf_reader.py` rebuilds the structure without a model and
+the rest of the pipeline is the same as for Word:
+
+- **Layout:** one or two columns, rows, paragraphs (across column and page breaks),
+  running headers/footers and page numbers removed; headings from numbering
+  (`2.1`, `II.`, `A.`), size, weight, small capitals and centring; title (also on
+  several lines), authors, affiliations, abstract, keywords and numbered references.
+- **Footnotes and page furniture:** page numbers and repeated headers/footers are
+  dropped; a footnote (small text with a raised marker at the foot of a column) is
+  kept as its own paragraph after the paragraph it interrupted, which is joined back
+  together (it is not turned into `\footnote{}`).
+- **Tables:** ruled regions (grid lines or booktabs rules). Columns come from the
+  white gaps shared by the fully filled rows and from vertical rules; a cell covering
+  several columns becomes `\multicolumn`.
+- **Figures:** embedded images, and clusters of vector drawings rendered to PNG.
+- **Equations:** displayed equations are the rows of a maths region (all rows of the
+  same formula: limits, fraction parts, matrix rows, a number centred on a system).
+  LaTeX is rebuilt from glyph *baselines* and drawn rules: fractions, roots (with
+  index), sub/superscripts, limits under `\sum`, `\prod`, `\int`, `\lim`, `\max`...,
+  accents, `pmatrix`/`bmatrix`/`vmatrix`, `cases`, `aligned` systems, `\left...\right`,
+  and words such as `\text{if}`. TeX's extension font (big `∑ ∫ √ {`) often has no
+  Unicode map; those glyphs are decoded from their font codes and placed by their ink.
+  Inline maths stays in its sentence.
+- **Verification:** every rebuilt equation is compiled (one page each) and read back;
+  the symbols it prints must be exactly the symbols the PDF printed (order and spacing
+  aside). A mismatch goes to the model with the missing and extra symbols, and is
+  accepted only if the recompiled repair matches better; otherwise it is listed as a
+  warning. The report (`equation_checks` in the API) gives verified/repaired counts.
+  The check compares symbols, not positions: `x^2` misread as `x_2` would pass it.
+
+```bash
+python run_convert.py examples/pdf_rich_test/main.pdf --format ieee --seed 42
+```
+
+Scanned PDFs (no text layer) are rejected with a clear message; OCR is not
+available. The test PDFs in `examples/` were compiled from the `main.tex` next to
+them, so the reader's output can be checked against the source
+(`tests/test_pdf_reader.py`).
 
 ## Repository tests
 
@@ -463,6 +521,63 @@ pass paired validation before promotion. Ordinary resume never regenerates a
 failed proposal. Historical failures without a recorded failure classification
 cannot use this recovery path. Existing history and prompt versions are preserved;
 changed prompt/evaluation policies require new experiment runs.
+
+## Languages and benchmarks
+
+Every language supports all three execution modes:
+
+| Language | Toolchain | `stdio` | `function` | `http` |
+|---|---|---|---|---|
+| Python | the running Python 3 | program | top-level function | `http.server` |
+| JavaScript | Node.js (CommonJS) | program | top-level function | `node:http` |
+| Scala | Scala CLI 1.18.0, Scala 3.3.8, JDK 21 | `object Main` | `object Solution` | JDK `HttpServer` (Docker by default) |
+| C++ | `clang++`/`g++`, `-std=c++17 -O2` | `int main()` | free function | POSIX sockets |
+| Java | JDK 21 (`javac`), `javatuples` 1.2 | `public class Main` | static method in `class Solution` | JDK `HttpServer` |
+
+C++ and Java compile once per batch; each test then runs in its own process.
+Function tests are native assertions (`assert(...)`); C++ and Java harnesses
+call the candidate directly, so a failed assertion is a `fail` verdict while a
+crash or uncaught exception is an `error`. HTTP services in every language use
+the same contract: bind to `127.0.0.1` (port 0 unless the task names one) and
+write the port to `SKILLFORGE_PORT_FILE` when it is set. Python, JavaScript,
+C++ and Java servers run as local processes, like the other execution modes;
+Scala HTTP keeps its Docker isolation. C++/Java toolchains are checked before
+any model call (Java looks for JDK 21 in `SKILLFORGE_JAVA_HOME`, Homebrew's
+`openjdk@21`, or `JAVA_HOME`; set `SKILLFORGE_CXX` to choose a C++ compiler).
+
+### MBPP+ in every language
+
+`benchmark/mbpp_plus_{cpp,java,javascript,scala}.json` are the Python MBPP+ 240
+benchmark rebuilt for each language by `tools/convert_multipl_e.py`:
+
+* **Same tasks and splits.** Task ids, categories and train/validation/hidden
+  assignments come from `benchmark/mbpp_plus_240_python.json`, so results pair
+  task-by-task across languages.
+* **Visible tests** are MultiPL-E's translations of the original MBPP asserts
+  (`nuprl/MultiPL-E`, MIT licence, revision pinned in `benchmark/sources/`).
+* **Hidden tests** are the MBPP+ inputs and expected outputs rendered as typed
+  literals for each language's signature, with the same comparison rules as
+  Python: exact, set equality, explicit alternatives and float tolerance.
+  MultiPL-E types Python floats as 32-bit `float` in C++/Java/Scala, so those
+  use rtol 1e-5 (Python/JavaScript keep rtol 1e-7, atol 1e-6).
+* A hidden test is skipped, never approximated, when its values cannot be
+  represented in the signature (a float passed to a `long`, `std::any`/`Object`,
+  integers beyond 64 bits). Tasks without hidden tests are dropped. MultiPL-E
+  spells every tuple `Pair`/`Tuple2`; the converter repairs those by arity.
+* Every published test compiles against the signature: the converter compiles
+  each harness with a stub candidate and removes any test that does not.
+  `*.conversion.json` records every skip, repair and dropped task.
+
+```bash
+python tools/convert_multipl_e.py                 # all languages (validates by compiling)
+python tools/convert_multipl_e.py --language cpp  # one language
+python run_benchmark.py benchmark/mbpp_plus_cpp.json --split hidden --config full --seed 42
+```
+
+The six language-neutral HTTP services from `data/scala_http.json` are also
+published for Python, JavaScript, Java and C++ (`data/<language>_http.json`,
+regenerated by `tools/make_http_catalogs.py`). Use a separate prompt registry and
+history database per language/mode workspace, as for Scala.
 
 ## Scala execution and experiments
 
@@ -563,7 +678,9 @@ process `kill -TERM PID`. Keep the database and lock file in place; stopping
 the owning process releases the lock. New servers record their PID in the
 lock file and include it in the startup error.
 
-The browser offers Scala and all three catalogs, displays compilation progress
+The browser offers Python, JavaScript, Scala, C++ and Java with stdio, function and HTTP
+modes for each, and every catalog (the Scala catalogs, the MBPP+ benchmark in each
+language and the per-language HTTP catalogs); it displays compilation progress
 and compiler evidence, and saves toolchain/timing information with each attempt.
 Select the matching workspace before collecting evolution evidence. Ad hoc
 function and HTTP problems require trusted assertions/request scenarios. Ad hoc

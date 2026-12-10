@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from src.agents.code_prompts import execution_contract, generation_system, task_context
 from src.evolution.prompt_registry import load_default_registry
 from src.utils.parsing import strip_markdown_fence
+from src.agents.http_skeletons import with_http_skeleton
 
 
 @dataclass
@@ -52,7 +53,7 @@ Return the complete source code for the execution contract above."""
         temperature=temperature,
         **({'max_output_tokens': 4096} if algorithm_plan is not None else {}),
     )
-    code = strip_markdown_fence(raw)
+    code = with_http_skeleton(strip_markdown_fence(raw), str(language), str(execution_mode))
 
     return CodeCandidate(
         raw_code=code,

@@ -47,6 +47,7 @@ class Run:
     mono: bool = False          # typewriter font (Courier, Consolas, ...)
     size: float | None = None   # font size in points, when the document states it
     latex: str | None = None    # an inline equation: its exact LaTeX (text holds the linear form)
+    note: list | None = None    # a footnote at this point: its runs (text holds the footnote's plain text)
 
     @property
     def math(self) -> bool:
@@ -68,6 +69,8 @@ class Block:
     math: str | None = None        # equations: linear text of the Word equation
     latex: str | None = None       # equations: exact LaTeX translation of the Word equation
     numbered: bool = False         # inferred headings: had a "2.1"-style number
+    width: float | None = None     # figures read from a PDF: share of the column/text width they used
+    details: list[str] = field(default_factory=list)  # author cards: affiliation/e-mail lines under the name
 
     @property
     def text(self) -> str:
@@ -93,6 +96,7 @@ class DocumentModel:
     affiliations: list[str] = field(default_factory=list)
     author_blocks: list[Block] = field(default_factory=list)       # formatted author lines
     affiliation_blocks: list[Block] = field(default_factory=list)  # formatted affiliation lines
+    author_details: list[list[str]] = field(default_factory=list)  # per author (grids of author cards)
     abstract: list[Block] = field(default_factory=list)
     keywords: str = ""
     body: list[Block] = field(default_factory=list)
@@ -344,6 +348,11 @@ def _assign_front_matter(raw, model, document):
         if "author" in lower and _AFFILIATION_HINT.search(text):
             model.affiliations.append(text)        # an author-styled affiliation line
             model.affiliation_blocks.append(block)
+            continue
+        if style == "AuthorCard":                  # name with its own affiliation lines (PDF grids)
+            model.authors.append(text)
+            model.author_blocks.append(block)
+            model.author_details.append(list(block.details))
             continue
         if "author" in lower:
             model.authors.append(text)

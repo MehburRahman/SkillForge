@@ -33,3 +33,14 @@ skillforge/data/workspaces/
 skillforge/data/reasoning-comparisons/
 skillforge/data/conversions/
 skillforge/examples/*_latex*/
+skillforge/data/*.log
+
+# local-only files
+skillforge/data/benchmark_backup/
+skillforge/data/**/*.log
+skillforge/data/*.out
+.deck_build.js
+
+# generated reports (keep local)
+SkillForge_Project_Report.*
+SkillForge_Work_Division.*

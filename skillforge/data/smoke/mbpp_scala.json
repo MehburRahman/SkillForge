@@ -1,0 +1,1354 @@
+{
+ "schema_version": 1,
+ "tasks": [
+  {
+   "task_id": "Mbpp/3",
+   "title": "is not prime",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "scala",
+   "execution_mode": "function",
+   "entry_point": "isNotPrime",
+   "problem_statement": "Write a Scala function to identify non-prime numbers.\nExample: assert(isNotPrime((2l)) == (false))\n\nImplement this Scala function, keeping the given signature, imports and includes. Keep the method inside object Solution.\nimport scala.math._\nimport scala.collection.mutable._\nobject Solution {\n    // Write a Scala function to identify non-prime numbers.\n    def isNotPrime(n : Long) : Boolean = {\n",
+   "visible_tests": [
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(isNotPrime((2l)) == (false))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(isNotPrime((10l)) == (true))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(isNotPrime((35l)) == (true))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(isNotPrime((37l)) == (false))",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(35L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(37L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7919L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10007L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524287L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7920L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10006L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524288L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7921L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10008L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10005L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7918L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524289L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10004L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524286L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524290L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7922L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7923L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10009L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7917L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524285L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7916L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10003L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524284L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7924L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10010L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7915L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524283L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7925L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10011L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10002L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7914L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7926L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524291L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10012L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10001L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524292L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10000L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7927L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7928L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(9999L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524293L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7913L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10013L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10014L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524282L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7912L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(63L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(9998L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(62L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524281L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(23L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(64L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(58L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(60L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(16L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(59L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(9997L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(57L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10015L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(61L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(20L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(56L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(21L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7930L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(55L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7911L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(54L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(19L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(53L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(9996L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524280L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(22L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(9995L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(96L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(9994L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(7931L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(10016L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524279L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(97L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(9993L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(15L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(94L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(65L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(93L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(29L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(66L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(30L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(92L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(41L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(95L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(91L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(14L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(6L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524294L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(4L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524278L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524277L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(90L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(524275L)\nval _sf_expected = true\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(5L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = isNotPrime(3L)\nval _sf_expected = false\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_3_is_not_prime",
+    "mbpp_plus_hidden_tests": 103
+   }
+  },
+  {
+   "task_id": "Mbpp/4",
+   "title": "heap queue largest",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "scala",
+   "execution_mode": "function",
+   "entry_point": "heapQueueLargest",
+   "problem_statement": "Write a function to find the n largest integers from a given list of numbers, returned in descending order.\nExample: assert(heapQueueLargest((List[Long](25l.toLong, 35l.toLong, 22l.toLong, 85l.toLong, 14l.toLong, 65l.toLong, 75l.toLong, 22l.toLong, 58l.toLong)), (3l)).equals((List[Long](85l.toLong, 75l.toLong, 65l.toLong))))\n\nImplement this Scala function, keeping the given signature, imports and includes. Keep the method inside object Solution.\nimport scala.math._\nimport scala.collection.mutable._\nobject Solution {\n    // Write a function to find the n largest integers from a given list of numbers, returned in descending order.\n    def heapQueueLargest(nums : List[Long], n : Long) : List[Long] = {\n",
+   "visible_tests": [
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(heapQueueLargest((List[Long](25l.toLong, 35l.toLong, 22l.toLong, 85l.toLong, 14l.toLong, 65l.toLong, 75l.toLong, 22l.toLong, 58l.toLong)), (3l)).equals((List[Long](85l.toLong, 75l.toLong, 65l.toLong))))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(heapQueueLargest((List[Long](25l.toLong, 35l.toLong, 22l.toLong, 85l.toLong, 14l.toLong, 65l.toLong, 75l.toLong, 22l.toLong, 58l.toLong)), (2l)).equals((List[Long](85l.toLong, 75l.toLong))))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(heapQueueLargest((List[Long](25l.toLong, 35l.toLong, 22l.toLong, 85l.toLong, 14l.toLong, 65l.toLong, 75l.toLong, 22l.toLong, 58l.toLong)), (5l)).equals((List[Long](85l.toLong, 75l.toLong, 65l.toLong, 58l.toLong, 35l.toLong))))",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](25L, 35L, 22L, 85L, 14L, 65L, 75L, 22L, 58L), 2L)\nval _sf_expected = List[Long](85L, 75L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](25L, 35L, 22L, 85L, 14L, 65L, 75L, 22L, 58L), 5L)\nval _sf_expected = List[Long](85L, 75L, 65L, 58L, 35L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L), 3L)\nval _sf_expected = List[Long](9L, 8L, 7L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](100L, 200L, 300L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L), 7L)\nval _sf_expected = List[Long](25L, 23L, 21L, 19L, 17L, 15L, 13L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](10L, 20L, 30L, 40L, 50L, 60L, 70L, 80L, 90L, 100L), 3L)\nval _sf_expected = List[Long](100L, 90L, 80L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L), 4L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](-10L, 50L, 0L, -20L, 30L, -40L, 60L, -70L, 80L, -90L, 100L), 6L)\nval _sf_expected = List[Long](100L, 80L, 60L, 50L, 30L, 0L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](-10L, 50L, 0L, -20L, 30L, -40L, 60L, -70L, 80L, -90L, 100L, -70L), 3L)\nval _sf_expected = List[Long](100L, 80L, 60L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L), 2L)\nval _sf_expected = List[Long](9L, 8L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L, 25L), 7L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 17L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 100L), 4L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L), 9L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 100L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L), 7L)\nval _sf_expected = List[Long](40L, 25L, 25L, 23L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L), 7L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 18L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](10L, 20L, 30L, 40L, 50L, 70L, 80L, 100L), 3L)\nval _sf_expected = List[Long](100L, 80L, 70L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 6L), 9L)\nval _sf_expected = List[Long](9L, 8L, 7L, 6L, 6L, 5L, 4L, 3L, 2L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](100L, 200L, 300L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L), 4L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L), 7L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 18L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 11L), 7L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 18L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 7L), 4L)\nval _sf_expected = List[Long](9L, 8L, 7L, 7L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L), 9L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 800L, 700L, 600L, 500L, 400L, 300L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L), 8L)\nval _sf_expected = List[Long](40L, 25L, 25L, 23L, 21L, 19L, 17L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L), 6L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 18L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 11L), 8L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 18L, 15L, 13L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L), 9L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L), 8L)\nval _sf_expected = List[Long](40L, 25L, 25L, 23L, 21L, 19L, 17L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L), 8L)\nval _sf_expected = List[Long](25L, 23L, 21L, 19L, 17L, 15L, 13L, 11L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 6L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L), 6L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 18L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 24L, 11L), 7L)\nval _sf_expected = List[Long](25L, 25L, 24L, 23L, 21L, 19L, 18L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 1L, 23L, 25L, 25L, 11L, 11L), 8L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 18L, 15L, 13L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 24L, 11L), 7L)\nval _sf_expected = List[Long](25L, 25L, 24L, 23L, 21L, 19L, 18L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 4L, 100L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](70L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L), 4L)\nval _sf_expected = List[Long](900L, 800L, 700L, 600L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 200L, 100L), 9L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L), 8L)\nval _sf_expected = List[Long](40L, 40L, 25L, 25L, 23L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](100L, 200L, 300L, 400L, 500L, 600L, 4L, 700L, 800L, 900L, 1000L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L), 8L)\nval _sf_expected = List[Long](40L, 40L, 25L, 25L, 23L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](100L, 200L, 300L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L), 1L)\nval _sf_expected = List[Long](1000L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L, 100L), 4L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 701L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L), 6L)\nval _sf_expected = List[Long](25L, 23L, 21L, 19L, 17L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](900L, 700L, 600L, 500L, 500L, 400L, 300L, 200L, 100L, 800L, 400L), 9L)\nval _sf_expected = List[Long](900L, 800L, 700L, 600L, 500L, 500L, 400L, 400L, 300L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L), 2L)\nval _sf_expected = List[Long](25L, 25L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L, 100L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 701L, 700L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](10L, 20L, 40L, 30L, 40L, 50L, 60L, 70L, 80L, 90L, 100L), 3L)\nval _sf_expected = List[Long](100L, 90L, 80L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 199L, 100L), 9L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](900L, 700L, 600L, 500L, 500L, 400L, 300L, 200L, 100L, 800L, 400L), 10L)\nval _sf_expected = List[Long](900L, 800L, 700L, 600L, 500L, 500L, 400L, 400L, 300L, 200L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](8L, 7L, 6L, 5L, 5L, 4L, 2L, 1L), 2L)\nval _sf_expected = List[Long](8L, 7L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 800L, 700L, 600L, 500L, 400L, 300L, 4L, 100L), 5L)\nval _sf_expected = List[Long](1000L, 800L, 700L, 600L, 500L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 24L), 6L)\nval _sf_expected = List[Long](25L, 24L, 23L, 21L, 19L, 18L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](-10L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L), 9L)\nval _sf_expected = List[Long](900L, 800L, 800L, 700L, 600L, 500L, 400L, 300L, 200L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](9L, 8L, 7L, 6L, 4L, 3L, 2L, 1L), 4L)\nval _sf_expected = List[Long](9L, 8L, 7L, 6L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 7L), 2L)\nval _sf_expected = List[Long](9L, 8L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 14L, 15L, 17L, 19L, 21L, 23L, 25L), 8L)\nval _sf_expected = List[Long](25L, 23L, 21L, 19L, 17L, 15L, 14L, 13L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L, 100L, 100L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 701L, 700L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 24L, 25L), 7L)\nval _sf_expected = List[Long](40L, 25L, 24L, 23L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 17L, 19L, 21L, 23L, 25L, 25L), 7L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 17L, 13L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 200L, 100L), 4L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L), 4L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 701L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](-10L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L), 10L)\nval _sf_expected = List[Long](900L, 800L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](10L, 21L, 30L, 40L, 50L, 70L, 80L, 100L), 3L)\nval _sf_expected = List[Long](100L, 80L, 70L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 14L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L), 8L)\nval _sf_expected = List[Long](40L, 40L, 25L, 25L, 23L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L, 701L), 4L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 701L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 25L, 7L, 9L, 11L, 13L, 15L, 16L, 19L, 21L, 23L, 25L), 7L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 16L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 14L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L), 2L)\nval _sf_expected = List[Long](40L, 40L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 6L), 8L)\nval _sf_expected = List[Long](9L, 8L, 7L, 6L, 6L, 5L, 4L, 3L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](101L, 100L, 200L, 300L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](100L, 200L, 400L, 500L, 600L, 800L, 900L, 1000L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 600L, 500L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 200L, 100L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 199L, 800L, 100L), 9L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 800L, 700L, 600L, 500L, 400L, 300L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](8L, 7L, 6L, 5L, 5L, 4L, 2L, 0L), 2L)\nval _sf_expected = List[Long](8L, 7L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](100L, 200L, 300L, 400L, 500L, 599L, 700L, 800L, 900L, 1000L), 1L)\nval _sf_expected = List[Long](1000L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 21L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L, 21L), 7L)\nval _sf_expected = List[Long](25L, 23L, 21L, 21L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 6L, 5L), 9L)\nval _sf_expected = List[Long](1000L, 8L, 7L, 6L, 6L, 5L, 5L, 4L, 3L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](101L, 100L, 200L, 300L, 3L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 15L, 17L, 19L, 21L, 23L, 40L, 24L, 25L), 7L)\nval _sf_expected = List[Long](40L, 25L, 24L, 23L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L, 25L, 7L), 7L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 17L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 900L, 600L, 500L, 400L, 300L, 199L, 100L), 4L)\nval _sf_expected = List[Long](1000L, 900L, 900L, 800L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 1L, 23L, 25L, 25L, 11L, 11L), 7L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 18L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 6L), 9L)\nval _sf_expected = List[Long](1000L, 8L, 7L, 6L, 6L, 5L, 4L, 3L, 2L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](101L, 100L, 200L, 300L, 3L, 400L, 500L, 600L, 700L, 800L, 40L, 1000L), 5L)\nval _sf_expected = List[Long](1000L, 800L, 700L, 600L, 500L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 23L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 1L, 23L, 25L, 25L, 11L, 11L), 8L)\nval _sf_expected = List[Long](25L, 25L, 23L, 23L, 21L, 19L, 18L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 15L, 500L, 400L, 300L, 4L, 100L, 400L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L, 600L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 15L, 17L, 19L, 21L, 23L, 40L, 24L, 25L), 8L)\nval _sf_expected = List[Long](40L, 25L, 24L, 23L, 21L, 19L, 17L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 17L, 19L, 21L, 23L, 25L, 25L), 8L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 19L, 17L, 13L, 11L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 24L, 11L, 21L), 7L)\nval _sf_expected = List[Long](25L, 25L, 24L, 23L, 21L, 21L, 19L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](8L, 7L, 6L, 5L, 4L, 2L, 1L, 8L), 2L)\nval _sf_expected = List[Long](8L, 8L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 900L, 800L, 700L, 600L, 500L, 400L, 1001L, 300L, 200L, 100L), 9L)\nval _sf_expected = List[Long](1001L, 1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1000L, 8L, 7L, 6L, 5L, 4L, 3L, 99L, 2L, 1L, 6L), 9L)\nval _sf_expected = List[Long](1000L, 99L, 8L, 7L, 6L, 6L, 5L, 4L, 3L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L), 9L)\nval _sf_expected = List[Long](40L, 25L, 25L, 23L, 21L, 19L, 17L, 15L, 13L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](-10L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L), 3L)\nval _sf_expected = List[Long](900L, 800L, 800L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L), 5L)\nval _sf_expected = List[Long](25L, 23L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 9L, 11L, 13L, 15L, 17L, 21L, 23L, 40L, 25L, 25L), 8L)\nval _sf_expected = List[Long](40L, 25L, 25L, 23L, 21L, 17L, 15L, 13L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 9L, 900L, 13L, 15L, 17L, 19L, 21L, 19L, 25L, 25L, 7L), 7L)\nval _sf_expected = List[Long](900L, 25L, 25L, 21L, 19L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 6L, 14L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L), 2L)\nval _sf_expected = List[Long](40L, 40L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 4L, 7L), 4L)\nval _sf_expected = List[Long](9L, 8L, 7L, 7L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](3L, 5L, 7L, 9L, 11L, 15L, 17L, 19L, 21L, 23L, 40L, 24L, 25L), 8L)\nval _sf_expected = List[Long](40L, 25L, 24L, 23L, 21L, 19L, 17L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 13L, 21L, 1L, 23L, 25L, 25L, 11L, 11L), 8L)\nval _sf_expected = List[Long](25L, 25L, 23L, 21L, 15L, 13L, 13L, 11L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](100L, 200L, 400L, 500L, 800L, 900L, 1000L), 5L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 500L, 400L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](1L, 3L, 5L, 7L, 9L, 11L, 22L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L), 8L)\nval _sf_expected = List[Long](40L, 25L, 25L, 23L, 22L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L), 8L)\nval _sf_expected = List[Long](40L, 25L, 25L, 23L, 21L, 19L, 17L, 15L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](3L, 5L, 8L, 9L, 11L, 17L, 19L, 21L, 23L, 40L, 24L, 25L), 7L)\nval _sf_expected = List[Long](40L, 25L, 24L, 23L, 21L, 19L, 17L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](100L, 200L, 300L, 400L, 30L, 600L, 700L, 800L, 900L, 1000L), 4L)\nval _sf_expected = List[Long](1000L, 900L, 800L, 700L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = heapQueueLargest(List[Long](900L, 700L, 600L, 500L, 500L, 400L, 300L, 200L, 100L, 800L, 400L, 900L), 10L)\nval _sf_expected = List[Long](900L, 900L, 800L, 700L, 600L, 500L, 500L, 400L, 400L, 300L)\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_4_heap_queue_largest",
+    "mbpp_plus_hidden_tests": 105
+   }
+  },
+  {
+   "task_id": "Mbpp/12",
+   "title": "sort matrix",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "scala",
+   "execution_mode": "function",
+   "entry_point": "sortMatrix",
+   "problem_statement": "Write a function to sort a given matrix in ascending order according to the sum of its rows.\nExample: assert(sortMatrix((List[List[Long]](List[Long](1l.toLong, 2l.toLong, 3l.toLong), List[Long](2l.toLong, 4l.toLong, 5l.toLong), List[Long](1l.toLong, 1l.toLong, 1l.toLong)))).equals((List[List[Long]](List[Long](1l.toLong, 1l.toLong, 1l.toLong), List[Long](1l.toLong, 2l.toLong, 3l.toLong), List[Long](2l.toLong, 4l.toLong, 5l.toLong)))))\n\nImplement this Scala function, keeping the given signature, imports and includes. Keep the method inside object Solution.\nimport scala.math._\nimport scala.collection.mutable._\nobject Solution {\n    // Write a function to sort a given matrix in ascending order according to the sum of its rows.\n    def sortMatrix(M : List[List[Long]]) : List[List[Long]] = {\n",
+   "visible_tests": [
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(sortMatrix((List[List[Long]](List[Long](1l.toLong, 2l.toLong, 3l.toLong), List[Long](2l.toLong, 4l.toLong, 5l.toLong), List[Long](1l.toLong, 1l.toLong, 1l.toLong)))).equals((List[List[Long]](List[Long](1l.toLong, 1l.toLong, 1l.toLong), List[Long](1l.toLong, 2l.toLong, 3l.toLong), List[Long](2l.toLong, 4l.toLong, 5l.toLong)))))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(sortMatrix((List[List[Long]](List[Long](1l.toLong, 2l.toLong, 3l.toLong), List[Long](-2l.toLong, 4l.toLong, -5l.toLong), List[Long](1l.toLong, -1l.toLong, 1l.toLong)))).equals((List[List[Long]](List[Long](-2l.toLong, 4l.toLong, -5l.toLong), List[Long](1l.toLong, -1l.toLong, 1l.toLong), List[Long](1l.toLong, 2l.toLong, 3l.toLong)))))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nassert(sortMatrix((List[List[Long]](List[Long](5l.toLong, 8l.toLong, 9l.toLong), List[Long](6l.toLong, 4l.toLong, 3l.toLong), List[Long](2l.toLong, 1l.toLong, 4l.toLong)))).equals((List[List[Long]](List[Long](2l.toLong, 1l.toLong, 4l.toLong), List[Long](6l.toLong, 4l.toLong, 3l.toLong), List[Long](5l.toLong, 8l.toLong, 9l.toLong)))))",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1L, 2L, 3L), List[Long](-2L, 4L, -5L), List[Long](1L, -1L, 1L)))\nval _sf_expected = List[List[Long]](List[Long](-2L, 4L, -5L), List[Long](1L, -1L, 1L), List[Long](1L, 2L, 3L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](5L, 8L, 9L), List[Long](6L, 4L, 3L), List[Long](2L, 1L, 4L)))\nval _sf_expected = List[List[Long]](List[Long](2L, 1L, 4L), List[Long](6L, 4L, 3L), List[Long](5L, 8L, 9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1000000L, 999999L, 999998L), List[Long](999997L, 999996L, 999995L), List[Long](999994L, 999993L, 999992L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 999993L, 999992L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999999999L, 999999998L, 999999997L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999993L, 999999992L, 999999991L)))\nval _sf_expected = List[List[Long]](List[Long](999999993L, 999999992L, 999999991L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999999L, 999999998L, 999999997L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](9L, 8L, 7L), List[Long](6L, 5L, 4L), List[Long](3L, 2L, 1L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L), List[Long](9L, 8L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](5L, -2L, 4L), List[Long](1L, -3L, 7L), List[Long](-6L, 8L, -1L), List[Long](0L, 9L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-6L, 8L, -1L), List[Long](0L, 9L, -5L), List[Long](1L, -3L, 7L), List[Long](5L, -2L, 4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](11L, -5L, 23L, 0L), List[Long](6L, 9L, -8L, 15L), List[Long](-2L, 10L, 7L, -4L), List[Long](20L, -3L, 1L, 18L)))\nval _sf_expected = List[List[Long]](List[Long](-2L, 10L, 7L, -4L), List[Long](6L, 9L, -8L, 15L), List[Long](11L, -5L, 23L, 0L), List[Long](20L, -3L, 1L, 18L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999999999L, 999999998L, 999999997L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999993L, 999999992L, 999999991L), List[Long](999999999L, 999999998L, 999999997L)))\nval _sf_expected = List[List[Long]](List[Long](999999993L, 999999992L, 999999991L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999999L, 999999998L, 999999997L), List[Long](999999999L, 999999998L, 999999997L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1000000L, 999999L, 999998L), List[Long](999997L, 999996L, 999995L), List[Long](999994L, 999993L, 999992L), List[Long](999997L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 999993L, 999992L), List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-2L, 10L, 7L, -4L), List[Long](20L, -3L, 1L, 18L)))\nval _sf_expected = List[List[Long]](List[Long](-2L, 10L, 7L, -4L), List[Long](20L, -3L, 1L, 18L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1L, -3L, 7L), List[Long](-6L, 8L, -1L)))\nval _sf_expected = List[List[Long]](List[Long](-6L, 8L, -1L), List[Long](1L, -3L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](6L, 5L, 4L), List[Long](3L, 2L, 1L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L), List[Long](-5L, -8L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1000000L, 999999L, 999998L), List[Long](999994L, 999993L, 999999998L), List[Long](999997L, 999996L, 999995L), List[Long](999994L, 999993L, 999999998L), List[Long](999997L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L), List[Long](999994L, 999993L, 999999998L), List[Long](999994L, 999993L, 999999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999999999L, 999999998L, 999999997L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999993L, 999999992L, 999999991L), List[Long](999999999L, 999999998L, 999999997L), List[Long](999999999L, 999999998L, 999999997L)))\nval _sf_expected = List[List[Long]](List[Long](999999993L, 999999992L, 999999991L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999999L, 999999998L, 999999997L), List[Long](999999999L, 999999998L, 999999997L), List[Long](999999999L, 999999998L, 999999997L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L)))\nval _sf_expected = List[List[Long]](List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L, -9L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L, -9L, -5L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L, -9L), List[Long](-5L, -8L, -9L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L, -9L), List[Long](-5L, -8L, -9L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](20L, -3L, 1L, 18L)))\nval _sf_expected = List[List[Long]](List[Long](20L, -3L, 1L, 18L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](6L, 5L, 4L), List[Long](3L, 2L, 1L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1000000L, 999999L, 999998L), List[Long](999997L, 999996L, 999995L), List[Long](999994L, 999993L, 999992L), List[Long](1000000L, 999999L, 999998L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 999993L, 999992L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](3L, 2L, 1L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L), List[Long](-2L, -1L, -4L)))\nval _sf_expected = List[List[Long]](List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L), List[Long](-2L, -1L, -4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-2L, -1L, -4L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-2L, -1L, -4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999995L, -1L, -2L), List[Long](6L, 5L, 4L), List[Long](3L, 2L, 1L), List[Long](999995L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](999995L, -1L, -2L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L), List[Long](999995L, -1L, -2L), List[Long](999995L, -1L, -2L), List[Long](999995L, -1L, -2L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](999999999L, -1L, -4L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](999999999L, -1L, -4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1000000L, 999999L, 999998L), List[Long](999997L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L, -9L, -5L), List[Long](-5L, -8L, -9L, -9L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L, -9L, -5L), List[Long](-5L, -8L, -9L, -9L, -5L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L), List[Long](-5L, -8L, -9L), List[Long](-5L, -8L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-5L, -8L, -9L), List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](1000000L, 999999L, 999998L), List[Long](999994L, 999993L, 1L), List[Long](999997L, 999996L, 999995L), List[Long](999994L, 999993L, 1L), List[Long](999997L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](999994L, 999993L, 1L), List[Long](999994L, 999993L, 1L), List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](5L, -2L, 4L), List[Long](-6L, 8L, -1L), List[Long](0L, 9L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-6L, 8L, -1L), List[Long](0L, 9L, -5L), List[Long](5L, -2L, 4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1000000L, 999999L, 999998L), List[Long](999997L, 999996L, 999995L), List[Long](999994L, 999993L, 999992L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 999993L, 999992L), List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, 999999991L), List[Long](-6L, -4L, -3L), List[Long](-5L, -8L, 999999991L), List[Long](-5L, -8L, 999999991L)))\nval _sf_expected = List[List[Long]](List[Long](-6L, -4L, -3L), List[Long](-5L, -8L, 999999991L), List[Long](-5L, -8L, 999999991L), List[Long](-5L, -8L, 999999991L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](1000000L, 999999L, 999998L), List[Long](999994L, 999993L, 1L), List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](999994L, 999993L, 1L), List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-9L, 20L, -3L, 1L, 18L)))\nval _sf_expected = List[List[Long]](List[Long](-9L, 20L, -3L, 1L, 18L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](5L, -2L, 4L), List[Long](-6L, 8L, -1L)))\nval _sf_expected = List[List[Long]](List[Long](-6L, 8L, -1L), List[Long](5L, -2L, 4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](1000000L, 999999L, 999998L), List[Long](999994L, 999993L, 1L), List[Long](999995L, 999996L, 999995L), List[Long](999995L, 999996L, 999995L), List[Long](999995L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](999994L, 999993L, 1L), List[Long](999995L, 999996L, 999995L), List[Long](999995L, 999996L, 999995L), List[Long](999995L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999999996L, 999999995L, 999999994L), List[Long](999999993L, 999999992L, 999999991L), List[Long](999999999L, 999999998L, 999999997L)))\nval _sf_expected = List[List[Long]](List[Long](999999993L, 999999992L, 999999991L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999999L, 999999998L, 999999997L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](9L, 8L, 7L), List[Long](6L, 5L, 4L), List[Long](3L, 2L, 1L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](3L, 2L, 1L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L), List[Long](9L, 8L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](0L, 0L, -6L, 8L, -1L), List[Long](0L, 0L, -6L, 8L, -1L), List[Long](0L, 0L, -6L, 8L, -1L)))\nval _sf_expected = List[List[Long]](List[Long](0L, 0L, -6L, 8L, -1L), List[Long](0L, 0L, -6L, 8L, -1L), List[Long](0L, 0L, -6L, 8L, -1L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-1L, 999999999L, -1L, -4L), List[Long](-1L, 999999999L, -1L, -4L)))\nval _sf_expected = List[List[Long]](List[Long](-1L, 999999999L, -1L, -4L), List[Long](-1L, 999999999L, -1L, -4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](6L, 5L, 4L), List[Long](3L, 2L, 1L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](3L, 2L, 1L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, 2L, -9L), List[Long](-5L, -8L, 2L, -9L), List[Long](-5L, -8L, 2L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, 2L, -9L), List[Long](-5L, -8L, 2L, -9L), List[Long](-5L, -8L, 2L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](9L, 8L, 7L), List[Long](6L, 5L, 4L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](3L, 2L, 1L), List[Long](3L, 2L, 1L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L), List[Long](9L, 8L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L, -9L), List[Long](-5L, -8L, -9L, -9L), List[Long](-5L, -8L, -9L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L, -9L), List[Long](-5L, -8L, -9L, -9L), List[Long](-5L, -8L, -9L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](9L, 8L, 7L), List[Long](6L, 5L, 4L), List[Long](3L, 2L, 1L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L), List[Long](9L, 8L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-7L, -4L, -3L), List[Long](-7L, -4L, -3L)))\nval _sf_expected = List[List[Long]](List[Long](-7L, -4L, -3L), List[Long](-7L, -4L, -3L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999999996L, 999999994L, 999999994L), List[Long](999999993L, 999999992L, 999999991L)))\nval _sf_expected = List[List[Long]](List[Long](999999993L, 999999992L, 999999991L), List[Long](999999996L, 999999994L, 999999994L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, 999999995L, 10L, 999999991L), List[Long](-5L, 999999995L, 10L, 999999991L), List[Long](-5L, 999999995L, 10L, 999999991L), List[Long](-5L, 999999995L, 10L, 999999991L), List[Long](-5L, 999999995L, 10L, 999999991L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, 999999995L, 10L, 999999991L), List[Long](-5L, 999999995L, 10L, 999999991L), List[Long](-5L, 999999995L, 10L, 999999991L), List[Long](-5L, 999999995L, 10L, 999999991L), List[Long](-5L, 999999995L, 10L, 999999991L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](0L, 6L, 0L, -6L, 8L, -1L), List[Long](0L, 6L, 0L, -6L, 8L, -1L), List[Long](0L, 6L, 0L, -6L, 8L, -1L)))\nval _sf_expected = List[List[Long]](List[Long](0L, 6L, 0L, -6L, 8L, -1L), List[Long](0L, 6L, 0L, -6L, 8L, -1L), List[Long](0L, 6L, 0L, -6L, 8L, -1L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](9L, 8L, 7L), List[Long](6L, 5L, 4L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](5L, 2L, 1L), List[Long](5L, 2L, 1L), List[Long](0L, -1L, -2L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](0L, -1L, -2L), List[Long](5L, 2L, 1L), List[Long](5L, 2L, 1L), List[Long](6L, 5L, 4L), List[Long](9L, 8L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L), List[Long](-5L, 999999995L, 10L, 999999991L, -5L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L)))\nval _sf_expected = List[List[Long]](List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L, -5L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)))\nval _sf_expected = List[List[Long]](List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](6L, 5L, 4L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](0L, -1L, -2L), List[Long](6L, 5L, 4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](10L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](10L, -1L, -2L), List[Long](10L, -1L, -2L), List[Long](-3L, -4L, -5L), List[Long](10L, -1L, -2L), List[Long](10L, -1L, -2L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](3L, 2L, 1L), List[Long](10L, -1L, -2L), List[Long](10L, -1L, -2L), List[Long](10L, -1L, -2L), List[Long](10L, -1L, -2L), List[Long](10L, -1L, -2L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1000000L, 999999L, 999998L), List[Long](999994L, 999993L, 999999998L), List[Long](999997L, 999996L, 999995L), List[Long](999994L, 999993L, 999999998L), List[Long](999997L, 999996L, 999995L), List[Long](999994L, 999993L, 999999998L)))\nval _sf_expected = List[List[Long]](List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L), List[Long](999994L, 999993L, 999999998L), List[Long](999994L, 999993L, 999999998L), List[Long](999994L, 999993L, 999999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](9L, 8L, 7L), List[Long](6L, 5L, 4L), List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](3L, 2L, 1L)))\nval _sf_expected = List[List[Long]](List[Long](0L, -1L, -2L), List[Long](3L, 2L, 1L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L), List[Long](9L, 8L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999997L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999997L, 999996L, 999995L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](20L, -3L, 18L)))\nval _sf_expected = List[List[Long]](List[Long](20L, -3L, 18L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999999996L, 999999995L, 999999994L), List[Long](-1L, 999999992L, 999999991L), List[Long](-1L, 999999992L, 999999991L), List[Long](999999999L, 999999998L, 999999997L)))\nval _sf_expected = List[List[Long]](List[Long](-1L, 999999992L, 999999991L), List[Long](-1L, 999999992L, 999999991L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999999L, 999999998L, 999999997L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -9L, -8L, -9L, -9L, -5L), List[Long](-5L, -9L, -8L, -9L, -9L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -9L, -8L, -9L, -9L, -5L), List[Long](-5L, -9L, -8L, -9L, -9L, -5L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](5L, -2L, 4L), List[Long](-6L, 8L, -1L), List[Long](5L, -2L, 4L)))\nval _sf_expected = List[List[Long]](List[Long](-6L, 8L, -1L), List[Long](5L, -2L, 4L), List[Long](5L, -2L, 4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](999994L, 999993L, 1L), List[Long](999995L, 999996L, 999995L), List[Long](999995L, 999996L, 999995L), List[Long](999995L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](999994L, 999993L, 1L), List[Long](999995L, 999996L, 999995L), List[Long](999995L, 999996L, 999995L), List[Long](999995L, 999996L, 999995L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -9L, 2L, -9L), List[Long](-5L, -9L, 2L, -9L), List[Long](-5L, -9L, 2L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -9L, 2L, -9L), List[Long](-5L, -9L, 2L, -9L), List[Long](-5L, -9L, 2L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](20L, -3L, 1L, 18L), List[Long](20L, -3L, 1L, 18L)))\nval _sf_expected = List[List[Long]](List[Long](20L, -3L, 1L, 18L), List[Long](20L, -3L, 1L, 18L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-3L, 1L, 18L), List[Long](-3L, 1L, 18L), List[Long](-3L, 1L, 18L), List[Long](-3L, 1L, 18L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, 1L, 18L), List[Long](-3L, 1L, 18L), List[Long](-3L, 1L, 18L), List[Long](-3L, 1L, 18L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999997L, 999996L, 999995L), List[Long](999994L, 10L, 999992L), List[Long](999997L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 10L, 999992L), List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](9L, 8L, 7L), List[Long](6L, 5L, 4L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](6L, 5L, 4L), List[Long](9L, 8L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L)))\nval _sf_expected = List[List[Long]](List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, 3L, -6L, 8L, -1L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-5L, -8L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-5L, -8L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L), List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L), List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L)))\nval _sf_expected = List[List[Long]](List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L), List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L), List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L), List[Long](-2L, -1L, -4L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L), List[Long](-2L, -1L, -4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](1000000L, 999999L, 999998L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L)))\nval _sf_expected = List[List[Long]](List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](9L, 8L, 7L), List[Long](0L, -1L, -2L), List[Long](-3L, -4L, -5L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, -1L, -2L), List[Long](9L, 8L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L), List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L), List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L), List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L), List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L)))\nval _sf_expected = List[List[Long]](List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L), List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L), List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L), List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L), List[Long](0L, 999999992L, 0L, -6L, 8L, -1L, 8L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999999999L, 999999998L, 999999997L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999993L, 999999992L, 999999991L), List[Long](999999999L, 999999998L, 999999997L), List[Long](999999996L, 999999995L, 999999994L)))\nval _sf_expected = List[List[Long]](List[Long](999999993L, 999999992L, 999999991L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999996L, 999999995L, 999999994L), List[Long](999999999L, 999999998L, 999999997L), List[Long](999999999L, 999999998L, 999999997L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L)))\nval _sf_expected = List[List[Long]](List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L), List[Long](-8L, -8L, -9L, 18L, -8L, -6L, -8L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](6L, 5L, 4L), List[Long](0L, 0L, -2L), List[Long](3L, 2L, 1L), List[Long](0L, 0L, -2L), List[Long](-3L, -4L, -5L), List[Long](0L, 0L, -2L)))\nval _sf_expected = List[List[Long]](List[Long](-3L, -4L, -5L), List[Long](0L, 0L, -2L), List[Long](0L, 0L, -2L), List[Long](0L, 0L, -2L), List[Long](3L, 2L, 1L), List[Long](6L, 5L, 4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](11L, -5L, 23L, 0L), List[Long](-2L, 10L, 7L, -4L)))\nval _sf_expected = List[List[Long]](List[Long](-2L, 10L, 7L, -4L), List[Long](11L, -5L, 23L, 0L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L), List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L), List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L), List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L), List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L), List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L), List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L), List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L), List[Long](-5L, 999999995L, 10L, 999999991L, 999999995L, 10L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](8L, 1L, 7L), List[Long](8L, 1L, 7L), List[Long](8L, 1L, 7L), List[Long](-6L, 8L, -1L)))\nval _sf_expected = List[List[Long]](List[Long](-6L, 8L, -1L), List[Long](8L, 1L, 7L), List[Long](8L, 1L, 7L), List[Long](8L, 1L, 7L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-1L, 999999999L, -1L, -4L), List[Long](-1L, 999999999L, -1L, -4L), List[Long](-1L, 999999999L, -1L, -4L)))\nval _sf_expected = List[List[Long]](List[Long](-1L, 999999999L, -1L, -4L), List[Long](-1L, 999999999L, -1L, -4L), List[Long](-1L, 999999999L, -1L, -4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L), List[Long](-5L, -8L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -9L), List[Long](-5L, -8L, -9L), List[Long](-6L, -4L, -3L), List[Long](-2L, -1L, -4L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-4L, -3L), List[Long](-4L, -3L), List[Long](-4L, -3L)))\nval _sf_expected = List[List[Long]](List[Long](-4L, -3L), List[Long](-4L, -3L), List[Long](-4L, -3L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L)))\nval _sf_expected = List[List[Long]](List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L), List[Long](0L, 3L, -6L, 8L, -1L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](1000000L, 999999L, 999998L), List[Long](999997L, 999996L, 999995L), List[Long](999994L, 999993L, 1L), List[Long](999997L, 999996L, 999995L)))\nval _sf_expected = List[List[Long]](List[Long](999994L, 999993L, 1L), List[Long](999994L, 999993L, 1L), List[Long](999997L, 999996L, 999995L), List[Long](999997L, 999996L, 999995L), List[Long](1000000L, 999999L, 999998L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L), List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L)))\nval _sf_expected = List[List[Long]](List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L), List[Long](-1L, 999999999L, -1L, 2L, -4L, 2L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](999999998L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](999999998L, -8L, -8L, -9L, 18L, -8L, -6L)))\nval _sf_expected = List[List[Long]](List[Long](999999998L, -8L, -8L, -9L, 18L, -8L, -6L), List[Long](999999998L, -8L, -8L, -9L, 18L, -8L, -6L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-9L, 20L, -3L, 1L, 1000000L, 18L)))\nval _sf_expected = List[List[Long]](List[Long](-9L, 20L, -3L, 1L, 1000000L, 18L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, 2L), List[Long](-5L, -8L, 2L), List[Long](-5L, -8L, 2L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, 2L), List[Long](-5L, -8L, 2L), List[Long](-5L, -8L, 2L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    },
+    {
+     "assertion": "import scala.math._\nimport scala.collection.mutable._\nval _sf_actual = sortMatrix(List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)))\nval _sf_expected = List[List[Long]](List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L), List[Long](-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L))\nassert((_sf_actual == _sf_expected))",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_12_sort_matrix",
+    "mbpp_plus_hidden_tests": 105
+   }
+  }
+ ]
+}

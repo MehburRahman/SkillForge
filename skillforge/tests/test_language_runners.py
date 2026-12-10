@@ -197,7 +197,7 @@ def test_verifier_rejects_mismatched_suite_contract():
 
 
 @pytest.mark.parametrize("options", [
-    {"execution_mode": "unknown"}, {"language": "rust"}, {"language": "cpp"},
+    {"execution_mode": "unknown"}, {"language": "rust"}, {"language": "cpp", "execution_mode": "unknown"},
     {"execution_mode": "function"},
     {"execution_mode": "function", "entry_point": "solve(); injected()"},
     {"entry_point": "solve"},

@@ -134,7 +134,7 @@ class Service:
 
     def prepare_conversion(self, request):
         """Validate and store the uploaded document before queueing; no model calls."""
-        from src.latex import read_docx
+        from src.latex import read_document
         from src.latex.compiler import find_engine
 
         try:
@@ -143,15 +143,18 @@ class Service:
             raise ValueError("document_base64 is not valid base64") from None
         if len(data) > MAX_DOCX_BYTES:
             raise ValueError(f"the document is larger than {MAX_DOCX_BYTES // (1024 * 1024)} MB")
-        if not data.startswith(b"PK"):
+        is_pdf = request.filename.lower().endswith(".pdf")
+        if is_pdf and not data.startswith(b"%PDF"):
+            raise ValueError("the file is not a PDF document")
+        if not is_pdf and not data.startswith(b"PK"):
             raise ValueError("the file is not a Word .docx document")
         conversion_id = str(uuid4())
         folder = self.conversion_folder(conversion_id)
         folder.mkdir(parents=True)
-        source = folder / "source.docx"
+        source = folder / ("source.pdf" if is_pdf else "source.docx")
         source.write_bytes(data)
         try:
-            read_docx(source)
+            read_document(source)
             if find_engine()[1] is None:
                 raise ValueError("No LaTeX engine found on the server. Install Tectonic: brew install tectonic")
         except ValueError:
@@ -159,23 +162,31 @@ class Service:
             raise
         except Exception as exc:
             shutil.rmtree(folder, ignore_errors=True)
-            raise ValueError(f"could not read this Word document ({type(exc).__name__})") from exc
+            kind = "PDF" if is_pdf else "Word document"
+            raise ValueError(f"could not read this {kind} ({type(exc).__name__})") from exc
         options = ConvertOptions.model_validate(request.model_dump(exclude={"document_base64"}))
         return {"request": options.model_dump(), "context": self.context, "catalog_hash": None,
                 "conversion_id": conversion_id}
 
     def run_conversion(self, payload, emit):
-        from src.latex import convert_document, read_docx, write_outputs
+        from src.latex import convert_document, read_document, write_outputs
 
         request = ConvertOptions.model_validate(payload["request"])
         folder = self.conversion_folder(payload["conversion_id"])
-        source = folder / "source.docx"
+        is_pdf = request.filename.lower().endswith(".pdf")
+        source = folder / ("source.pdf" if is_pdf else "source.docx")
         if not source.exists():
             raise ValueError("the uploaded document is no longer available; submit it again")
         emit("stage", {"stage": "reading", "conversion_id": payload["conversion_id"]})
-        document = read_docx(source, authors=request.authors or None)
+        document = read_document(source, authors=request.authors or None)
         client, _ = self.client_factory(model=request.model, judge_model=None, llm_judge=False)
         client.generation_options = {**getattr(client, "generation_options", {}), "num_ctx": request.context_window}
+        equation_checks = None
+        if is_pdf:
+            from src.latex.pdf_verify import summary, verify_equations
+            emit("stage", {"stage": "verifying equations"})
+            equation_checks = summary(verify_equations(
+                document, client, seed=request.seed, progress=lambda message: emit("progress", {"message": message})))
         emit("stage", {"stage": "converting"})
         result = convert_document(
             document, client, request.format, max_attempts=request.max_attempts, seed=request.seed, mode=request.mode,
@@ -196,6 +207,7 @@ class Service:
                         "part": None if i.chunk is None else i.chunk + 1, "blocking": i.hard} for i in grade.issues],
             "attempts": [asdict(a) for a in result.attempts],
             "has_pdf": result.pdf is not None, "tex": result.tex, "reader_warnings": document.warnings,
+            "source_type": "pdf" if is_pdf else "docx", "equation_checks": equation_checks,
         })
 
     def prepare(self, kind, request):
@@ -280,6 +292,7 @@ class Service:
                 test_client=test_client,
                 test_generation_method=request.test_generation_method,
                 differential_cases=request.differential_cases,
+                check_depth=request.check_depth,
                 on_stage=lambda stage, data: emit("stage", {"stage": stage, **data}),
             )
             return jsonable_encoder({

@@ -6,6 +6,7 @@ from src.agents.code_generator import CodeCandidate
 from src.agents.code_prompts import execution_contract, generation_system, task_context
 from src.feedback.evidence import bounded_failures, bounded_text, bounded_diagnostic
 from src.utils.parsing import strip_markdown_fence
+from src.agents.http_skeletons import handler_part, with_http_skeleton
 from src.utils.parsing import parse_json_response
 from src.agents.source_edits import (
     SOURCE_EDIT_RESPONSE_SCHEMA, apply_source_edits, line_edit_schema, apply_line_edits,
@@ -200,7 +201,21 @@ def _http_protocol_diagnosis(failures, language, execution_mode, previous_code='
             'throughout the server rather than changing routes, expected answers, or client timeouts.')
 
 
-def refine_code(
+def refine_code(client, task_spec, previous_candidate: CodeCandidate, *args, language="python",
+                execution_mode="stdio", **kwargs) -> CodeCandidate:
+    """Repair a candidate. For an HTTP handler in a tested server skeleton the model sees
+    and edits only its own handler code; the server is placed back around the result."""
+    language, execution_mode = str(language), str(execution_mode)
+    task_code = handler_part(previous_candidate.raw_code, language) if execution_mode == "http" else None
+    if task_code is None or task_code == previous_candidate.raw_code:
+        return _refine_code(client, task_spec, previous_candidate, *args, language=language,
+                            execution_mode=execution_mode, **kwargs)
+    repaired = _refine_code(client, task_spec, replace(previous_candidate, raw_code=task_code), *args,
+                            language=language, execution_mode=execution_mode, **kwargs)
+    return replace(repaired, raw_code=with_http_skeleton(repaired.raw_code, language, execution_mode))
+
+
+def _refine_code(
     client,
     task_spec,
     previous_candidate: CodeCandidate,

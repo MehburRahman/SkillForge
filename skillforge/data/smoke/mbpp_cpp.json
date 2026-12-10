@@ -1,0 +1,1354 @@
+{
+ "schema_version": 1,
+ "tasks": [
+  {
+   "task_id": "Mbpp/3",
+   "title": "is not prime",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "cpp",
+   "execution_mode": "function",
+   "entry_point": "is_not_prime",
+   "problem_statement": "Write a C++ function to identify non-prime numbers.\nExample: assert(is_not_prime((2)) == (false));\n\nImplement this C++ function, keeping the given signature, imports and includes.\n#include<assert.h>\n#include<bits/stdc++.h>\n// Write a C++ function to identify non-prime numbers.\nbool is_not_prime(long n) {\n",
+   "visible_tests": [
+    {
+     "assertion": "assert(is_not_prime((2)) == (false));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(is_not_prime((10)) == (true));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(is_not_prime((35)) == (true));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(is_not_prime((37)) == (false));",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(35);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(37);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7919);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10007);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524287);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7920);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10006);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524288);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7921);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10008);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10005);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7918);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524289);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10004);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524286);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524290);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7922);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7923);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10009);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7917);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524285);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7916);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10003);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524284);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7924);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10010);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7915);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524283);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7925);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10011);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10002);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7914);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7926);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524291);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10012);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10001);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524292);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10000);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7927);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7928);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(9999);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524293);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7913);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10013);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10014);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524282);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7912);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(63);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(9998);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(62);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524281);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(23);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(64);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(58);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(60);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(16);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(59);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(9997);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(57);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10015);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(61);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(20);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(56);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(21);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7930);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(55);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7911);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(54);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(19);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(53);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(9996);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524280);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(22);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(9995);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(96);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(9994);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(7931);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(10016);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524279);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(97);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(9993);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(15);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(94);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(65);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(93);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(29);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(66);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(30);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(92);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(41);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(95);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(91);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(14);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(6);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524294);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(4);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524278);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524277);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(90);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(524275);\nauto _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(5);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = is_not_prime(3);\nauto _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_3_is_not_prime",
+    "mbpp_plus_hidden_tests": 103
+   }
+  },
+  {
+   "task_id": "Mbpp/4",
+   "title": "heap queue largest",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "cpp",
+   "execution_mode": "function",
+   "entry_point": "heap_queue_largest",
+   "problem_statement": "Write a function to find the n largest integers from a given vector of numbers, returned in descending order.\nExample: assert(heap_queue_largest((std::vector<long>({(long)25, (long)35, (long)22, (long)85, (long)14, (long)65, (long)75, (long)22, (long)58})), (3)) == (std::vector<long>({(long)85, (long)75, (long)65})));\n\nImplement this C++ function, keeping the given signature, imports and includes.\n#include<assert.h>\n#include<bits/stdc++.h>\n// Write a function to find the n largest integers from a given vector of numbers, returned in descending order.\nstd::vector<long> heap_queue_largest(std::vector<long> nums, long n) {\n",
+   "visible_tests": [
+    {
+     "assertion": "assert(heap_queue_largest((std::vector<long>({(long)25, (long)35, (long)22, (long)85, (long)14, (long)65, (long)75, (long)22, (long)58})), (3)) == (std::vector<long>({(long)85, (long)75, (long)65})));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(heap_queue_largest((std::vector<long>({(long)25, (long)35, (long)22, (long)85, (long)14, (long)65, (long)75, (long)22, (long)58})), (2)) == (std::vector<long>({(long)85, (long)75})));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(heap_queue_largest((std::vector<long>({(long)25, (long)35, (long)22, (long)85, (long)14, (long)65, (long)75, (long)22, (long)58})), (5)) == (std::vector<long>({(long)85, (long)75, (long)65, (long)58, (long)35})));",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({25, 35, 22, 85, 14, 65, 75, 22, 58}), 2);\nauto _sf_expected = std::vector<long>({85, 75});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({25, 35, 22, 85, 14, 65, 75, 22, 58}), 5);\nauto _sf_expected = std::vector<long>({85, 75, 65, 58, 35});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({9, 8, 7, 6, 5, 4, 3, 2, 1}), 3);\nauto _sf_expected = std::vector<long>({9, 8, 7});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({100, 200, 300, 400, 500, 600, 700, 800, 900, 1000}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25}), 7);\nauto _sf_expected = std::vector<long>({25, 23, 21, 19, 17, 15, 13});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({10, 20, 30, 40, 50, 60, 70, 80, 90, 100}), 3);\nauto _sf_expected = std::vector<long>({100, 90, 80});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 200, 100}), 4);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({-10, 50, 0, -20, 30, -40, 60, -70, 80, -90, 100}), 6);\nauto _sf_expected = std::vector<long>({100, 80, 60, 50, 30, 0});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({-10, 50, 0, -20, 30, -40, 60, -70, 80, -90, 100, -70}), 3);\nauto _sf_expected = std::vector<long>({100, 80, 60});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({9, 8, 7, 6, 5, 4, 3, 2, 1}), 2);\nauto _sf_expected = std::vector<long>({9, 8});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 25}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 17, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 199, 100}), 4);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 200, 100}), 9);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 200});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 199, 100}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25}), 7);\nauto _sf_expected = std::vector<long>({40, 25, 25, 23, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 18, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({10, 20, 30, 40, 50, 70, 80, 100}), 3);\nauto _sf_expected = std::vector<long>({100, 80, 70});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({9, 8, 7, 6, 5, 4, 3, 2, 1, 6}), 9);\nauto _sf_expected = std::vector<long>({9, 8, 7, 6, 6, 5, 4, 3, 2});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({100, 200, 300, 400, 500, 600, 700, 800, 900, 1000}), 4);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 18, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 11}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 18, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({9, 8, 7, 6, 5, 4, 3, 2, 1, 7}), 4);\nauto _sf_expected = std::vector<long>({9, 8, 7, 7});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 200, 100, 800}), 9);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 800, 700, 600, 500, 400, 300});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25}), 8);\nauto _sf_expected = std::vector<long>({40, 25, 25, 23, 21, 19, 17, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25}), 6);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 18});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 11}), 8);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 18, 15, 13});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 700, 600, 500, 400, 300, 200, 100, 800}), 9);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 200});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25}), 8);\nauto _sf_expected = std::vector<long>({40, 25, 25, 23, 21, 19, 17, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25}), 8);\nauto _sf_expected = std::vector<long>({25, 23, 21, 19, 17, 15, 13, 11});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 6, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25}), 6);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 18});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 24, 11}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 24, 23, 21, 19, 18});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 1, 23, 25, 25, 11, 11}), 8);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 18, 15, 13});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 24, 11}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 24, 23, 21, 19, 18});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 4, 100}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({70, 900, 800, 700, 600, 500, 400, 300, 200, 100}), 4);\nauto _sf_expected = std::vector<long>({900, 800, 700, 600});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 21, 500, 400, 300, 200, 100}), 9);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 200});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40}), 8);\nauto _sf_expected = std::vector<long>({40, 40, 25, 25, 23, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({100, 200, 300, 400, 500, 600, 4, 700, 800, 900, 1000}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40}), 8);\nauto _sf_expected = std::vector<long>({40, 40, 25, 25, 23, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({100, 200, 300, 400, 500, 600, 700, 800, 900, 1000}), 1);\nauto _sf_expected = std::vector<long>({1000});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 199, 701, 100}), 4);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 701});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25}), 6);\nauto _sf_expected = std::vector<long>({25, 23, 21, 19, 17, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({900, 700, 600, 500, 500, 400, 300, 200, 100, 800, 400}), 9);\nauto _sf_expected = std::vector<long>({900, 800, 700, 600, 500, 500, 400, 400, 300});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25}), 2);\nauto _sf_expected = std::vector<long>({25, 25});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 199, 701, 100}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 701, 700});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({10, 20, 40, 30, 40, 50, 60, 70, 80, 90, 100}), 3);\nauto _sf_expected = std::vector<long>({100, 90, 80});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 21, 500, 400, 300, 199, 100}), 9);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 199});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({900, 700, 600, 500, 500, 400, 300, 200, 100, 800, 400}), 10);\nauto _sf_expected = std::vector<long>({900, 800, 700, 600, 500, 500, 400, 400, 300, 200});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({8, 7, 6, 5, 5, 4, 2, 1}), 2);\nauto _sf_expected = std::vector<long>({8, 7});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 800, 700, 600, 500, 400, 300, 4, 100}), 5);\nauto _sf_expected = std::vector<long>({1000, 800, 700, 600, 500});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 24}), 6);\nauto _sf_expected = std::vector<long>({25, 24, 23, 21, 19, 18});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({-10, 900, 800, 700, 600, 500, 400, 300, 200, 100, 800}), 9);\nauto _sf_expected = std::vector<long>({900, 800, 800, 700, 600, 500, 400, 300, 200});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({9, 8, 7, 6, 4, 3, 2, 1}), 4);\nauto _sf_expected = std::vector<long>({9, 8, 7, 6});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({9, 8, 7, 6, 5, 4, 3, 2, 1, 7}), 2);\nauto _sf_expected = std::vector<long>({9, 8});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 14, 15, 17, 19, 21, 23, 25}), 8);\nauto _sf_expected = std::vector<long>({25, 23, 21, 19, 17, 15, 14, 13});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 199, 701, 100, 100}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 701, 700});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 24, 25}), 7);\nauto _sf_expected = std::vector<long>({40, 25, 24, 23, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 17, 19, 21, 23, 25, 25}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 17, 13});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 21, 500, 400, 300, 200, 100}), 4);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 199, 701}), 4);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 701});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({-10, 900, 800, 700, 600, 500, 400, 300, 200, 100, 800}), 10);\nauto _sf_expected = std::vector<long>({900, 800, 800, 700, 600, 500, 400, 300, 200, 100});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({10, 21, 30, 40, 50, 70, 80, 100}), 3);\nauto _sf_expected = std::vector<long>({100, 80, 70});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 14, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40}), 8);\nauto _sf_expected = std::vector<long>({40, 40, 25, 25, 23, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 300, 199, 701, 701}), 4);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 701});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 25, 7, 9, 11, 13, 15, 16, 19, 21, 23, 25}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 16, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 14, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40}), 2);\nauto _sf_expected = std::vector<long>({40, 40});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({9, 8, 7, 6, 5, 4, 3, 2, 1, 6}), 8);\nauto _sf_expected = std::vector<long>({9, 8, 7, 6, 6, 5, 4, 3});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({101, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({100, 200, 400, 500, 600, 800, 900, 1000}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 600, 500});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 21, 500, 400, 300, 200, 100}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 21, 500, 400, 300, 199, 800, 100}), 9);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 800, 700, 600, 500, 400, 300});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({8, 7, 6, 5, 5, 4, 2, 0}), 2);\nauto _sf_expected = std::vector<long>({8, 7});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({100, 200, 300, 400, 500, 599, 700, 800, 900, 1000}), 1);\nauto _sf_expected = std::vector<long>({1000});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 21, 11, 13, 15, 17, 19, 21, 23, 25, 21}), 7);\nauto _sf_expected = std::vector<long>({25, 23, 21, 21, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 8, 7, 6, 5, 4, 3, 2, 1, 6, 5}), 9);\nauto _sf_expected = std::vector<long>({1000, 8, 7, 6, 6, 5, 5, 4, 3});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({101, 100, 200, 300, 3, 400, 500, 600, 700, 800, 900, 1000}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 40, 24, 25}), 7);\nauto _sf_expected = std::vector<long>({40, 25, 24, 23, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 25, 7}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 17, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 900, 600, 500, 400, 300, 199, 100}), 4);\nauto _sf_expected = std::vector<long>({1000, 900, 900, 800});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 1, 23, 25, 25, 11, 11}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 18, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 8, 7, 6, 5, 4, 3, 2, 1, 6}), 9);\nauto _sf_expected = std::vector<long>({1000, 8, 7, 6, 6, 5, 4, 3, 2});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({101, 100, 200, 300, 3, 400, 500, 600, 700, 800, 40, 1000}), 5);\nauto _sf_expected = std::vector<long>({1000, 800, 700, 600, 500});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 23, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 1, 23, 25, 25, 11, 11}), 8);\nauto _sf_expected = std::vector<long>({25, 25, 23, 23, 21, 19, 18, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 15, 500, 400, 300, 4, 100, 400}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700, 600});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 40, 24, 25}), 8);\nauto _sf_expected = std::vector<long>({40, 25, 24, 23, 21, 19, 17, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 17, 19, 21, 23, 25, 25}), 8);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 19, 17, 13, 11});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 21, 23, 25, 25, 11, 24, 11, 21}), 7);\nauto _sf_expected = std::vector<long>({25, 25, 24, 23, 21, 21, 19});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({8, 7, 6, 5, 4, 2, 1, 8}), 2);\nauto _sf_expected = std::vector<long>({8, 8});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 900, 800, 700, 600, 500, 400, 1001, 300, 200, 100}), 9);\nauto _sf_expected = std::vector<long>({1001, 1000, 900, 800, 700, 600, 500, 400, 300});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1000, 8, 7, 6, 5, 4, 3, 99, 2, 1, 6}), 9);\nauto _sf_expected = std::vector<long>({1000, 99, 8, 7, 6, 6, 5, 4, 3});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25}), 9);\nauto _sf_expected = std::vector<long>({40, 25, 25, 23, 21, 19, 17, 15, 13});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({-10, 900, 800, 700, 600, 500, 400, 300, 200, 100, 800}), 3);\nauto _sf_expected = std::vector<long>({900, 800, 800});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25}), 5);\nauto _sf_expected = std::vector<long>({25, 23, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 9, 11, 13, 15, 17, 21, 23, 40, 25, 25}), 8);\nauto _sf_expected = std::vector<long>({40, 25, 25, 23, 21, 17, 15, 13});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 9, 900, 13, 15, 17, 19, 21, 19, 25, 25, 7}), 7);\nauto _sf_expected = std::vector<long>({900, 25, 25, 21, 19, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 6, 14, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25, 40}), 2);\nauto _sf_expected = std::vector<long>({40, 40});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({9, 8, 7, 6, 5, 4, 3, 2, 1, 4, 7}), 4);\nauto _sf_expected = std::vector<long>({9, 8, 7, 7});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 40, 24, 25}), 8);\nauto _sf_expected = std::vector<long>({40, 25, 24, 23, 21, 19, 17, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 13, 15, 13, 21, 1, 23, 25, 25, 11, 11}), 8);\nauto _sf_expected = std::vector<long>({25, 25, 23, 21, 15, 13, 13, 11});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({100, 200, 400, 500, 800, 900, 1000}), 5);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 500, 400});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({1, 3, 5, 7, 9, 11, 22, 13, 15, 17, 19, 21, 23, 40, 25, 25}), 8);\nauto _sf_expected = std::vector<long>({40, 25, 25, 23, 22, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 40, 25, 25}), 8);\nauto _sf_expected = std::vector<long>({40, 25, 25, 23, 21, 19, 17, 15});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({3, 5, 8, 9, 11, 17, 19, 21, 23, 40, 24, 25}), 7);\nauto _sf_expected = std::vector<long>({40, 25, 24, 23, 21, 19, 17});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({100, 200, 300, 400, 30, 600, 700, 800, 900, 1000}), 4);\nauto _sf_expected = std::vector<long>({1000, 900, 800, 700});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = heap_queue_largest(std::vector<long>({900, 700, 600, 500, 500, 400, 300, 200, 100, 800, 400, 900}), 10);\nauto _sf_expected = std::vector<long>({900, 900, 800, 700, 600, 500, 500, 400, 400, 300});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_4_heap_queue_largest",
+    "mbpp_plus_hidden_tests": 105
+   }
+  },
+  {
+   "task_id": "Mbpp/12",
+   "title": "sort matrix",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "cpp",
+   "execution_mode": "function",
+   "entry_point": "sort_matrix",
+   "problem_statement": "Write a function to sort a given matrix in ascending order according to the sum of its rows.\nExample: assert(sort_matrix((std::vector<std::vector<long>>({(std::vector<long>)std::vector<long>({(long)1, (long)2, (long)3}), (std::vector<long>)std::vector<long>({(long)2, (long)4, (long)5}), (std::vector<long>)std::vector<long>({(long)1, (long)1, (long)1})}))) == (std::vector<std::vector<long>>({(std::vector<long>)std::vector<long>({(long)1, (long)1, (long)1}), (std::vector<long>)std::vector<long>({(long)1, (long)2, (long)3}), (std::vector<long>)std::vector<long>({(long)2, (long)4, (long)5})})));\n\nImplement this C++ function, keeping the given signature, imports and includes.\n#include<assert.h>\n#include<bits/stdc++.h>\n// Write a function to sort a given matrix in ascending order according to the sum of its rows.\nstd::vector<std::vector<long>> sort_matrix(std::vector<std::vector<long>> M) {\n",
+   "visible_tests": [
+    {
+     "assertion": "assert(sort_matrix((std::vector<std::vector<long>>({(std::vector<long>)std::vector<long>({(long)1, (long)2, (long)3}), (std::vector<long>)std::vector<long>({(long)2, (long)4, (long)5}), (std::vector<long>)std::vector<long>({(long)1, (long)1, (long)1})}))) == (std::vector<std::vector<long>>({(std::vector<long>)std::vector<long>({(long)1, (long)1, (long)1}), (std::vector<long>)std::vector<long>({(long)1, (long)2, (long)3}), (std::vector<long>)std::vector<long>({(long)2, (long)4, (long)5})})));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(sort_matrix((std::vector<std::vector<long>>({(std::vector<long>)std::vector<long>({(long)1, (long)2, (long)3}), (std::vector<long>)std::vector<long>({(long)-2, (long)4, (long)-5}), (std::vector<long>)std::vector<long>({(long)1, (long)-1, (long)1})}))) == (std::vector<std::vector<long>>({(std::vector<long>)std::vector<long>({(long)-2, (long)4, (long)-5}), (std::vector<long>)std::vector<long>({(long)1, (long)-1, (long)1}), (std::vector<long>)std::vector<long>({(long)1, (long)2, (long)3})})));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(sort_matrix((std::vector<std::vector<long>>({(std::vector<long>)std::vector<long>({(long)5, (long)8, (long)9}), (std::vector<long>)std::vector<long>({(long)6, (long)4, (long)3}), (std::vector<long>)std::vector<long>({(long)2, (long)1, (long)4})}))) == (std::vector<std::vector<long>>({(std::vector<long>)std::vector<long>({(long)2, (long)1, (long)4}), (std::vector<long>)std::vector<long>({(long)6, (long)4, (long)3}), (std::vector<long>)std::vector<long>({(long)5, (long)8, (long)9})})));",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1, 2, 3}), std::vector<long>({-2, 4, -5}), std::vector<long>({1, -1, 1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-2, 4, -5}), std::vector<long>({1, -1, 1}), std::vector<long>({1, 2, 3})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({5, 8, 9}), std::vector<long>({6, 4, 3}), std::vector<long>({2, 1, 4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({2, 1, 4}), std::vector<long>({6, 4, 3}), std::vector<long>({5, 8, 9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 999993, 999992})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 999992}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999993, 999999992, 999999991})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999999, 999999998, 999999997})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({9, 8, 7}), std::vector<long>({6, 5, 4}), std::vector<long>({3, 2, 1}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4}), std::vector<long>({9, 8, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({5, -2, 4}), std::vector<long>({1, -3, 7}), std::vector<long>({-6, 8, -1}), std::vector<long>({0, 9, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-6, 8, -1}), std::vector<long>({0, 9, -5}), std::vector<long>({1, -3, 7}), std::vector<long>({5, -2, 4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({11, -5, 23, 0}), std::vector<long>({6, 9, -8, 15}), std::vector<long>({-2, 10, 7, -4}), std::vector<long>({20, -3, 1, 18})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-2, 10, 7, -4}), std::vector<long>({6, 9, -8, 15}), std::vector<long>({11, -5, 23, 0}), std::vector<long>({20, -3, 1, 18})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999999, 999999998, 999999997})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999999, 999999998, 999999997})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 999993, 999992}), std::vector<long>({999997, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 999992}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-2, 10, 7, -4}), std::vector<long>({20, -3, 1, 18})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-2, 10, 7, -4}), std::vector<long>({20, -3, 1, 18})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1, -3, 7}), std::vector<long>({-6, 8, -1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-6, 8, -1}), std::vector<long>({1, -3, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({6, 5, 4}), std::vector<long>({3, 2, 1}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3}), std::vector<long>({-5, -8, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999994, 999993, 999999998}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 999993, 999999998}), std::vector<long>({999997, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999994, 999993, 999999998}), std::vector<long>({999994, 999993, 999999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999999, 999999998, 999999997})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999999, 999999998, 999999997})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9, -5})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9}), std::vector<long>({-5, -8, -9, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9}), std::vector<long>({-5, -8, -9, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({20, -3, 1, 18})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({20, -3, 1, 18})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({6, 5, 4}), std::vector<long>({3, 2, 1}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 999993, 999992}), std::vector<long>({1000000, 999999, 999998})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 999992}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({3, 2, 1}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4}), std::vector<long>({-2, -1, -4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4}), std::vector<long>({-2, -1, -4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-2, -1, -4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-2, -1, -4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999995, -1, -2}), std::vector<long>({6, 5, 4}), std::vector<long>({3, 2, 1}), std::vector<long>({999995, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({999995, -1, -2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4}), std::vector<long>({999995, -1, -2}), std::vector<long>({999995, -1, -2}), std::vector<long>({999995, -1, -2})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({999999999, -1, -4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({999999999, -1, -4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999997, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9, -5}), std::vector<long>({-5, -8, -9, -9, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9, -5}), std::vector<long>({-5, -8, -9, -9, -5})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3}), std::vector<long>({-5, -8, -9}), std::vector<long>({-5, -8, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-5, -8, -9}), std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999997, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({5, -2, 4}), std::vector<long>({-6, 8, -1}), std::vector<long>({0, 9, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-6, 8, -1}), std::vector<long>({0, 9, -5}), std::vector<long>({5, -2, 4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 999993, 999992}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 999992}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, 999999991}), std::vector<long>({-6, -4, -3}), std::vector<long>({-5, -8, 999999991}), std::vector<long>({-5, -8, 999999991})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-6, -4, -3}), std::vector<long>({-5, -8, 999999991}), std::vector<long>({-5, -8, 999999991}), std::vector<long>({-5, -8, 999999991})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-9, 20, -3, 1, 18})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-9, 20, -3, 1, 18})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({5, -2, 4}), std::vector<long>({-6, 8, -1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-6, 8, -1}), std::vector<long>({5, -2, 4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999995, 999996, 999995}), std::vector<long>({999995, 999996, 999995}), std::vector<long>({999995, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999995, 999996, 999995}), std::vector<long>({999995, 999996, 999995}), std::vector<long>({999995, 999996, 999995}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999999, 999999998, 999999997})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999999, 999999998, 999999997})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({9, 8, 7}), std::vector<long>({6, 5, 4}), std::vector<long>({3, 2, 1}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({3, 2, 1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4}), std::vector<long>({9, 8, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({0, 0, -6, 8, -1}), std::vector<long>({0, 0, -6, 8, -1}), std::vector<long>({0, 0, -6, 8, -1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({0, 0, -6, 8, -1}), std::vector<long>({0, 0, -6, 8, -1}), std::vector<long>({0, 0, -6, 8, -1})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-1, 999999999, -1, -4}), std::vector<long>({-1, 999999999, -1, -4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-1, 999999999, -1, -4}), std::vector<long>({-1, 999999999, -1, -4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({6, 5, 4}), std::vector<long>({3, 2, 1}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({3, 2, 1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, 2, -9}), std::vector<long>({-5, -8, 2, -9}), std::vector<long>({-5, -8, 2, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, 2, -9}), std::vector<long>({-5, -8, 2, -9}), std::vector<long>({-5, -8, 2, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({9, 8, 7}), std::vector<long>({6, 5, 4}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({3, 2, 1}), std::vector<long>({3, 2, 1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4}), std::vector<long>({9, 8, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9}), std::vector<long>({-5, -8, -9, -9}), std::vector<long>({-5, -8, -9, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -9}), std::vector<long>({-5, -8, -9, -9}), std::vector<long>({-5, -8, -9, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({9, 8, 7}), std::vector<long>({6, 5, 4}), std::vector<long>({3, 2, 1}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4}), std::vector<long>({9, 8, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-7, -4, -3}), std::vector<long>({-7, -4, -3})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-7, -4, -3}), std::vector<long>({-7, -4, -3})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999999996, 999999994, 999999994}), std::vector<long>({999999993, 999999992, 999999991})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999996, 999999994, 999999994})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, 999999995, 10, 999999991}), std::vector<long>({-5, 999999995, 10, 999999991}), std::vector<long>({-5, 999999995, 10, 999999991}), std::vector<long>({-5, 999999995, 10, 999999991}), std::vector<long>({-5, 999999995, 10, 999999991})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, 999999995, 10, 999999991}), std::vector<long>({-5, 999999995, 10, 999999991}), std::vector<long>({-5, 999999995, 10, 999999991}), std::vector<long>({-5, 999999995, 10, 999999991}), std::vector<long>({-5, 999999995, 10, 999999991})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({0, 6, 0, -6, 8, -1}), std::vector<long>({0, 6, 0, -6, 8, -1}), std::vector<long>({0, 6, 0, -6, 8, -1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({0, 6, 0, -6, 8, -1}), std::vector<long>({0, 6, 0, -6, 8, -1}), std::vector<long>({0, 6, 0, -6, 8, -1})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({9, 8, 7}), std::vector<long>({6, 5, 4}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({5, 2, 1}), std::vector<long>({5, 2, 1}), std::vector<long>({0, -1, -2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({0, -1, -2}), std::vector<long>({5, 2, 1}), std::vector<long>({5, 2, 1}), std::vector<long>({6, 5, 4}), std::vector<long>({9, 8, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5}), std::vector<long>({-5, 999999995, 10, 999999991, -5})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9, -5})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-9, -5, -8, -8, -9, 18, -8, -6})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({6, 5, 4}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({0, -1, -2}), std::vector<long>({6, 5, 4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({10, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({10, -1, -2}), std::vector<long>({10, -1, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({10, -1, -2}), std::vector<long>({10, -1, -2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({3, 2, 1}), std::vector<long>({10, -1, -2}), std::vector<long>({10, -1, -2}), std::vector<long>({10, -1, -2}), std::vector<long>({10, -1, -2}), std::vector<long>({10, -1, -2})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999994, 999993, 999999998}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 999993, 999999998}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 999993, 999999998})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999994, 999993, 999999998}), std::vector<long>({999994, 999993, 999999998}), std::vector<long>({999994, 999993, 999999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({9, 8, 7}), std::vector<long>({6, 5, 4}), std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({3, 2, 1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({0, -1, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4}), std::vector<long>({9, 8, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999997, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999997, 999996, 999995})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({20, -3, 18})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({20, -3, 18})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({-1, 999999992, 999999991}), std::vector<long>({-1, 999999992, 999999991}), std::vector<long>({999999999, 999999998, 999999997})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-1, 999999992, 999999991}), std::vector<long>({-1, 999999992, 999999991}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999999, 999999998, 999999997})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -9, -8, -9, -9, -5}), std::vector<long>({-5, -9, -8, -9, -9, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -9, -8, -9, -9, -5}), std::vector<long>({-5, -9, -8, -9, -9, -5})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({5, -2, 4}), std::vector<long>({-6, 8, -1}), std::vector<long>({5, -2, 4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-6, 8, -1}), std::vector<long>({5, -2, 4}), std::vector<long>({5, -2, 4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999995, 999996, 999995}), std::vector<long>({999995, 999996, 999995}), std::vector<long>({999995, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999995, 999996, 999995}), std::vector<long>({999995, 999996, 999995}), std::vector<long>({999995, 999996, 999995})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -9, 2, -9}), std::vector<long>({-5, -9, 2, -9}), std::vector<long>({-5, -9, 2, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -9, 2, -9}), std::vector<long>({-5, -9, 2, -9}), std::vector<long>({-5, -9, 2, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({20, -3, 1, 18}), std::vector<long>({20, -3, 1, 18})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({20, -3, 1, 18}), std::vector<long>({20, -3, 1, 18})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-3, 1, 18}), std::vector<long>({-3, 1, 18}), std::vector<long>({-3, 1, 18}), std::vector<long>({-3, 1, 18})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, 1, 18}), std::vector<long>({-3, 1, 18}), std::vector<long>({-3, 1, 18}), std::vector<long>({-3, 1, 18})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 10, 999992}), std::vector<long>({999997, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 10, 999992}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({9, 8, 7}), std::vector<long>({6, 5, 4}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({6, 5, 4}), std::vector<long>({9, 8, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1}), std::vector<long>({0, 3, 3, -6, 8, -1})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-5, -8, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-5, -8, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-1, 999999999, -1, 2, -4, 2}), std::vector<long>({-1, 999999999, -1, 2, -4, 2}), std::vector<long>({-1, 999999999, -1, 2, -4, 2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-1, 999999999, -1, 2, -4, 2}), std::vector<long>({-1, 999999999, -1, 2, -4, 2}), std::vector<long>({-1, 999999999, -1, 2, -4, 2})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4}), std::vector<long>({-2, -1, -4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4}), std::vector<long>({-2, -1, -4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({9, 8, 7}), std::vector<long>({0, -1, -2}), std::vector<long>({-3, -4, -5})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, -1, -2}), std::vector<long>({9, 8, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({0, 999999992, 0, -6, 8, -1, 8}), std::vector<long>({0, 999999992, 0, -6, 8, -1, 8}), std::vector<long>({0, 999999992, 0, -6, 8, -1, 8}), std::vector<long>({0, 999999992, 0, -6, 8, -1, 8}), std::vector<long>({0, 999999992, 0, -6, 8, -1, 8})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({0, 999999992, 0, -6, 8, -1, 8}), std::vector<long>({0, 999999992, 0, -6, 8, -1, 8}), std::vector<long>({0, 999999992, 0, -6, 8, -1, 8}), std::vector<long>({0, 999999992, 0, -6, 8, -1, 8}), std::vector<long>({0, 999999992, 0, -6, 8, -1, 8})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999996, 999999995, 999999994})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999999993, 999999992, 999999991}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999996, 999999995, 999999994}), std::vector<long>({999999999, 999999998, 999999997}), std::vector<long>({999999999, 999999998, 999999997})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-8, -8, -9, 18, -8, -6, -8})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-8, -8, -9, 18, -8, -6, -8}), std::vector<long>({-8, -8, -9, 18, -8, -6, -8})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({6, 5, 4}), std::vector<long>({0, 0, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({0, 0, -2}), std::vector<long>({-3, -4, -5}), std::vector<long>({0, 0, -2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-3, -4, -5}), std::vector<long>({0, 0, -2}), std::vector<long>({0, 0, -2}), std::vector<long>({0, 0, -2}), std::vector<long>({3, 2, 1}), std::vector<long>({6, 5, 4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({11, -5, 23, 0}), std::vector<long>({-2, 10, 7, -4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-2, 10, 7, -4}), std::vector<long>({11, -5, 23, 0})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10}), std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10}), std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10}), std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10}), std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10}), std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10}), std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10}), std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10}), std::vector<long>({-5, 999999995, 10, 999999991, 999999995, 10})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({8, 1, 7}), std::vector<long>({8, 1, 7}), std::vector<long>({8, 1, 7}), std::vector<long>({-6, 8, -1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-6, 8, -1}), std::vector<long>({8, 1, 7}), std::vector<long>({8, 1, 7}), std::vector<long>({8, 1, 7})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-1, 999999999, -1, -4}), std::vector<long>({-1, 999999999, -1, -4}), std::vector<long>({-1, 999999999, -1, -4})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-1, 999999999, -1, -4}), std::vector<long>({-1, 999999999, -1, -4}), std::vector<long>({-1, 999999999, -1, -4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4}), std::vector<long>({-5, -8, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -9}), std::vector<long>({-5, -8, -9}), std::vector<long>({-6, -4, -3}), std::vector<long>({-2, -1, -4})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-4, -3}), std::vector<long>({-4, -3}), std::vector<long>({-4, -3})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-4, -3}), std::vector<long>({-4, -3}), std::vector<long>({-4, -3})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1}), std::vector<long>({0, 3, -6, 8, -1})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({1000000, 999999, 999998}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999997, 999996, 999995})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999994, 999993, 1}), std::vector<long>({999994, 999993, 1}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({999997, 999996, 999995}), std::vector<long>({1000000, 999999, 999998})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-1, 999999999, -1, 2, -4, 2}), std::vector<long>({-1, 999999999, -1, 2, -4, 2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-1, 999999999, -1, 2, -4, 2}), std::vector<long>({-1, 999999999, -1, 2, -4, 2})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({999999998, -8, -8, -9, 18, -8, -6}), std::vector<long>({999999998, -8, -8, -9, 18, -8, -6})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({999999998, -8, -8, -9, 18, -8, -6}), std::vector<long>({999999998, -8, -8, -9, 18, -8, -6})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, 20, -8, 11, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -7, -9, 18, -8, -6, -8, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-9, 20, -3, 1, 1000000, 18})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-9, 20, -3, 1, 1000000, 18})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, 2}), std::vector<long>({-5, -8, 2}), std::vector<long>({-5, -8, 2})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, 2}), std::vector<long>({-5, -8, 2}), std::vector<long>({-5, -8, 2})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "auto _sf_actual = sort_matrix(std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9})}));\nauto _sf_expected = std::vector<std::vector<long>>({std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9}), std::vector<long>({-5, -8, -8, -9, 18, -8, -6, -8, -9})});\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_12_sort_matrix",
+    "mbpp_plus_hidden_tests": 105
+   }
+  }
+ ]
+}

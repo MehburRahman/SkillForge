@@ -1,0 +1,118 @@
+{
+ "language": "javascript",
+ "dropped_tasks": {
+  "Mbpp/2": "not in MultiPL-E for this language",
+  "Mbpp/82": "not in MultiPL-E for this language",
+  "Mbpp/85": "not in MultiPL-E for this language",
+  "Mbpp/98": "not in MultiPL-E for this language",
+  "Mbpp/111": "not in MultiPL-E for this language",
+  "Mbpp/124": "not in MultiPL-E for this language",
+  "Mbpp/139": "not in MultiPL-E for this language",
+  "Mbpp/140": "not in MultiPL-E for this language",
+  "Mbpp/232": "not in MultiPL-E for this language",
+  "Mbpp/233": "not in MultiPL-E for this language",
+  "Mbpp/235": "not in MultiPL-E for this language",
+  "Mbpp/312": "not in MultiPL-E for this language",
+  "Mbpp/590": "not in MultiPL-E for this language",
+  "Mbpp/737": "no translatable hidden tests",
+  "Mbpp/758": "not in MultiPL-E for this language",
+  "Mbpp/787": "no translatable hidden tests",
+  "Mbpp/794": "no translatable hidden tests"
+ },
+ "skipped_hidden_tests": {
+  "Mbpp/67": {
+   "integer beyond JavaScript safe range": 75
+  },
+  "Mbpp/77": {
+   "integer beyond JavaScript safe range": 55
+  },
+  "Mbpp/93": {
+   "integer beyond JavaScript safe range": 9
+  },
+  "Mbpp/106": {
+   "tolerance comparison of a nested float structure": 2
+  },
+  "Mbpp/108": {
+   "tolerance comparison of a nested float structure": 2
+  },
+  "Mbpp/116": {
+   "integer beyond JavaScript safe range": 85
+  },
+  "Mbpp/127": {
+   "integer beyond JavaScript safe range": 90
+  },
+  "Mbpp/268": {
+   "integer beyond JavaScript safe range": 12
+  },
+  "Mbpp/309": {
+   "integer beyond JavaScript safe range": 30
+  },
+  "Mbpp/409": {
+   "integer beyond JavaScript safe range": 7
+  },
+  "Mbpp/439": {
+   "integer beyond JavaScript safe range": 100
+  },
+  "Mbpp/441": {
+   "integer beyond JavaScript safe range": 2
+  },
+  "Mbpp/447": {
+   "integer beyond JavaScript safe range": 7,
+   "tolerance comparison of a nested float structure": 23
+  },
+  "Mbpp/458": {
+   "integer beyond JavaScript safe range": 3
+  },
+  "Mbpp/479": {
+   "integer beyond JavaScript safe range": 35
+  },
+  "Mbpp/558": {
+   "integer beyond JavaScript safe range": 3
+  },
+  "Mbpp/566": {
+   "integer beyond JavaScript safe range": 71
+  },
+  "Mbpp/592": {
+   "integer beyond JavaScript safe range": 74
+  },
+  "Mbpp/598": {
+   "integer beyond JavaScript safe range": 29
+  },
+  "Mbpp/608": {
+   "integer beyond JavaScript safe range": 78
+  },
+  "Mbpp/623": {
+   "tolerance comparison of a nested float structure": 13,
+   "integer beyond JavaScript safe range": 12
+  },
+  "Mbpp/626": {
+   "integer beyond JavaScript safe range": 3
+  },
+  "Mbpp/735": {
+   "integer beyond JavaScript safe range": 9
+  },
+  "Mbpp/737": {
+   "unsupported assertion form": 106
+  },
+  "Mbpp/787": {
+   "unsupported assertion form": 101
+  },
+  "Mbpp/794": {
+   "unsupported assertion form": 102
+  }
+ },
+ "hidden_tests": 22423,
+ "visible_tests": 691,
+ "task_count": 223,
+ "splits": {
+  "train": 110,
+  "validation": 54,
+  "hidden": 59
+ },
+ "conversion_version": "multipl-e-mbpp-plus-v1",
+ "multipl_e_revision": "28441b6024e71d4a1c1c0f6bf171c935cd5a43f2",
+ "multipl_e_config": "mbpp-js",
+ "validated": true,
+ "python_benchmark_sha256": "6560e44191e0c9d567cf13f739dd51ceac2137d1b009839278f8cd818624340b",
+ "benchmark_sha256": "1b478b3ba2e23620a357cb2877128199f289de718beefb05d613771d1a81894c"
+}

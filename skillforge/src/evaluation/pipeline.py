@@ -65,7 +65,7 @@ def evaluate_candidate(
             requirements, _ = extract_http_requirements(task_spec.problem_statement,
                                                        getattr(task_spec,'requirements',()))
         ledger = execution_ledger(requirements,test_suite,verification_result,code,
-                                  independent=test_source=='trusted')
+                                  independent=test_source=='trusted', language=str(language))
         constraint_grade.requirement_ledger = ledger
         constraint_grade.coverage = ledger['coverage']
         constraint_grade.score = ledger['coverage']

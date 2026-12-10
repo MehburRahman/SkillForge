@@ -45,12 +45,19 @@ export function Convert({ jobId, onJob }: { jobId: string; onJob: (id: string) =
   const busy = submitting || (!!jobId && !terminal(progress.status))
   const submitted = progress.request as Partial<ConvertInput> | undefined
 
+  // Back to an empty upload form for the next document; output and run settings are kept.
+  function startNew() {
+    setFile(null); setAuthors(''); setError('')
+    onJob('')
+    window.scrollTo({ top: 0 })
+  }
+
   async function submit(event: React.FormEvent) {
     event.preventDefault()
     if (busy) return
     setError('')
-    if (!file) { setError('Choose a .docx file to convert.'); return }
-    if (!file.name.toLowerCase().endsWith('.docx')) { setError('Only Word .docx files are supported. Save older .doc files as .docx first.'); return }
+    if (!file) { setError('Choose a .docx or .pdf file to convert.'); return }
+    if (!/\.(docx|pdf)$/i.test(file.name)) { setError('Only Word .docx and PDF files are supported. Save older .doc files as .docx first.'); return }
     if (file.size > MAX_BYTES) { setError('The document is larger than 15 MB.'); return }
     setSubmitting(true)
     try {
@@ -69,8 +76,8 @@ export function Convert({ jobId, onJob }: { jobId: string; onJob: (id: string) =
 
   const files = result ? `/api/conversions/${pathId(result.conversion_id)}` : ''
   return <>
-    <div className="page-heading"><div><p className="eyebrow">DOCUMENT WORKSPACE</p><h1>Convert to LaTeX</h1><p>Turn a Word document into LaTeX. Every result is compiled and checked against the original text.</p></div>
-      {jobId && <button className="button secondary" disabled={busy && !progress.connectionError} onClick={() => onJob('')}><Plus size={16} />New conversion</button>}</div>
+    <div className="page-heading"><div><p className="eyebrow">DOCUMENT WORKSPACE</p><h1>Convert to LaTeX</h1><p>Turn a Word document or a PDF into LaTeX. Every result is compiled and checked against the original text.</p></div>
+      {jobId && <button className="button secondary" disabled={busy && !progress.connectionError} onClick={startNew}><Plus size={16} />New conversion</button>}</div>
     <div className="solve-grid">
       <section className="panel input-panel"><div className="panel-heading"><span className="step-number">01</span><h2>{jobId ? 'Submitted document' : 'The document'}</h2></div>
         {jobId ? <div className="submitted-summary">
@@ -87,7 +94,7 @@ export function Convert({ jobId, onJob }: { jobId: string; onJob: (id: string) =
           <p className="form-note">You can leave this page and reopen the job link to follow its progress.</p>
         </div> : <form onSubmit={submit}>
           <fieldset disabled={busy}>
-            <label className="field">Word document (.docx)<input type="file" aria-label="Word document (.docx)" aria-describedby="docx-hint" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={e => setFile(e.target.files?.[0] ?? null)} /><small id="docx-hint">{file ? `${file.name} · ${(file.size / 1024).toFixed(0)} KB` : 'Headings, lists, tables, images, captions and references are kept.'}</small></label>
+            <label className="field">Document (.docx or .pdf)<input type="file" aria-label="Document (.docx or .pdf)" aria-describedby="docx-hint" accept=".docx,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" onChange={e => setFile(e.target.files?.[0] ?? null)} /><small id="docx-hint">{file ? `${file.name} · ${(file.size / 1024).toFixed(0)} KB` : 'Headings, lists, tables, equations, images, captions and references are kept. PDFs need selectable text (not scans).'}</small></label>
             <div className="field">Output format
               <div className="segmented" role="group" aria-label="Output format">{(Object.keys(formats) as ConversionFormat[]).map(key =>
                 <button key={key} type="button" className={format === key ? 'selected' : ''} aria-pressed={format === key} onClick={() => setFormat(key)}>{formats[key]}</button>)}</div>
@@ -139,6 +146,7 @@ export function Convert({ jobId, onJob }: { jobId: string; onJob: (id: string) =
           {!!result.budget_plan?.length && <p className="form-note">Attempt budget: {result.budget_plan.map(p => `part ${p.part}: ${p.reason}`).join('; ')}.</p>}
           {!!result.rule_parts?.length && <p className="form-note">{result.rule_parts.length === result.parts ? `All ${result.parts} parts contain only text, headings, lists or code, so they were converted by exact rules without the model, and checked like every other result.` : `Converted by exact rules: ${plural(result.rule_parts)} of ${result.parts} (only text, headings, lists or code). The model handled the parts with tables, equations or figures.`}</p>}
           {!!result.fallback_parts?.length && <p className="notice">Part{result.fallback_parts.length === 1 ? '' : 's'} {result.fallback_parts.join(', ')} of {result.parts} could not be converted correctly by the model and {result.fallback_parts.length === 1 ? 'was' : 'were'} converted by fixed rules instead: all text is kept, but check {result.fallback_parts.length === 1 ? 'its' : 'their'} formatting.</p>}
+          {!!result.equation_checks?.equations && <p className="form-note">Equations rebuilt from the PDF: {result.equation_checks.verified} of {result.equation_checks.equations} print exactly the PDF's symbols when compiled{result.equation_checks.repaired ? ` (${result.equation_checks.repaired} repaired by the model)` : ''}.</p>}
           {result.reader_warnings.length > 0 && <p className="notice">{result.reader_warnings.join(' ')}</p>}
           {result.issues.length > 0 && <ul className="reason-list" aria-label="Remaining problems">{result.issues.map((issue, i) => <li key={i}><ArrowRight size={15} /><div><strong>{issue.message}</strong><small>{issue.part ? `Part ${issue.part} · ` : ''}{issue.category}{issue.blocking ? '' : ' · advisory'}</small></div></li>)}</ul>}
           <h4>Attempts</h4>
@@ -146,6 +154,7 @@ export function Convert({ jobId, onJob }: { jobId: string; onJob: (id: string) =
             {attempt.problems.length > 0 && <details><summary>What the checks found</summary><ul>{attempt.problems.map((line, i) => <li key={i}>{line}</li>)}</ul></details>}</li>)}</ol>
           {result.has_pdf && <iframe className="pdf-preview" title="Compiled PDF preview" src={`${files}/main.pdf`} />}
           <Code key={result.conversion_id} code={result.tex} title="LaTeX source · main.tex" />
+          <button type="button" className="button primary next-task" onClick={startNew}><Plus size={16} />Convert another document</button>
         </section> : <div className="quiet-note"><FileText size={18} /><p>The LaTeX source, compiled PDF and check results will appear here.</p></div>}
       </div>
     </div>

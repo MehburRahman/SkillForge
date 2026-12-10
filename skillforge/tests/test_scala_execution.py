@@ -120,7 +120,7 @@ def test_contract_has_no_fixed_algorithm_or_http_route():
     with pytest.raises(ValueError):
         validate_execution('scala','function','class')
     with pytest.raises(ValueError):
-        validate_execution('python','http')
+        validate_execution('python', 'http', 'solve')
 
 
 def test_invalid_build_directives_are_rejected_before_compiling(monkeypatch):

@@ -13,10 +13,11 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from src.agents.model_router import RoutedClient
+from src.agents.model_router import router_of
 from src.latex.compiler import compile_latex
 from src.latex.graders import Grade, check_structure, content_units, grade
 from src.latex.render import (FORMATS, assemble, chunk_for_line, describe_blocks, fallback_latex, make_chunks,
+                              source_figure_widths,
                               captions_above_tables, upright_math_words)
 from src.utils.parsing import strip_markdown_fence
 
@@ -138,7 +139,10 @@ def repair_prompt(chunk, total, fmt, previous, issues) -> str:
 
 
 def needs_model(chunk) -> bool:
-    return any(block.kind in MODEL_KINDS for block in chunk.blocks)
+    # An equation rebuilt from a PDF and verified by recompiling it (pdf_verify) is
+    # already exact LaTeX: the model could only change it, so it does not need one.
+    return any(block.kind in MODEL_KINDS and not (block.kind == "equation" and getattr(block, "verified", False))
+               for block in chunk.blocks)
 
 
 def part_difficulty(chunk):
@@ -186,14 +190,15 @@ def convert_document(model, client, fmt="article", *, max_attempts=None,
         # Conversion only needs the LaTeX compiler, which is light, so keep even a large
         # model in memory between parts instead of reloading it for every request.
         client.keep_loaded = True
-    router = client.router if isinstance(client, RoutedClient) else None
+    router = router_of(client)
     chunks = make_chunks(model.body)
     units = content_units(model, chunks)
     model_parts = [c.index for c in chunks if mode == "model" or needs_model(c)]
     rule_parts = set(range(len(chunks))) - set(model_parts)
     latex = [fallback_latex(c, fmt) if c.index in rule_parts else "" for c in chunks]
     if rule_parts:
-        say(f"{len(rule_parts)} of {len(chunks)} parts have only text, headings, lists or code: converted by rule")
+        say(f"{len(rule_parts)} of {len(chunks)} parts have only text, headings, lists, code or verified "
+            "equations: converted by rule")
 
     budgets, plan, part_client, route = {}, [], {}, []
     for index in model_parts:
@@ -254,7 +259,8 @@ def convert_document(model, client, fmt="article", *, max_attempts=None,
             calls += 1
             used[index] += 1
             part_models[str(index + 1)] = getattr(writer, "model", None)
-            latex[index] = captions_above_tables(upright_math_words(strip_markdown_fence(raw)))
+            latex[index] = source_figure_widths(captions_above_tables(upright_math_words(strip_markdown_fence(raw))),
+                                                chunk)
 
         say(f"attempt {number}: compiling")
         evaluation = _evaluate(number, model, chunks, latex, fmt, compile_fn, units)

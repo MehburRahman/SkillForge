@@ -118,7 +118,8 @@ def test_reference_cannot_use_network_to_copy_a_candidate_response():
 def test_http_mode_hint_has_no_application_specific_routes():
     assert suggested_execution_mode('Develop a small HTTP server in Scala.', 'scala') == 'http'
     assert suggested_execution_mode('Sort these strings.', 'scala') == 'stdio'
-    assert suggested_execution_mode('An HTTP service.', 'python') == 'stdio'
+    assert suggested_execution_mode('Write an HTTP server in Python.', 'python') == 'http'
+    assert suggested_execution_mode('Parse the HTTP status line from stdin.', 'java') == 'stdio'
 
 @requires_scala
 def test_generated_scenarios_run_against_real_server_and_detect_wrong_reference(monkeypatch):

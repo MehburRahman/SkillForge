@@ -128,7 +128,7 @@ def test_compiler_repairs_preserve_the_model_selected_io_formats(source_edits):
 
 
 @pytest.mark.parametrize("options", [
-    {"language": "cpp"}, {"language": "java"}, {"language": "rust"},
+    {"language": "rust"},
     {"execution_mode": "function"}, {"execution_mode": "stdio", "entry_point": "solve"},
     {"execution_mode": "function", "entry_point": "solve()"},
 ])

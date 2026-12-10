@@ -239,6 +239,10 @@ class TaskFormatError(ValueError):
     """The analysis has not supplied a valid, grounded delivery contract."""
 
 
+class UnquotedFormatError(TaskFormatError):
+    """Format provenance (stated quote vs selected encoding) cannot be verified."""
+
+
 def execution_problem_statement(task_spec):
     """Share model-selected wire formats without sharing inferred task semantics."""
     formats = {key: getattr(task_spec, key, '') for key in ('input_format', 'output_format')
@@ -257,7 +261,7 @@ def execution_problem_statement(task_spec):
     )
 
 
-def _parse_format(data, kind, problem_statement):
+def _parse_format(data, kind, problem_statement, discarded=None):
     """Keep quoted formats verbatim; select encodings only for missing formats.
 
     Unknown provenance supports older programmatic clients. Native model requests
@@ -270,8 +274,17 @@ def _parse_format(data, kind, problem_statement):
         excerpt = _optional_string(data, key + "_source_excerpt")
     except ValueError as exc:
         raise TaskFormatError(str(exc)) from exc
+    def downgrade(reason, claimed):
+        # Final-attempt fallback only. Provenance the analyzer cannot verify is
+        # never trusted as a quote; the description is kept as a selected encoding.
+        if discarded is None:
+            raise UnquotedFormatError(reason)
+        discarded.append({"field": key + "_origin", "value": claimed,
+                          "reason": reason + "; treated as selected"})
+        return "selected", ""
+
     if origin not in ("stated", "selected", "unknown"):
-        raise TaskFormatError(f"TaskSpec field '{key}_origin' must be stated or selected")
+        origin, excerpt = downgrade(f"TaskSpec field '{key}_origin' must be stated or selected", origin)
     if origin == "stated":
         if excerpt and excerpt not in problem_statement:
             # Recover the exact source span when the model changed whitespace
@@ -280,12 +293,15 @@ def _parse_format(data, kind, problem_statement):
             match = re.search(pattern, problem_statement) if pattern else None
             if match:
                 excerpt = match.group(0)
-        if not excerpt or excerpt not in problem_statement:
-            raise TaskFormatError(f"TaskSpec {key} source excerpt must quote the original format verbatim")
-        # A fallible paraphrase must never remove record tags, boundaries or fields.
-        value = excerpt
+        if excerpt and excerpt in problem_statement:
+            # A fallible paraphrase must never remove record tags, boundaries or fields.
+            value = excerpt
+        else:
+            origin, excerpt = downgrade(
+                f"TaskSpec {key} source excerpt must quote the original format verbatim", "stated")
     elif excerpt:
-        raise TaskFormatError(f"TaskSpec {key} selected/unknown format must not claim a source excerpt")
+        origin, excerpt = downgrade(
+            f"TaskSpec {key} selected/unknown format must not claim a source excerpt", origin)
     if origin == "selected" and not value:
         raise TaskFormatError(f"TaskSpec selected {key} must define a non-empty encoding")
     return value, origin, excerpt
@@ -504,13 +520,15 @@ def _optional_examples(data: dict, problem_statement: str, *, discard_ungrounded
     examples = []
     discarded = []
     for index, item in enumerate(value, start=1):
-        if not isinstance(item, dict):
-            raise ValueError(f"TaskSpec example {index} must be an object")
-        if "input" not in item or "output" not in item:
-            raise ValueError(
-                f"TaskSpec example {index} must contain 'input' and 'output'"
-            )
+        # Examples are optional evidence, so every malformed item is repairable
+        # first and discardable on the final attempt instead of failing the task.
         try:
+            if not isinstance(item, dict):
+                raise UngroundedExampleError(f"TaskSpec example {index} must be an object")
+            if "input" not in item or "output" not in item:
+                raise UngroundedExampleError(
+                    f"TaskSpec example {index} must contain 'input' and 'output'"
+                )
             excerpt = item.get("source_excerpt")
             if not isinstance(excerpt, str) or not excerpt.strip() or excerpt not in problem_statement:
                 raise UngroundedExampleError(
@@ -521,7 +539,7 @@ def _optional_examples(data: dict, problem_statement: str, *, discard_ungrounded
             for key in ("input", "output"):
                 value = item[key]
                 if value is None or value == {} or value == []:
-                    raise ValueError(f"TaskSpec example {index} {key} is not a supplied example value")
+                    raise UngroundedExampleError(f"TaskSpec example {index} {key} is not a supplied example value")
                 text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
                 if " ".join(text.split()) not in normalized_excerpt:
                     raise UngroundedExampleError(
@@ -603,6 +621,7 @@ def _parse_task_response(
     discard_ungrounded_operations: bool = False,
     discard_ungrounded_examples: bool = False,
     execution_mode='stdio',
+    downgrade_unquoted_formats: bool = False,
 ) -> TaskSpec:
     """Validate one model response and construct its task specification."""
     if not isinstance(raw, str):
@@ -621,8 +640,9 @@ def _parse_task_response(
 
     # Validate delivery before optional suggestions, so a format error receives
     # useful repair feedback instead of being masked by invented examples.
-    input_format, input_origin, input_excerpt = _parse_format(parsed, "input", problem_statement)
-    output_format, output_origin, output_excerpt = _parse_format(parsed, "output", problem_statement)
+    discarded_formats = [] if downgrade_unquoted_formats else None
+    input_format, input_origin, input_excerpt = _parse_format(parsed, "input", problem_statement, discarded_formats)
+    output_format, output_origin, output_excerpt = _parse_format(parsed, "output", problem_statement, discarded_formats)
     if execution_mode == 'stdio':
         stated = _apply_stated_sections({}, problem_statement)
         input_format = stated.get('input_format', input_format)
@@ -676,7 +696,7 @@ def _parse_task_response(
         required_operations=required_operations,
         edge_cases=_optional_string_list(parsed, "edge_cases"),
         discarded_inferred_operations=(
-            discarded_prohibited + discarded_required
+            discarded_prohibited + discarded_required + (discarded_formats or [])
         ),
         selected_max_attempts=selected_max_attempts,
         attempt_budget_reason=attempt_budget_reason,
@@ -839,7 +859,7 @@ supplied examples remain; do not repeat examples from memory or previous respons
             break
         except (TypeError, ValueError) as exc:
             if (
-                isinstance(exc, (UngroundedOperationError, UngroundedExampleError))
+                isinstance(exc, (UngroundedOperationError, UngroundedExampleError, UnquotedFormatError))
                 and attempt_number == max_generation_attempts
             ):
                 try:
@@ -849,6 +869,7 @@ supplied examples remain; do not repeat examples from memory or previous respons
                         discard_ungrounded_operations=True,
                         discard_ungrounded_examples=True,
                         execution_mode=execution_mode,
+                        downgrade_unquoted_formats=True,
                     )
                     break
                 except (TypeError, ValueError) as fallback_exc:

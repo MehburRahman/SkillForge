@@ -148,16 +148,18 @@ def compile_sources(paths, output, *, classpath=None, main_class=None, offline=T
 
 
 def _harness(assertions, entry_point):
-    cases = []
-    for i, assertion in enumerate(assertions):
-        cases.append(f'case {i} => {{\n{assertion}\n}}')
+    # One method per test keeps large literal suites below the JVM's 64 KB
+    # method-size limit; the dispatcher only selects the requested check.
+    checks = '\n'.join(f'  def check{i}(): Unit = {{\n{assertion}\n  }}' for i, assertion in enumerate(assertions))
+    cases = '\n'.join(f'        case {i} => check{i}()' for i in range(len(assertions)))
     return '''object SkillForgeChecks {
+  import Solution.'''+entry_point+'''
+'''+checks+'''
   def main(args: Array[String]): Unit = {
-    import Solution.'''+entry_point+'''
     val outcome = java.nio.file.Paths.get(args(1))
     try {
       args(0).toInt match {
-'''+ '\n'.join(cases)+'''
+'''+cases+'''
         case _ => throw new IllegalArgumentException("Unknown test")
       }
       java.nio.file.Files.writeString(outcome, "pass")

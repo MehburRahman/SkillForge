@@ -326,3 +326,30 @@ def test_context_window_grows_when_prompt_and_output_do_not_fit():
     client.generate('x' * 21000)
     assert client._backend.requests[0]['options']['num_ctx'] == 16384
     assert client.last_usage['context_window'] == 16384
+
+
+def test_long_length_limits_are_kept_out_of_the_ollama_grammar():
+    from src.agents.llm_client import LLMClient, grammar_safe_schema
+    from src.agents.metaprompt_agent import PROPOSAL_RESPONSE_SCHEMA
+    from src.agents.test_review import TEST_REVIEW_RESPONSE_SCHEMA
+
+    safe = grammar_safe_schema(PROPOSAL_RESPONSE_SCHEMA)
+    assert "maxLength" not in safe["properties"]["proposed_prompt"]
+    assert PROPOSAL_RESPONSE_SCHEMA["properties"]["proposed_prompt"]["maxLength"] == 8000   # host still checks
+    assert safe["required"] == PROPOSAL_RESPONSE_SCHEMA["required"]
+    assert "maxLength" not in str(grammar_safe_schema(TEST_REVIEW_RESPONSE_SCHEMA)).replace("'maxLength': 500", "")
+
+    class Backend:
+        requests = []
+
+        def show(self, model):
+            return {"details": {"parameter_size": "7B"}}
+
+        def chat(self, **request):
+            self.requests.append(request)
+            return {"message": {"content": "{}"}}
+
+    client = LLMClient("m")
+    client._backend = Backend()
+    client.generate_json("x", schema=PROPOSAL_RESPONSE_SCHEMA)
+    assert "maxLength" not in client._backend.requests[0]["format"]["properties"]["proposed_prompt"]

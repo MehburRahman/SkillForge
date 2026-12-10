@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\title{Single Column Article for Reader Tests}
+\author{Alex Smith\\ School of Engineering, Sample Institute\\ alex@sample.org}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+This article checks a single-column layout with numbered lists, aligned equations, bracket matrices and a figure drawn with vector graphics.
+\end{abstract}
+
+\section{Background}
+The variance of a sample is $s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2$ and its square root is the standard deviation.
+We follow three steps:
+\begin{enumerate}
+\item Collect the data.
+\item Fit the model.
+\item Report the error.
+\end{enumerate}
+
+\subsection{Linear algebra}
+A rotation by an angle $\theta$ is
+\begin{equation}
+R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}
+\end{equation}
+and the determinant of a two by two matrix is
+\begin{equation}
+\det\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc
+\end{equation}
+
+\subsection{Derivations}
+The loss and its gradient are
+\begin{align}
+L(w) &= \frac{1}{2}\|y - Xw\|^2 \\
+\nabla L(w) &= X^\top (Xw - y)
+\end{align}
+A continued fraction converges to the golden ratio:
+\begin{equation}
+\phi = 1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{x}}}
+\end{equation}
+The maximum likelihood estimate is
+\begin{equation}
+\hat{\theta} = \arg\max_{\theta \in \Theta} \sum_{i=1}^{n} \log p(x_i \mid \theta)
+\end{equation}
+
+\section{Experiments}
+Figure~\ref{fig:bars} shows the scores.
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\draw[fill=gray!40] (0,0) rectangle (1,2);
+\draw[fill=gray!70] (1.5,0) rectangle (2.5,3);
+\draw[fill=gray!20] (3,0) rectangle (4,1.5);
+\draw[->] (-0.3,0) -- (4.5,0);
+\draw[->] (0,-0.3) -- (0,3.5);
+\end{tikzpicture}
+\caption{Scores of three methods}
+\label{fig:bars}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Error by dataset}
+\begin{tabular}{lrrr}
+\toprule
+Dataset & Train & Valid & Test \\
+\midrule
+Alpha & 0.12 & 0.15 & 0.16 \\
+Beta & 0.20 & 0.22 & 0.25 \\
+Gamma long name & 0.31 & 0.33 & 0.35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+The results agree with theory. Longer text continues here so that the paragraph wraps over several lines and the reader has to join them back into one paragraph without losing any words or adding spaces in the middle of hyphen-
+ated words.
+
+\end{document}

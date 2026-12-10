@@ -228,7 +228,7 @@ def benchmark_manifest(client, dataset, selected_tasks, selected_prompt, *,
     from src.experiments import preflight_execution
     validate_reasoning_mode(reasoning_mode)
     toolchains = {f"{t.language}:{t.execution_mode}": preflight_execution(t.language, t.execution_mode)
-                  for t in selected_tasks if t.language == "scala"}
+                  for t in selected_tasks if t.language in ("scala", "cpp", "java")}
     return {
         **({"toolchains": toolchains} if toolchains else {}),
         **({'generator_options': dict(client.generation_options)} if getattr(client, 'generation_options', None) else {}),

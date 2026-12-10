@@ -52,6 +52,18 @@ def test_escalation_keeps_at_least_one_large_attempt():
     assert [e["kind"] for e in router.summary()] == ["selected", "escalated"]
 
 
+def test_each_task_starts_fresh_after_an_earlier_escalation():
+    # One router serves a whole benchmark run; task 1's escalation must not decide task 2.
+    router = ModelRouter(Model(SMALL_MODEL), Model(LARGE_MODEL))
+    router.choose(spec("easy"))
+    assert router.record_failure(1, 3).model == LARGE_MODEL
+    event = router.choose(spec("easy"))
+    assert event.model == SMALL_MODEL and router.model == SMALL_MODEL
+    assert router.large.released == 1                   # the large model is unloaded again
+    assert [e["kind"] for e in router.summary()] == ["selected"]   # route of this task only
+    assert router.record_failure(1, 3).kind == "escalated"         # failure count restarted
+
+
 def test_routed_client_settings_reach_both_models_and_tests_stay_small():
     small, large = Model(SMALL_MODEL), Model(LARGE_MODEL)
     client = RoutedClient(ModelRouter(small, large))
@@ -132,3 +144,56 @@ def test_solve_loop_starts_on_the_large_model_for_a_hard_task():
     assert [a.candidate.model_name for a in result.attempts] == [LARGE_MODEL]
     assert small.calls == 1                       # only the analysis ran on the small model
     assert result.model_route[0]["model"] == LARGE_MODEL and "rated it hard" in result.model_route[0]["reason"]
+
+
+def test_auto_still_escalates_when_the_benchmark_wraps_the_client():
+    # Benchmarks wrap the generator in CallCountingClient; the router must still be
+    # found (it was not, so benchmark "auto" runs never used the larger model).
+    from src.agents.llm_client import CallCountingClient
+
+    small, large = SmallModel("easy"), LargeModel()
+    result = run_candidate_refinement_loop(
+        client=CallCountingClient(RoutedClient(ModelRouter(small, large))),
+        problem_statement="Read two integers and print their sum.",
+        trusted_test_suite=_suite(),
+    )
+    assert result.success
+    assert [a.candidate.model_name for a in result.attempts] == [SMALL_MODEL, LARGE_MODEL]
+    assert [step["kind"] for step in result.model_route] == ["selected", "escalated"]
+
+
+class CorrectSmallModel(SmallModel):
+    """Writes a correct program, so only the advisory judge can object."""
+
+    def generate(self, prompt, system=None, temperature=0.2, **kwargs):
+        answer = super().generate(prompt, system=system, temperature=temperature, **kwargs)
+        return answer if answer != "print(0)" else "a, b = map(int, input().split())\nprint(a + b)"
+
+
+def test_a_judge_only_objection_is_repaired_on_the_same_model():
+    from test_reinforcement_loop import AdvisoryJudgeClient
+    small, large = CorrectSmallModel("easy"), LargeModel()
+    result = run_candidate_refinement_loop(
+        client=RoutedClient(ModelRouter(small, large)),
+        judge_client=AdvisoryJudgeClient([AdvisoryJudgeClient.response("EDGE_CASE", issues=True),
+                                          AdvisoryJudgeClient.response()]),
+        problem_statement="Read two integers and print their sum.",
+        trusted_test_suite=_suite(),
+    )
+    assert result.attempts[0].evaluation_report.functional_grade.passed_all
+    assert {a.candidate.model_name for a in result.attempts} == {SMALL_MODEL}
+    assert [step["kind"] for step in result.model_route] == ["selected"]
+    assert large.calls == 0
+
+
+def test_a_new_task_analyses_on_the_small_model_after_an_escalated_one():
+    small, large = SmallModel("easy"), LargeModel()
+    router = ModelRouter(small, large)
+    router._switch(large)                      # left over from the previous task
+    run_candidate_refinement_loop(
+        client=RoutedClient(router),
+        problem_statement="Read two integers and print their sum.",
+        trusted_test_suite=_suite(),
+    )
+    assert small.calls >= 2                    # analysis + first candidate on the small model
+    assert [step["kind"] for step in router.summary()] == ["selected", "escalated"]

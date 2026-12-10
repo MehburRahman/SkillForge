@@ -18,11 +18,13 @@ import unicodedata
 from dataclasses import dataclass, field
 from enum import Enum
 
+from src.latex.math import FUNCTIONS
+
 EXTRA_TOKEN_FAIL_RATIO = 0.02
-FLOATING_KINDS = {"table cell", "caption"}
+FLOATING_KINDS = {"table cell", "caption", "footnote"}   # placed by LaTeX, not in reading order
 ORDER_MIN_LETTERS = 20            # only distinctive text is used to check order
 # "Table 1:", "Fig. 2.", "Figure 3 -": LaTeX numbers floats itself, so the label is optional.
-CAPTION_LABEL = re.compile(r"^\s*(?:table|fig\.?|figure)\s*[\dIVXLC]+\s*[:.\-—–]?\s*", re.IGNORECASE)
+CAPTION_LABEL = re.compile(r"^\s*(?:table|fig\.?|figure|algorithm)\s*[\dIVXLC]+\s*[:.\-—–]?\s*", re.IGNORECASE)
 _TEMPLATE_WORDS = {
     "abstract", "references", "index", "terms", "keywords", "fig", "figure", "table",
     "contents", "and", "the",
@@ -46,6 +48,7 @@ class ContentUnit:
     chunk: int | None          # None = front matter / references (template-rendered)
     kind: str
     text: str
+    marker: str = ""           # a footnote's printed mark ("2"), just before its text in the PDF
 
     @property
     def key(self) -> str:
@@ -100,6 +103,8 @@ def letters(text: str) -> str:
 
 def words(text: str) -> list[str]:
     text = unicodedata.normalize("NFKC", text)
+    # Accents printed on their own (the hat of \hat{v} reads "ˆv") are not letters of a word.
+    text = "".join(" " if unicodedata.category(ch) in ("Lm", "Sk") else ch for ch in text)
     text = re.sub(r"-\s*\n\s*", "", text)          # join words hyphenated at line ends
     return [w for w in re.findall(r"[^\W_]+", text.lower()) if len(w) >= 3]
 
@@ -107,12 +112,14 @@ def words(text: str) -> list[str]:
 def content_units(model, chunks) -> list[ContentUnit]:
     units: list[ContentUnit] = []
 
-    def add(chunk, kind, text):
+    def add(chunk, kind, text, marker=""):
         if len(letters(text)) >= 3:
-            units.append(ContentUnit(chunk, kind, text))
+            units.append(ContentUnit(chunk, kind, text, marker))
 
+    notes = 0
     add(None, "title", model.title)
-    for line in [*model.authors, *model.affiliations]:
+    for line in [*model.authors, *model.affiliations,
+                 *(line for card in getattr(model, "author_details", []) for line in card)]:
         add(None, "author line", line)
     for block in model.abstract:
         add(None, "abstract", block.text)
@@ -129,15 +136,29 @@ def content_units(model, chunks) -> list[ContentUnit]:
             elif block.kind == "code":
                 for line in block.text.split("\n"):
                     add(chunk.index, "code line", line)
-            elif block.kind == "caption":
+            elif block.kind == "caption" and not any(getattr(run, "latex", None) is not None for run in block.runs):
                 add(chunk.index, "caption", CAPTION_LABEL.sub("", block.text, count=1))
-            elif any(getattr(run, "latex", None) is not None for run in block.runs):
-                # Text around inline equations; the equations themselves are checked term by term.
+            elif any(getattr(run, "latex", None) is not None or getattr(run, "note", None) is not None
+                     for run in block.runs):
+                # Text around inline equations and footnotes; equations are checked term by
+                # term, and a footnote's text is printed at the foot of the page.
                 segment = ""
                 for run in block.runs + [None]:
-                    if run is None or getattr(run, "latex", None) is not None:
+                    if run is None or getattr(run, "latex", None) is not None or getattr(run, "note", None) is not None:
+                        if block.kind == "caption":
+                            segment = CAPTION_LABEL.sub("", segment, count=1)
                         add(chunk.index, block.kind.replace("_", " "), segment)
                         segment = ""
+                        if run is not None and getattr(run, "note", None) is not None:
+                            piece = ""                              # the footnote's text around its maths
+                            notes += 1                              # LaTeX numbers footnotes 1, 2, 3...
+                            marker = str(notes)                     # printed before the first piece only
+                            for note in run.note + [None]:
+                                if note is None or getattr(note, "latex", None) is not None:
+                                    add(chunk.index, "footnote", piece, marker)
+                                    piece, marker = "", ""
+                                else:
+                                    piece += note.text
                     else:
                         segment += run.text
             else:
@@ -171,7 +192,31 @@ def check_content(units, text) -> tuple[float, list[Issue]]:
     issues: list[Issue] = []
     found = 0
     position = 0
-    for unit in units:
+    # Footnotes print at the foot of the page, possibly inside a paragraph that
+    # continues on the next column: find them first, then take them out of the stream.
+    located = set()
+    for index, unit in enumerate(units):
+        # Only footnote text long enough to be unique is cut out; a short piece (between
+        # two bits of maths) is checked for presence below, like any floating text.
+        if unit.kind == "footnote" and len(unit.key) >= ORDER_MIN_LETTERS and stream.find(unit.key) >= 0:
+            at = stream.find(unit.key)
+            start = at
+            if unit.marker and stream[:at].endswith(unit.marker):
+                start -= len(unit.marker)                           # the footnote's printed number
+            stream = stream[:start] + stream[at + len(unit.key):]
+            located.add(index)
+        elif unit.kind == "caption" and len(unit.key) >= ORDER_MIN_LETTERS and stream.count(unit.key) == 1:
+            # A figure or table floats to where it fits, possibly mid-paragraph: take
+            # the caption out, with its "Figure 2" label, so the paragraph reads whole.
+            at = stream.find(unit.key)
+            label = re.search(r"(figure|fig|table|algorithm)\d{0,3}$", stream[max(0, at - 12):at])
+            start = at - len(label.group(0)) if label else at
+            stream = stream[:start] + stream[at + len(unit.key):]
+            located.add(index)
+    for index, unit in enumerate(units):
+        if index in located:
+            found += 1
+            continue
         key = unit.key
         if unit.kind in FLOATING_KINDS or len(key) < ORDER_MIN_LETTERS:
             # Floats move by design, and short text may also occur elsewhere, which would
@@ -200,9 +245,14 @@ def check_content(units, text) -> tuple[float, list[Issue]]:
 
 def check_extra(model, text, chunk_latex) -> tuple[float, list[Issue]]:
     """Words in the output that never occur in the source suggest invented content."""
-    source = set(words(_source_text(model)))
+    source_text = _source_text(model)
+    source = set(words(source_text))
+    # "non-stationary" broken at its own hyphen at a line end reads "nonstationary".
+    tokens = re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", source_text).lower())
+    compounds = {a + b for a, b in zip(tokens, tokens[1:])}
     output = words(text)
-    allowed = source | _TEMPLATE_WORDS
+    runs = _equation_glyph_runs(model)
+    allowed = source | _TEMPLATE_WORDS | {w for w in set(output) if _printed_by_equation(w, runs) or w in compounds}
     extra = [w for w in output if w not in allowed and not _is_numbering(w)]
     ratio = len(extra) / len(output) if output else 0.0
     issues = []
@@ -313,7 +363,12 @@ def source_equations(chunk) -> list[str]:
         if block.kind == "equation":
             pieces.append(block.latex or block.math or "")
         else:
-            pieces.extend(run.latex for run in block.runs if getattr(run, "latex", None) is not None)
+            for run in block.runs:
+                if getattr(run, "latex", None) is not None:
+                    pieces.append(run.latex)
+                for note in getattr(run, "note", None) or []:              # maths inside a footnote
+                    if getattr(note, "latex", None) is not None:
+                        pieces.append(note.latex)
     return pieces
 
 
@@ -376,7 +431,7 @@ def _argument(text, position):
 
 
 def latex_cell_text(cell: str) -> str:
-    text = cell
+    text = _symbols_back(cell)
     for escaped, plain in ((r"\&", "&"), (r"\%", "%"), (r"\$", "$"), (r"\#", "#"), (r"\_", "_"),
                            (r"\{", "{"), (r"\}", "}")):
         text = text.replace(escaped, plain)
@@ -476,9 +531,20 @@ def strip_comments(latex: str) -> str:
     return re.sub(r"(?<!\\)%.*", "", latex)
 
 
+def _symbols_back(latex: str) -> str:
+    """\\ensuremath{\\epsilon} (how running text spells a Greek letter) back to ϵ."""
+    from src.latex.render import _SYMBOLS
+    if "\\ensuremath" not in latex:
+        return latex
+    for symbol, command in _SYMBOLS.items():
+        if command.startswith("\\ensuremath"):
+            latex = latex.replace(command, symbol)
+    return latex
+
+
 def detex(latex: str) -> str:
     """Rough LaTeX-to-text, good enough to attribute extra words to a chunk."""
-    text = strip_comments(latex)
+    text = _symbols_back(strip_comments(latex))
     text = re.sub(r"\\(begin|end)\{[^}]*\}(\{[^}]*\}|\[[^\]]*\])*", " ", text)
     text = re.sub(r"\\(includegraphics|label|ref|cite|hspace|vspace|setlength|cline)\*?(\[[^\]]*\])?\{[^}]*\}", " ", text)
     text = re.sub(r"\\[a-zA-Z@]+\*?(\[[^\]]*\])?", " ", text)
@@ -487,9 +553,39 @@ def detex(latex: str) -> str:
 
 def _source_text(model) -> str:
     parts = [model.title, model.keywords, *model.authors, *model.affiliations, *model.references]
+    parts += [line for card in getattr(model, "author_details", []) for line in card]   # affiliations, emails
     parts += [b.text for b in model.abstract]
     parts += [b.text for b in model.body]
+    # Words printed by the source's equations (\operatorname{arg\,max}, \text{if}) as
+    # they read once typeset: "arg max", not the glyph run "argmax".
+    for latex in _all_equation_latex(model):
+        parts.append(detex(latex))
+        parts += [name for name in re.findall(r"\\([a-z]+)", latex) if name in FUNCTIONS]   # \cos, \log
     return "\n".join(parts)
+
+
+def _all_equation_latex(model) -> list[str]:
+    """The LaTeX of every equation, displayed or inline (footnotes included)."""
+    found = []
+    for block in [*model.abstract, *model.body]:
+        if block.kind == "equation" and block.latex:
+            found.append(block.latex)
+        for run in block.runs:
+            for piece in [run, *(getattr(run, "note", None) or [])]:
+                if getattr(piece, "latex", None):
+                    found.append(piece.latex)
+    return found
+
+
+def _equation_glyph_runs(model) -> list[str]:
+    """What each source equation prints, as one run of letters and digits: text
+    extraction joins neighbouring maths glyphs (e^{-x^2}dx reads "ex2dx")."""
+    return ["".join(ch for ch in detex(latex).lower() if ch.isalnum()) for latex in _all_equation_latex(model)]
+
+
+def _printed_by_equation(word: str, runs) -> bool:
+    # Short tokens only: a long invented word is not excused by a coincidental match.
+    return len(word) <= 8 and any(word in run for run in runs)
 
 
 def _is_numbering(word: str) -> bool:

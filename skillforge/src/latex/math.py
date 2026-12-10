@@ -28,6 +28,17 @@ SYMBOLS = {
     "\u2200": r"\forall", "\u2203": r"\exists", "\u2202": r"\partial", "\u2207": r"\nabla",
     "\u2026": r"\ldots", "\u22ef": r"\cdots", "\u2032": "'", "\u221a": r"\surd", "\u2218": r"\circ",
     "\u221d": r"\propto", "\u226a": r"\ll", "\u226b": r"\gg", "\u2225": r"\parallel", "\u22a5": r"\perp",
+    # Further relations and operators (amssymb): unmapped, they reach LaTeX as raw
+    # Unicode, which the maths fonts cannot print.
+    "\u2206": r"\Delta", "\u223c": r"\sim", "\u2243": r"\simeq", "\u2245": r"\cong", "\u225c": r"\triangleq",
+    "\u2299": r"\odot", "\u2295": r"\oplus", "\u2297": r"\otimes", "\u2a85": r"\lessapprox", "\u2a86": r"\gtrapprox",
+    "\u2272": r"\lesssim", "\u2273": r"\gtrsim", "\u227a": r"\prec", "\u227b": r"\succ", "\u2aaf": r"\preceq",
+    "\u2ab0": r"\succeq", "\u21a6": r"\mapsto", "\u21d0": r"\Leftarrow", "\u2194": r"\leftrightarrow",
+    "\u2191": r"\uparrow", "\u2193": r"\downarrow", "\u27f6": r"\longrightarrow", "\u22a4": r"\top",
+    "\u00ac": r"\neg", "\u2227": r"\wedge", "\u2228": r"\vee", "\u2283": r"\supset", "\u2287": r"\supseteq",
+    "\u2216": r"\setminus", "\u2113": r"\ell", "\u22c6": r"\star", "\u210f": r"\hbar", "\u2220": r"\angle",
+    "\u211d": r"\mathbb{R}", "\u2115": r"\mathbb{N}", "\u2124": r"\mathbb{Z}", "\u211a": r"\mathbb{Q}",
+    "\u2102": r"\mathbb{C}", "\u220e": r"\blacksquare",
 }
 NARY = {"\u2211": r"\sum", "\u220f": r"\prod", "\u2210": r"\coprod", "\u222b": r"\int", "\u222c": r"\iint",
         "\u222d": r"\iiint", "\u222e": r"\oint", "\u22c3": r"\bigcup", "\u22c2": r"\bigcap"}

@@ -1,0 +1,1354 @@
+{
+ "schema_version": 1,
+ "tasks": [
+  {
+   "task_id": "Mbpp/3",
+   "title": "is not prime",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "java",
+   "execution_mode": "function",
+   "entry_point": "isNotPrime",
+   "problem_statement": "Write a Java function to identify non-prime numbers.\nExample: assert(isNotPrime((2l)) == (false));\n\nImplement this Java function, keeping the given signature, imports and includes. Keep the method inside class Solution (public static).\nimport java.util.*;\nimport java.lang.reflect.*;\nimport org.javatuples.*;\nimport java.security.*;\nimport java.math.*;\nimport java.io.*;\nimport java.util.stream.*;\nclass Solution {\n    // Write a Java function to identify non-prime numbers.\n    public static boolean isNotPrime(long n) {\n",
+   "visible_tests": [
+    {
+     "assertion": "assert(isNotPrime((2l)) == (false));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(isNotPrime((10l)) == (true));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(isNotPrime((35l)) == (true));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(isNotPrime((37l)) == (false));",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "var _sf_actual = isNotPrime(10L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(35L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(37L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7919L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10007L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524287L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7920L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10006L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524288L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7921L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10008L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10005L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7918L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524289L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10004L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524286L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524290L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7922L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7923L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10009L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7917L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524285L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7916L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10003L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524284L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7924L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10010L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7915L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524283L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7925L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10011L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10002L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7914L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7926L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524291L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10012L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10001L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524292L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10000L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7927L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7928L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(9999L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524293L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7913L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10013L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10014L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524282L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7912L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(63L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(9998L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(62L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524281L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(23L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(64L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(58L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(60L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(16L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(59L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(9997L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(57L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10015L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(61L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(20L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(56L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(21L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7930L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(55L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7911L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(54L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(19L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(53L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(9996L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524280L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(22L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(9995L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(96L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(9994L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(7931L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(10016L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524279L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(97L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(9993L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(15L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(94L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(65L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(93L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(29L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(66L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(30L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(92L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(41L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(95L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(91L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(14L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(6L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524294L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(4L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524278L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524277L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(90L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(524275L);\nvar _sf_expected = true;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(5L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = isNotPrime(3L);\nvar _sf_expected = false;\nassert((_sf_actual == _sf_expected));",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_3_is_not_prime",
+    "mbpp_plus_hidden_tests": 103
+   }
+  },
+  {
+   "task_id": "Mbpp/4",
+   "title": "heap queue largest",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "java",
+   "execution_mode": "function",
+   "entry_point": "heapQueueLargest",
+   "problem_statement": "Write a function to find the n largest integers from a given array list of numbers, returned in descending order.\nExample: assert(heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (3l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l, (long)65l)))));\n\nImplement this Java function, keeping the given signature, imports and includes. Keep the method inside class Solution (public static).\nimport java.util.*;\nimport java.lang.reflect.*;\nimport org.javatuples.*;\nimport java.security.*;\nimport java.math.*;\nimport java.io.*;\nimport java.util.stream.*;\nclass Solution {\n    // Write a function to find the n largest integers from a given array list of numbers, returned in descending order.\n    public static ArrayList<Long> heapQueueLargest(ArrayList<Long> nums, long n) {\n",
+   "visible_tests": [
+    {
+     "assertion": "assert(heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (3l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l, (long)65l)))));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (2l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l)))));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (5l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l, (long)65l, (long)58l, (long)35l)))));",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(25L, 35L, 22L, 85L, 14L, 65L, 75L, 22L, 58L)), 2L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(85L, 75L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(25L, 35L, 22L, 85L, 14L, 65L, 75L, 22L, 58L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(85L, 75L, 65L, 58L, 35L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L)), 3L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(9L, 8L, 7L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(100L, 200L, 300L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 23L, 21L, 19L, 17L, 15L, 13L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(10L, 20L, 30L, 40L, 50L, 60L, 70L, 80L, 90L, 100L)), 3L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(100L, 90L, 80L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(-10L, 50L, 0L, -20L, 30L, -40L, 60L, -70L, 80L, -90L, 100L)), 6L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(100L, 80L, 60L, 50L, 30L, 0L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(-10L, 50L, 0L, -20L, 30L, -40L, 60L, -70L, 80L, -90L, 100L, -70L)), 3L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(100L, 80L, 60L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L)), 2L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(9L, 8L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L, 25L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 17L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 100L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 100L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 25L, 23L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 18L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(10L, 20L, 30L, 40L, 50L, 70L, 80L, 100L)), 3L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(100L, 80L, 70L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 6L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 6L, 5L, 4L, 3L, 2L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(100L, 200L, 300L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 18L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 11L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 18L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 7L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 7L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 800L, 700L, 600L, 500L, 400L, 300L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 25L, 23L, 21L, 19L, 17L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L)), 6L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 18L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 11L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 18L, 15L, 13L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 25L, 23L, 21L, 19L, 17L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 23L, 21L, 19L, 17L, 15L, 13L, 11L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 6L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L)), 6L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 18L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 24L, 11L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 24L, 23L, 21L, 19L, 18L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 1L, 23L, 25L, 25L, 11L, 11L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 18L, 15L, 13L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 24L, 11L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 24L, 23L, 21L, 19L, 18L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 4L, 100L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(70L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(900L, 800L, 700L, 600L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 200L, 100L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 40L, 25L, 25L, 23L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(100L, 200L, 300L, 400L, 500L, 600L, 4L, 700L, 800L, 900L, 1000L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 40L, 25L, 25L, 23L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(100L, 200L, 300L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L)), 1L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L, 100L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 701L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L)), 6L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 23L, 21L, 19L, 17L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(900L, 700L, 600L, 500L, 500L, 400L, 300L, 200L, 100L, 800L, 400L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(900L, 800L, 700L, 600L, 500L, 500L, 400L, 400L, 300L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L)), 2L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L, 100L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 701L, 700L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(10L, 20L, 40L, 30L, 40L, 50L, 60L, 70L, 80L, 90L, 100L)), 3L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(100L, 90L, 80L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 199L, 100L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(900L, 700L, 600L, 500L, 500L, 400L, 300L, 200L, 100L, 800L, 400L)), 10L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(900L, 800L, 700L, 600L, 500L, 500L, 400L, 400L, 300L, 200L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(8L, 7L, 6L, 5L, 5L, 4L, 2L, 1L)), 2L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(8L, 7L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 800L, 700L, 600L, 500L, 400L, 300L, 4L, 100L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 800L, 700L, 600L, 500L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 24L)), 6L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 24L, 23L, 21L, 19L, 18L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(-10L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(900L, 800L, 800L, 700L, 600L, 500L, 400L, 300L, 200L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 4L, 3L, 2L, 1L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 7L)), 2L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(9L, 8L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 14L, 15L, 17L, 19L, 21L, 23L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 23L, 21L, 19L, 17L, 15L, 14L, 13L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L, 100L, 100L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 701L, 700L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 24L, 25L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 24L, 23L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 17L, 19L, 21L, 23L, 25L, 25L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 17L, 13L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 200L, 100L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 701L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(-10L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L)), 10L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(900L, 800L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(10L, 21L, 30L, 40L, 50L, 70L, 80L, 100L)), 3L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(100L, 80L, 70L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 14L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 40L, 25L, 25L, 23L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 199L, 701L, 701L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 701L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 25L, 7L, 9L, 11L, 13L, 15L, 16L, 19L, 21L, 23L, 25L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 16L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 14L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L)), 2L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 40L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 6L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 6L, 5L, 4L, 3L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(101L, 100L, 200L, 300L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(100L, 200L, 400L, 500L, 600L, 800L, 900L, 1000L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 600L, 500L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 200L, 100L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 21L, 500L, 400L, 300L, 199L, 800L, 100L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 800L, 700L, 600L, 500L, 400L, 300L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(8L, 7L, 6L, 5L, 5L, 4L, 2L, 0L)), 2L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(8L, 7L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(100L, 200L, 300L, 400L, 500L, 599L, 700L, 800L, 900L, 1000L)), 1L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 21L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L, 21L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 23L, 21L, 21L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 6L, 5L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 8L, 7L, 6L, 6L, 5L, 5L, 4L, 3L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(101L, 100L, 200L, 300L, 3L, 400L, 500L, 600L, 700L, 800L, 900L, 1000L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 15L, 17L, 19L, 21L, 23L, 40L, 24L, 25L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 24L, 23L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L, 25L, 7L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 17L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 900L, 600L, 500L, 400L, 300L, 199L, 100L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 900L, 800L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 1L, 23L, 25L, 25L, 11L, 11L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 18L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 6L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 8L, 7L, 6L, 6L, 5L, 4L, 3L, 2L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(101L, 100L, 200L, 300L, 3L, 400L, 500L, 600L, 700L, 800L, 40L, 1000L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 800L, 700L, 600L, 500L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 23L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 1L, 23L, 25L, 25L, 11L, 11L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 23L, 21L, 19L, 18L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 15L, 500L, 400L, 300L, 4L, 100L, 400L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 15L, 17L, 19L, 21L, 23L, 40L, 24L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 24L, 23L, 21L, 19L, 17L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 17L, 19L, 21L, 23L, 25L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 19L, 17L, 13L, 11L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 18L, 19L, 21L, 23L, 25L, 25L, 11L, 24L, 11L, 21L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 24L, 23L, 21L, 21L, 19L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(8L, 7L, 6L, 5L, 4L, 2L, 1L, 8L)), 2L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(8L, 8L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L, 600L, 500L, 400L, 1001L, 300L, 200L, 100L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1001L, 1000L, 900L, 800L, 700L, 600L, 500L, 400L, 300L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1000L, 8L, 7L, 6L, 5L, 4L, 3L, 99L, 2L, 1L, 6L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 99L, 8L, 7L, 6L, 6L, 5L, 4L, 3L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L)), 9L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 25L, 23L, 21L, 19L, 17L, 15L, 13L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(-10L, 900L, 800L, 700L, 600L, 500L, 400L, 300L, 200L, 100L, 800L)), 3L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(900L, 800L, 800L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 25L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 23L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 9L, 11L, 13L, 15L, 17L, 21L, 23L, 40L, 25L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 25L, 23L, 21L, 17L, 15L, 13L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 9L, 900L, 13L, 15L, 17L, 19L, 21L, 19L, 25L, 25L, 7L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(900L, 25L, 25L, 21L, 19L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 6L, 14L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L, 40L)), 2L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 40L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L, 4L, 7L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(9L, 8L, 7L, 7L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(3L, 5L, 7L, 9L, 11L, 15L, 17L, 19L, 21L, 23L, 40L, 24L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 24L, 23L, 21L, 19L, 17L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 13L, 15L, 13L, 21L, 1L, 23L, 25L, 25L, 11L, 11L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(25L, 25L, 23L, 21L, 15L, 13L, 13L, 11L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(100L, 200L, 400L, 500L, 800L, 900L, 1000L)), 5L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 500L, 400L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(1L, 3L, 5L, 7L, 9L, 11L, 22L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 25L, 23L, 22L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(3L, 5L, 7L, 9L, 11L, 13L, 15L, 17L, 19L, 21L, 23L, 40L, 25L, 25L)), 8L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 25L, 23L, 21L, 19L, 17L, 15L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(3L, 5L, 8L, 9L, 11L, 17L, 19L, 21L, 23L, 40L, 24L, 25L)), 7L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(40L, 25L, 24L, 23L, 21L, 19L, 17L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(100L, 200L, 300L, 400L, 30L, 600L, 700L, 800L, 900L, 1000L)), 4L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(1000L, 900L, 800L, 700L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = heapQueueLargest(new ArrayList<Long>(Arrays.asList(900L, 700L, 600L, 500L, 500L, 400L, 300L, 200L, 100L, 800L, 400L, 900L)), 10L);\nvar _sf_expected = new ArrayList<Long>(Arrays.asList(900L, 900L, 800L, 700L, 600L, 500L, 500L, 400L, 400L, 300L));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_4_heap_queue_largest",
+    "mbpp_plus_hidden_tests": 105
+   }
+  },
+  {
+   "task_id": "Mbpp/12",
+   "title": "sort matrix",
+   "category": "other",
+   "difficulty": "easy",
+   "split": "train",
+   "language": "java",
+   "execution_mode": "function",
+   "entry_point": "sortMatrix",
+   "problem_statement": "Write a function to sort a given matrix in ascending order according to the sum of its rows.\nExample: assert(sortMatrix((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)5l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)1l)))))).equals((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)1l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)5l)))))));\n\nImplement this Java function, keeping the given signature, imports and includes. Keep the method inside class Solution (public static).\nimport java.util.*;\nimport java.lang.reflect.*;\nimport org.javatuples.*;\nimport java.security.*;\nimport java.math.*;\nimport java.io.*;\nimport java.util.stream.*;\nclass Solution {\n    // Write a function to sort a given matrix in ascending order according to the sum of its rows.\n    public static ArrayList<ArrayList<Long>> sortMatrix(ArrayList<ArrayList<Long>> M) {\n",
+   "visible_tests": [
+    {
+     "assertion": "assert(sortMatrix((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)5l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)1l)))))).equals((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)1l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)5l)))))));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(sortMatrix((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)-2l, (long)4l, (long)-5l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)-1l, (long)1l)))))).equals((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)-2l, (long)4l, (long)-5l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)-1l, (long)1l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)))))));",
+     "category": "normal"
+    },
+    {
+     "assertion": "assert(sortMatrix((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)5l, (long)8l, (long)9l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)6l, (long)4l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)2l, (long)1l, (long)4l)))))).equals((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)2l, (long)1l, (long)4l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)6l, (long)4l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)5l, (long)8l, (long)9l)))))));",
+     "category": "normal"
+    }
+   ],
+   "hidden_tests": [
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1L, 2L, 3L)), new ArrayList<Long>(Arrays.asList(-2L, 4L, -5L)), new ArrayList<Long>(Arrays.asList(1L, -1L, 1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-2L, 4L, -5L)), new ArrayList<Long>(Arrays.asList(1L, -1L, 1L)), new ArrayList<Long>(Arrays.asList(1L, 2L, 3L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(5L, 8L, 9L)), new ArrayList<Long>(Arrays.asList(6L, 4L, 3L)), new ArrayList<Long>(Arrays.asList(2L, 1L, 4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(2L, 1L, 4L)), new ArrayList<Long>(Arrays.asList(6L, 4L, 3L)), new ArrayList<Long>(Arrays.asList(5L, 8L, 9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999992L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999992L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(9L, 8L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(5L, -2L, 4L)), new ArrayList<Long>(Arrays.asList(1L, -3L, 7L)), new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 9L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 9L, -5L)), new ArrayList<Long>(Arrays.asList(1L, -3L, 7L)), new ArrayList<Long>(Arrays.asList(5L, -2L, 4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(11L, -5L, 23L, 0L)), new ArrayList<Long>(Arrays.asList(6L, 9L, -8L, 15L)), new ArrayList<Long>(Arrays.asList(-2L, 10L, 7L, -4L)), new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-2L, 10L, 7L, -4L)), new ArrayList<Long>(Arrays.asList(6L, 9L, -8L, 15L)), new ArrayList<Long>(Arrays.asList(11L, -5L, 23L, 0L)), new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999992L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999992L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-2L, 10L, 7L, -4L)), new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-2L, 10L, 7L, -4L)), new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1L, -3L, 7L)), new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(1L, -3L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L, -5L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999992L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999992L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999995L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(999995L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(999995L, -1L, -2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(999995L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(999995L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(999995L, -1L, -2L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(999999999L, -1L, -4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(999999999L, -1L, -4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L, -5L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(5L, -2L, 4L)), new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 9L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 9L, -5L)), new ArrayList<Long>(Arrays.asList(5L, -2L, 4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999992L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999992L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, 999999991L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 999999991L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 999999991L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-9L, 20L, -3L, 1L, 18L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-9L, 20L, -3L, 1L, 18L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(5L, -2L, 4L)), new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(5L, -2L, 4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(9L, 8L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 0L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -6L, 8L, -1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 0L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -6L, 8L, -1L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(9L, 8L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(9L, 8L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-7L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-7L, -4L, -3L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-7L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-7L, -4L, -3L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999996L, 999999994L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999994L, 999999994L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 6L, 0L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 6L, 0L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 6L, 0L, -6L, 8L, -1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 6L, 0L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 6L, 0L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 6L, 0L, -6L, 8L, -1L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(5L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(5L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(5L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(5L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(9L, 8L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, -5L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L, -5L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-9L, -5L, -8L, -8L, -9L, 18L, -8L, -6L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(10L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(10L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(10L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(10L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(10L, -1L, -2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(10L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(10L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(10L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(10L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(10L, -1L, -2L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 999999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(9L, 8L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(20L, -3L, 18L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(20L, -3L, 18L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(-1L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(-1L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-1L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(-1L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -9L, -8L, -9L, -9L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, -9L, -8L, -9L, -9L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -9L, -8L, -9L, -9L, -5L)), new ArrayList<Long>(Arrays.asList(-5L, -9L, -8L, -9L, -9L, -5L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(5L, -2L, 4L)), new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(5L, -2L, 4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(5L, -2L, 4L)), new ArrayList<Long>(Arrays.asList(5L, -2L, 4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999995L, 999996L, 999995L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -9L, 2L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -9L, 2L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -9L, 2L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -9L, 2L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -9L, 2L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -9L, 2L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L)), new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L)), new ArrayList<Long>(Arrays.asList(20L, -3L, 1L, 18L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, 1L, 18L)), new ArrayList<Long>(Arrays.asList(-3L, 1L, 18L)), new ArrayList<Long>(Arrays.asList(-3L, 1L, 18L)), new ArrayList<Long>(Arrays.asList(-3L, 1L, 18L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, 1L, 18L)), new ArrayList<Long>(Arrays.asList(-3L, 1L, 18L)), new ArrayList<Long>(Arrays.asList(-3L, 1L, 18L)), new ArrayList<Long>(Arrays.asList(-3L, 1L, 18L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 10L, 999992L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 10L, 999992L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(9L, 8L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, 3L, -6L, 8L, -1L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(9L, 8L, 7L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, -1L, -2L)), new ArrayList<Long>(Arrays.asList(9L, 8L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L)), new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L)), new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L)), new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L)), new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L)), new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L)), new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L)), new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L)), new ArrayList<Long>(Arrays.asList(0L, 999999992L, 0L, -6L, 8L, -1L, 8L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999993L, 999999992L, 999999991L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999996L, 999999995L, 999999994L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L)), new ArrayList<Long>(Arrays.asList(999999999L, 999999998L, 999999997L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L)), new ArrayList<Long>(Arrays.asList(-8L, -8L, -9L, 18L, -8L, -6L, -8L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(6L, 5L, 4L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -2L)), new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-3L, -4L, -5L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -2L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -2L)), new ArrayList<Long>(Arrays.asList(0L, 0L, -2L)), new ArrayList<Long>(Arrays.asList(3L, 2L, 1L)), new ArrayList<Long>(Arrays.asList(6L, 5L, 4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(11L, -5L, 23L, 0L)), new ArrayList<Long>(Arrays.asList(-2L, 10L, 7L, -4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-2L, 10L, 7L, -4L)), new ArrayList<Long>(Arrays.asList(11L, -5L, 23L, 0L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L)), new ArrayList<Long>(Arrays.asList(-5L, 999999995L, 10L, 999999991L, 999999995L, 10L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(8L, 1L, 7L)), new ArrayList<Long>(Arrays.asList(8L, 1L, 7L)), new ArrayList<Long>(Arrays.asList(8L, 1L, 7L)), new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(8L, 1L, 7L)), new ArrayList<Long>(Arrays.asList(8L, 1L, 7L)), new ArrayList<Long>(Arrays.asList(8L, 1L, 7L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, -4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-6L, -4L, -3L)), new ArrayList<Long>(Arrays.asList(-2L, -1L, -4L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-4L, -3L)), new ArrayList<Long>(Arrays.asList(-4L, -3L)), new ArrayList<Long>(Arrays.asList(-4L, -3L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-4L, -3L)), new ArrayList<Long>(Arrays.asList(-4L, -3L)), new ArrayList<Long>(Arrays.asList(-4L, -3L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L)), new ArrayList<Long>(Arrays.asList(0L, 3L, -6L, 8L, -1L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999994L, 999993L, 1L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(999997L, 999996L, 999995L)), new ArrayList<Long>(Arrays.asList(1000000L, 999999L, 999998L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L)), new ArrayList<Long>(Arrays.asList(-1L, 999999999L, -1L, 2L, -4L, 2L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999998L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(999999998L, -8L, -8L, -9L, 18L, -8L, -6L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(999999998L, -8L, -8L, -9L, 18L, -8L, -6L)), new ArrayList<Long>(Arrays.asList(999999998L, -8L, -8L, -9L, 18L, -8L, -6L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, 20L, -8L, 11L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -7L, -9L, 18L, -8L, -6L, -8L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-9L, 20L, -3L, 1L, 1000000L, 18L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-9L, 20L, -3L, 1L, 1000000L, 18L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, 2L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    },
+    {
+     "assertion": "var _sf_actual = sortMatrix(new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)))));\nvar _sf_expected = new ArrayList<ArrayList<Long>>(Arrays.asList(new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L)), new ArrayList<Long>(Arrays.asList(-5L, -8L, -8L, -9L, 18L, -8L, -6L, -8L, -9L))));\nassert(_sf_actual.equals(_sf_expected));",
+     "category": "normal"
+    }
+   ],
+   "source": {
+    "multipl_e": "mbpp_12_sort_matrix",
+    "mbpp_plus_hidden_tests": 105
+   }
+  }
+ ]
+}

@@ -45,11 +45,6 @@ def validate_experiment(config_name=None, seed=None, language=None):
         raise ValueError(f"language must be one of: {', '.join(LANGUAGES)}")
     if config_name == "retrieval":
         raise ValueError("retrieval is not implemented yet (project plan task 3.2)")
-    if language not in ("python", "javascript", "scala"):
-        raise ValueError(
-            f"{language} execution is not implemented yet "
-            "(C++/Java runners: project plan task 3.4)."
-        )
     return config_name or "full", language
 
 
@@ -94,7 +89,14 @@ def add_execution_arguments(parser):
 
 
 def preflight_execution(language, execution_mode="stdio"):
+    """Check compiled toolchains before any model call; interpreted languages need none."""
     if language == "scala":
         from src.verifier.runners.scala import preflight
+        return preflight(execution_mode)
+    if language == "cpp":
+        from src.verifier.runners.cpp import preflight
+        return preflight(execution_mode)
+    if language == "java":
+        from src.verifier.runners.java import preflight
         return preflight(execution_mode)
     return None
