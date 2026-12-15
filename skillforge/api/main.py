@@ -163,6 +163,13 @@ def create_app(settings=None, *, client_factory=None, meta_factory=None, test_cl
             raise KeyError("unknown job")
         return job
 
+    @app.post("/jobs/{job_id}/cancel")
+    def cancel_job(job_id: str):
+        job = manager.cancel(job_id)
+        if job is None:
+            raise KeyError("unknown job")
+        return job
+
     @app.get("/jobs/{job_id}/events")
     async def events(request: Request, job_id: str, after: Offset = 0,
                      last_event_id: Annotated[int | None, Header(ge=0)] = None):

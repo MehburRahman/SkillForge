@@ -320,14 +320,53 @@ _SECTION_HEADING = re.compile(
     r'[ \t]*:?[ \t]*$', re.IGNORECASE)
 
 
+# "Input: the first line contains N and M ..." states a format in prose; "Input: 1 2"
+# is sample data. A bare label counts only when its text reads as a description.
+_BARE_HEADING = re.compile(r'^[ \t]*(?:\*\*)?(input|output)(?:\*\*)?[ \t]*:[ \t]*(\S.*)$',
+                           re.IGNORECASE | re.MULTILINE)
+_FORMAT_PROSE = re.compile(r'\b(?:lines?|contains?|consists?|given|integers?|numbers?|strings?|'
+                           r'first|second|next|each|print|separated|spaces?|followed)\b', re.IGNORECASE)
+_EXAMPLE_LABEL = re.compile(r'\b(?:examples?|samples?)\b', re.IGNORECASE)
+
+
+def _section_body(problem_statement, cursor):
+    """The section text starting at cursor, up to a blank line or the next heading."""
+    start = end = None
+    first = True
+    while cursor < len(problem_statement):
+        newline = problem_statement.find('\n', cursor)
+        line_end = len(problem_statement) if newline < 0 else newline
+        line = problem_statement[cursor:line_end]
+        if not line.strip():
+            if start is not None:
+                break  # a blank line closes a started section
+        elif not first and (_FORMAT_HEADING.match(line) or _SECTION_HEADING.match(line)
+                            or _BARE_HEADING.match(line)):
+            break
+        elif start is None:
+            start = cursor
+        if line.strip():
+            end = line_end
+        first = False
+        cursor = line_end + 1
+    return problem_statement[start:end].strip() if start is not None else ''
+
+
+def _in_example_block(problem_statement, position):
+    """True when the lines just above position, up to a blank line, name an example or sample."""
+    block = problem_statement[:position].rsplit('\n\n', 1)[-1]
+    return bool(_EXAMPLE_LABEL.search(block))
+
+
 def stated_format_sections(problem_statement):
     """Return verbatim 'Input format' / 'Output format' sections from the statement.
 
     Small analyzers sometimes claim a labelled format section is absent and then
     invent a contradictory encoding. A labelled section is deterministic evidence
     that the format is stated, so it is read directly instead of trusting that claim.
-    Only explicit "<Input|Output> format/specification" headings qualify; bare
-    "Input:" lines are usually sample data and are ignored.
+    Explicit "<Input|Output> format/specification" headings qualify. A bare "Input:" /
+    "Output:" line qualifies only when its text is a prose description outside an
+    example block; "Input: 1 2" is sample data and is ignored.
     """
     sections = {}
     for match in _FORMAT_HEADING.finditer(problem_statement):
@@ -336,25 +375,16 @@ def stated_format_sections(problem_statement):
             continue
         # Body starts on the heading line when text follows it, else on the next line.
         cursor = match.start(2) if match.group(2).strip() else match.end() + 1
-        start = end = None
-        first = True
-        while cursor < len(problem_statement):
-            newline = problem_statement.find('\n', cursor)
-            line_end = len(problem_statement) if newline < 0 else newline
-            line = problem_statement[cursor:line_end]
-            if not line.strip():
-                if start is not None:
-                    break  # a blank line closes a started section
-            elif not first and (_FORMAT_HEADING.match(line) or _SECTION_HEADING.match(line)):
-                break
-            elif start is None:
-                start = cursor
-            if line.strip():
-                end = line_end
-            first = False
-            cursor = line_end + 1
-        excerpt = problem_statement[start:end].strip() if start is not None else ''
+        excerpt = _section_body(problem_statement, cursor)
         if excerpt and excerpt in problem_statement:
+            sections[kind] = excerpt
+    for match in _BARE_HEADING.finditer(problem_statement):
+        kind = match.group(1).lower()
+        if kind in sections or _in_example_block(problem_statement, match.start()):
+            continue
+        excerpt = _section_body(problem_statement, match.start(2))
+        words = re.findall(r'[A-Za-z]{2,}', excerpt)
+        if excerpt and excerpt in problem_statement and len(words) >= 4 and _FORMAT_PROSE.search(excerpt):
             sections[kind] = excerpt
     return sections
 

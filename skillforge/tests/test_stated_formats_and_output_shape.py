@@ -129,3 +129,26 @@ def test_literal_newline_restoration_leaves_code_comments_and_triple_quotes_alon
     for text in ("val x = 1\nval y = 2", "// don't split\nval c = 'a'",
                  'val q = """multi\nline"""', "# it's python\nx = '\\n'"):
         assert restore_literal_newlines(text) == text
+
+
+LOG = ("A log of length N must be cut at M given distinct positions. Find the minimum total cost.\n\n"
+       "Input: the first line contains N and M (2 <= N <= 1000000000, 1 <= M <= 100). "
+       "The second line contains the M cut positions, in any order.\n"
+       "Output: one integer, the minimum total cost.")
+
+
+def test_bare_labels_with_prose_are_stated_formats():
+    # Without this, the host wrote its default layout (one value per line, a count line
+    # before each list) and both 7B and 14B generated tests in that wrong format.
+    sections = stated_format_sections(LOG)
+    assert sections['input'].startswith('the first line contains N and M')
+    assert sections['input'].endswith('in any order.')           # stops before "Output:"
+    assert sections['output'] == 'one integer, the minimum total cost.'
+
+
+def test_bare_labels_inside_examples_stay_sample_data():
+    text = ("Check a word.\n\nExample\nInput: racecar is the given word here\n"
+            "Output: true because the string reads the same")
+    assert stated_format_sections(text) == {}
+    assert stated_format_sections(LOG + "\n\nExample\nInput:\n10 4\n4 1 3 7\nOutput:\n23") == \
+        stated_format_sections(LOG)

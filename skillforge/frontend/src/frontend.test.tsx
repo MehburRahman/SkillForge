@@ -461,3 +461,24 @@ test('a fast-checked result says which checks were skipped', async () => {
   expect(await screen.findByText(/Fast check: the task analysis rated it easy/)).toHaveTextContent(
     'reference plan, answer review, random checks, model judge were skipped')
 })
+
+test('the Stop button cancels a running job and the page shows it as stopped', async () => {
+  streams()
+  const user = userEvent.setup()
+  const fetch = vi.fn().mockImplementation((url: string, options?: RequestInit) =>
+    Promise.resolve(response(url.endsWith('/cancel') && options?.method === 'POST' ? { ...job, status: 'running' }
+      : url.startsWith('/api/jobs/') ? job : { catalogs: [] })))
+  vi.stubGlobal('fetch', fetch)
+  render(<Solve jobId="j1" onJob={vi.fn()} onRun={vi.fn()} />)
+  const stream = FakeStream.instances[0]
+  act(() => stream.emit('stage', { stage: 'generation', attempt_number: 1, attempt_budget: 3 }, 1))
+  await user.click(await screen.findByRole('button', { name: /^Stop$/ }))
+  expect(fetch.mock.calls.some(([url, options]) => url === '/api/jobs/j1/cancel' && options?.method === 'POST')).toBe(true)
+  expect(screen.getByRole('button', { name: /Stopping/ })).toBeDisabled()
+  act(() => stream.emit('stop_requested', { message: 'Stopping after the current step…' }, 2))
+  expect(screen.getByText('Stopping after the current step…')).toBeInTheDocument()
+  act(() => stream.emit('cancelled', { result: null, error: 'Stopped by user.' }, 3))
+  expect(await screen.findByText('Stopped by you')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /Stop/ })).toBeNull()
+  expect(stream.closed).toBe(true)
+})

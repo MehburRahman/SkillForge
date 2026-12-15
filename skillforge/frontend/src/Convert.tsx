@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Check, Circle, Download, FileText, LoaderCircle, Play, Plus, ExternalLink } from 'lucide-react'
 import { message, pathId, request } from './api'
-import { Code, ErrorBox, Status, duration } from './components'
+import { Code, ErrorBox, Status, StopButton, duration } from './components'
 import { terminal, useJob } from './useJob'
 import type { ConversionFormat, ConversionMode, ConversionResult, ConvertInput, Job } from './types'
 import { DEFAULT_GENERATOR, GENERATOR_MODELS } from './demoProblems'
@@ -114,11 +114,11 @@ export function Convert({ jobId, onJob }: { jobId: string; onJob: (id: string) =
         </form>}
       </section>
       <div className="output-column">
-        <section className="panel progress-panel"><div className="panel-heading"><span className="step-number">02</span><h2>Live progress</h2>{jobId && <Status value={result ? result.verdict.toLowerCase() : progress.status || 'connecting'} />}</div>
+        <section className="panel progress-panel"><div className="panel-heading"><span className="step-number">02</span><h2>Live progress</h2>{jobId && !terminal(progress.status) && <StopButton jobId={jobId} stopping={progress.stopping} />}{jobId && <Status value={result ? result.verdict.toLowerCase() : progress.status === 'cancelled' ? 'stopped' : progress.status || 'connecting'} />}</div>
           {!jobId ? <div className="empty-progress"><div className="empty-icon"><FileText size={29} strokeWidth={1.5} /></div><h3>Ready when you are</h3><p>Each part is written, compiled, checked<br />against your document and repaired if needed.</p><div className="pipeline-preview"><span>Write</span><ArrowRight size={13} /><span>Compile</span><ArrowRight size={13} /><span>Check</span><ArrowRight size={13} /><span>Repair</span></div></div> : <>
             <div className="live-state" role="status">{terminal(progress.status) ? result?.verdict === 'PASS' ? <Check size={22} /> : <Circle size={22} /> : <LoaderCircle className="spin" size={22} />}<div><strong>{
               result ? result.verdict === 'PASS' ? 'Conversion verified' : result.verdict === 'REVIEW' ? 'Converted; review suggested' : 'Finished with problems'
-                : progress.status === 'failed' ? 'Conversion could not run' : progress.status === 'interrupted' ? 'Conversion interrupted'
+                : progress.status === 'failed' ? 'Conversion could not run' : progress.status === 'interrupted' ? 'Conversion interrupted' : progress.status === 'cancelled' ? 'Stopped by you' : progress.stopping ? 'Stopping after the current step…'
                 : progress.status === 'queued' || !progress.status ? 'Waiting for the model worker' : 'Converting'}</strong>
               <p>{result ? `${result.model_calls} model calls · ${duration(result.wall_clock_seconds)}`
                 : progress.error ? 'See the message below.' : progress.messages.at(-1) || (progress.status === 'queued' ? 'Another job may be running.' : 'Preparing…')}</p></div></div>

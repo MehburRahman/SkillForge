@@ -1421,7 +1421,7 @@ The second and third commands narrow your study to a module or named behavior.
 
 The requirements also include LangChain, ChromaDB, sentence-transformers, SQLAlchemy, Gradio, pandas, NumPy and plotting/statistics packages. Their presence does not mean the current application implements a vector store, retrieval system, web interface, ORM, or analytics dashboard. Read actual imports and call paths to establish what is implemented.
 
-[README.md](../../README.md) documents running the current shared catalog. Historical implementation-status documents at the repository root describe earlier snapshots; use the current code when their descriptions disagree.
+[USAGE.md](../USAGE.md) documents running the current shared catalog. Historical implementation-status documents at the repository root describe earlier snapshots; use the current code when their descriptions disagree.
 
 [.gitignore](../../../.gitignore) tells Git which untracked files to omit. It excludes the virtual environment, bytecode, caches, local experiment databases and task-analysis cache. It also ignores Markdown generally except files named `README.md`. Ignore rules do not erase files or stop tracking already committed files.
 

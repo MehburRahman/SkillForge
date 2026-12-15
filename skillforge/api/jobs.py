@@ -10,8 +10,11 @@ import sqlite3
 import threading
 from uuid import uuid4
 
+from src import cancellation
 
-TERMINAL = frozenset({"completed", "failed", "interrupted"})
+
+TERMINAL = frozenset({"completed", "failed", "interrupted", "cancelled"})
+STOPPED_MESSAGE = "Stopped by user."
 log = logging.getLogger(__name__)
 
 
@@ -103,12 +106,24 @@ class JobStore:
             db.execute("UPDATE jobs SET updated_at=?,resource_id=COALESCE(?,resource_id) WHERE job_id=?",
                        (now(), data.get("history_run_id"), job_id))
 
-    def finish(self, job_id, *, result=None, error=None):
-        status = "failed" if error is not None or (isinstance(result, dict) and result.get("status") == "failed") else "completed"
+    def finish(self, job_id, *, result=None, error=None, cancelled=False):
+        status = "cancelled" if cancelled else "failed" if error is not None or (
+            isinstance(result, dict) and result.get("status") == "failed") else "completed"
         with self.connection() as db, db:
             db.execute("UPDATE jobs SET status=?,result_json=?,error=?,updated_at=? WHERE job_id=?",
                        (status, encode(result) if result is not None else None, error, now(), job_id))
             self._event(db, job_id, status, {"result": result, "error": error})
+
+    def cancel_queued(self, job_id):
+        """Cancel a job that has not started. Returns False if it is no longer queued."""
+        with self.connection() as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            changed = db.execute("UPDATE jobs SET status='cancelled',error=?,updated_at=? "
+                                 "WHERE job_id=? AND status='queued'",
+                                 (STOPPED_MESSAGE, now(), job_id)).rowcount
+            if changed:
+                self._event(db, job_id, "cancelled", {"result": None, "error": STOPPED_MESSAGE})
+            return bool(changed)
 
     def get(self, job_id):
         with self.connection() as db:
@@ -153,6 +168,8 @@ class JobManager:
         self._wake = threading.Event()
         self._thread = None
         self._lock = None
+        self._running = None              # job_id of the job being executed
+        self._cancel_lock = threading.Lock()
 
     def start(self):
         import fcntl
@@ -206,6 +223,19 @@ class JobManager:
         self._wake.set()
         return job
 
+    def cancel(self, job_id):
+        """Stop a queued or running job. Returns the job, or None if it does not exist.
+        A running job stops at its next step; its saved progress (draft, attempts) is kept."""
+        job = self.store.get(job_id)
+        if job is None:
+            return None
+        if job["status"] == "queued" and self.store.cancel_queued(job_id):
+            return self.store.get(job_id)
+        with self._cancel_lock:
+            if self._running == job_id and cancellation.request_stop():
+                self.store.emit(job_id, "stop_requested", {"message": "Stopping after the current step…"})
+        return self.store.get(job_id)
+
     def _work(self):
         while not self._stop.is_set():
             self._wake.clear()
@@ -213,10 +243,23 @@ class JobManager:
             if job is None:
                 self._wake.wait(1)
                 continue
+
+            def emit(event, data, job_id=job["job_id"]):
+                cancellation.check()          # the user pressed Stop: end the job here
+                self.store.emit(job_id, event, data)
+
             try:
-                result = self.executor(job["kind"], json.loads(job["request_json"]),
-                                       lambda event, data: self.store.emit(job["job_id"], event, data))
+                with cancellation.stoppable():
+                    with self._cancel_lock:
+                        self._running = job["job_id"]
+                    try:
+                        result = self.executor(job["kind"], json.loads(job["request_json"]), emit)
+                    finally:
+                        with self._cancel_lock:
+                            self._running = None
                 self.store.finish(job["job_id"], result=result)
+            except cancellation.JobCancelled:
+                self.store.finish(job["job_id"], error=STOPPED_MESSAGE, cancelled=True)
             except Exception as exc:
                 log.exception("Job %s failed", job["job_id"])
                 message = str(exc)[:1000] if isinstance(exc, (ValueError, RuntimeError)) else "Job failed; see server log."
