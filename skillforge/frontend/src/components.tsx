@@ -1,9 +1,22 @@
 import { useState } from 'react'
-import { Check, Copy, AlertCircle, ChevronRight } from 'lucide-react'
+import { Check, Copy, AlertCircle, ChevronRight, Square } from 'lucide-react'
+import { message, pathId, request } from './api'
 import type { Evaluation } from './types'
 
 export function Status({ value }: { value?: string | null }) {
   return <span className={`status status-${value || 'unfinished'}`}><span aria-hidden="true" className="status-dot" />{value ? value.toUpperCase() : 'UNFINISHED'}</span>
+}
+
+/** Stops a queued or running job; the job keeps whatever it has saved so far. */
+export function StopButton({ jobId, stopping }: { jobId: string; stopping?: boolean }) {
+  const [sent, setSent] = useState(false)
+  const [error, setError] = useState<string>()
+  const stop = async () => {
+    setSent(true); setError(undefined)
+    try { await request(`/jobs/${pathId(jobId)}/cancel`, { method: 'POST' }) }
+    catch (err) { setSent(false); setError(message(err)) }
+  }
+  return <span className="stop-control"><button type="button" className="button secondary stop-button" disabled={sent || stopping} onClick={stop} title="Stop this job; work saved so far is kept"><Square size={13} />{sent || stopping ? 'Stopping…' : 'Stop'}</button>{error && <small className="stop-error" role="alert">{error}</small>}</span>
 }
 
 export function ErrorBox({ children }: { children: React.ReactNode }) {

@@ -89,7 +89,7 @@ input::placeholder, textarea::placeholder { color: #9aa59c; }
 .pipeline-preview { display: flex; gap: 13px; justify-content: center; align-items: center; margin-top: 28px; color: #9ca99d; font-size: 10px; }.pipeline-preview span { border: 1px solid #e7ede4; padding: 6px 9px; border-radius: 4px; color: #81927f; }
 .quiet-note { border: 1px dashed #dce4d9; border-radius: 8px; padding: 21px; display: flex; align-items: center; gap: 14px; color: #64735f; }.quiet-note svg { flex-shrink: 0; }.quiet-note p { font-size: 11px; line-height: 1.8; }
 .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 7px; background: #f0f3f0; border: 1px solid #e3e8e1; border-radius: 4px; font-size: 9px; letter-spacing: .5px; font-weight: 650; white-space: nowrap; color: #7d8d7f; }.status-dot { width: 4px; height: 4px; background: currentColor; border-radius: 50%; }
-.status-pass, .status-completed { color: #417d51; background: #edf6ed; border-color: #d9ebd9; }.status-fail, .status-failed { color: #af5151; background: #fcf0ee; border-color: #efd8d4; }.status-review, .status-interrupted { color: #9b722d; background: #fff7e8; border-color: #ede0bd; }.status-running { color: #447d95; background: #edf6fa; border-color: #d5e7ee; }
+.status-pass, .status-completed { color: #417d51; background: #edf6ed; border-color: #d9ebd9; }.status-fail, .status-failed { color: #af5151; background: #fcf0ee; border-color: #efd8d4; }.status-review, .status-interrupted, .status-stopped { color: #9b722d; background: #fff7e8; border-color: #ede0bd; }.status-running { color: #447d95; background: #edf6fa; border-color: #d5e7ee; }
 .live-state { display: flex; gap: 14px; padding: 24px; align-items: center; color: #4d7d5f; }.live-state strong { color: #34503c; font-size: 14px; font-weight: 550; }.live-state p { color: #889489; font-size: 11px; margin-top: 6px; }
 .spin { animation: spin 1.3s linear infinite; }@keyframes spin { to { transform: rotate(360deg); } }
 .error-box { display: flex; gap: 10px; border: 1px solid #efdbd5; background: #fcf5f2; color: #9b5544; padding: 13px; border-radius: 6px; margin: 16px 0; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }.error-box svg { flex-shrink: 0; margin-top: 3px; }.progress-panel > .error-box { margin: 0 24px 20px; }
@@ -144,3 +144,8 @@ footer { padding: 20px 40px; border-top: 1px solid #e5ebe0; color: #64735f; disp
 .voice-input { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 18px; }
 .voice-input small, .voice-note { color: #5f7169; font-size: 11px; }
 .voice-input .recording { border-color: #c0392b; color: #c0392b; }
+
+.stop-control { margin-left: auto; margin-right: 10px; display: inline-flex; align-items: center; gap: 8px; }
+.stop-button { padding: 6px 12px; font-size: 13px; gap: 6px; color: #af5151; border-color: #efd8d4; }
+.stop-button:disabled { opacity: .6; cursor: default; }
+.stop-error { color: #af5151; }

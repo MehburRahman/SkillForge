@@ -212,7 +212,7 @@ class LLMClient:
             transient_retries = 0
             while True:
                 try:
-                    response = self._backend.chat(**request)
+                    response = self._chat(request)
                     break
                 except Exception as exc:
                     message = str(exc).lower()
@@ -261,6 +261,35 @@ class LLMClient:
             raise RuntimeError(
                 f'LLM client failed to generate a response: {type(exc).__name__}: {exc}'
             ) from exc
+
+    def _chat(self, request):
+        """One chat request. Inside a stoppable job (the web app) the answer is streamed
+        so the Stop button can end it mid-answer: closing the stream makes Ollama stop
+        generating. Elsewhere it is a single request, exactly as before."""
+        from src import cancellation
+        cancellation.check()
+        if not cancellation.active():
+            return self._backend.chat(**request)
+        stream = self._backend.chat(**request, stream=True)
+        if isinstance(stream, dict) or hasattr(stream, "message"):
+            return stream                   # a backend that answered in one piece
+        parts, last = [], None
+        try:
+            for chunk in stream:
+                if cancellation.stop_requested():
+                    raise cancellation.JobCancelled("Stopped by user.")
+                last = chunk
+                message = chunk.get("message") if isinstance(chunk, dict) else getattr(chunk, "message", None)
+                content = message.get("content") if isinstance(message, dict) else getattr(message, "content", None)
+                parts.append(content or "")
+        finally:
+            close = getattr(stream, "close", None)
+            if callable(close):
+                close()                     # drop the connection; Ollama stops generating
+        cancellation.check()
+        usage = {field: (last.get(field) if isinstance(last, dict) else getattr(last, field, None))
+                 for field in ("prompt_eval_count", "eval_count", "total_duration", "done_reason")} if last is not None else {}
+        return {"message": {"role": "assistant", "content": "".join(parts)}, **usage}
 
     def _fallback_response(self, prompt, system=None):
         """

@@ -44,3 +44,8 @@ skillforge/data/*.out
 # generated reports (keep local)
 SkillForge_Project_Report.*
 SkillForge_Work_Division.*
+
+# one-off experiment scripts and slides (keep local)
+skillforge/data/*.sh
+!skillforge/data/hidden_model_comparison.sh
+skillforge/Presentation/

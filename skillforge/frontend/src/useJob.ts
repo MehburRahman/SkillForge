@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { ApiError, aborted, message, pathId, request } from './api'
 import type { Evaluation, Job, JobStatus, SolveInput, SolveResult } from './types'
 
-export const terminal = (status?: JobStatus) => status === 'completed' || status === 'failed' || status === 'interrupted'
+export const terminal = (status?: JobStatus) => status === 'completed' || status === 'failed' || status === 'interrupted' || status === 'cancelled'
 export interface Progress<R = SolveResult> {
-  status?: JobStatus; stage: string; attempt?: number; budget?: number; runId?: string | null
+  status?: JobStatus; stage: string; stopping?: boolean; attempt?: number; budget?: number; runId?: string | null
   result?: R | null; error?: string | null; connectionError?: string
   messages: string[]
   request?: Partial<SolveInput>
@@ -65,20 +65,21 @@ export function useJob<R = SolveResult>(jobId: string) {
             runId: data.history_run_id ?? previous.runId,
             draftCode: data.stage === 'draft_ready' ? data.code : previous.draftCode }
           if (type === 'attempt') return { ...base, attempts: [...previous.attempts.filter(a => a.attempt_number !== data.attempt_number), data] }
+          if (type === 'stop_requested') return { ...base, stopping: true }
           if (type === 'progress') return { ...base, status: 'running', messages: [...previous.messages, String(data.message)] }
-          if (type === 'completed' || type === 'failed' || type === 'interrupted') return {
+          if (type === 'completed' || type === 'failed' || type === 'interrupted' || type === 'cancelled') return {
             ...base, status: type, result: data.result ?? previous.result, error: data.error ?? data.message,
             runId: data.result?.history_run_id ?? previous.runId,
           }
           return { ...base, status: type as JobStatus }
         })
-        if (['completed', 'failed', 'interrupted'].includes(type)) stop()
+        if (['completed', 'failed', 'interrupted', 'cancelled'].includes(type)) stop()
       } catch {
         setProgress(previous => ({ ...previous, connectionError: 'An update could not be read. Checking saved job status.' }))
         void snapshot()
       }
     }
-    for (const type of ['queued', 'running', 'stage', 'attempt', 'progress', 'completed', 'failed', 'interrupted']) {
+    for (const type of ['queued', 'running', 'stage', 'attempt', 'progress', 'stop_requested', 'completed', 'failed', 'interrupted', 'cancelled']) {
       stream.addEventListener(type, receive(type) as EventListener)
     }
     stream.onopen = () => { clearTimeout(retry); void snapshot() }

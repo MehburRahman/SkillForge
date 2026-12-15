@@ -1,15 +1,15 @@
-# SkillForge
+# SkillForge: detailed usage
 
 SkillForge generates Python, JavaScript, Scala, C++ and Java solutions, evaluates
 them, and uses feedback to repair them (see [Languages](#languages-and-benchmarks)). Ordinary Python problems live in **`data/problems.json`**. Both the
 single-task runner and benchmark runner use this catalog.
 
 For a detailed explanation of the code, read the
-[step-by-step project guide](docs/project-guide/README.md). It follows one task
+[step-by-step project guide](project-guide/README.md). It follows one task
 through the system, explains every application module and the tests, and includes
-a [source navigation index](docs/project-guide/source-index/README.md).
+a [source navigation index](project-guide/source-index/README.md).
 
-The [full pipeline diagram](docs/pipeline.md) shows task solving, runtime execution,
+The [full pipeline diagram](pipeline.md) shows task solving, runtime execution,
 repair strategies, benchmarking, prompt evolution, and persistence.
 
 Run the commands below from `skillforge/`, with the repository's virtual
@@ -749,6 +749,6 @@ reported separately. Results from the development catalogs measure same-task
 repair and do not establish cross-task prompt promotion.
 
 The completed baseline, feedback pilot, and final evaluation are documented in
-[Scala evaluation results](docs/scala-evaluation.md). The final implementation
+[Scala evaluation results](scala-evaluation.md). The final implementation
 passed visible tests on 7/15 tasks and all hidden tests on 4/15 tasks with
 `qwen2.5-coder:7b`; this evaluation did not establish improved model performance.

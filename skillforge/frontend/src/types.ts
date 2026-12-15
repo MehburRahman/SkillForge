@@ -1,5 +1,5 @@
 export type Verdict = 'pass' | 'fail' | 'review'
-export type JobStatus = 'queued' | 'running' | 'completed' | 'failed' | 'interrupted'
+export type JobStatus = 'queued' | 'running' | 'completed' | 'failed' | 'interrupted' | 'cancelled'
 export type ReasoningMode = 'direct' | 'plan_critique'
 export interface Reason { code: string; message: string; source: string; details?: unknown }
 export interface Evaluation {
